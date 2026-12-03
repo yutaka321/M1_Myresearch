@@ -1,0 +1,13 @@
+numpy==2.1.1
+matplotlib
+pyroomacoustics==0.8.6
+japanize-matplotlib
+scipy==1.14.1
+pandas
+openpyxl
+pesq==0.0.4
+pystoi
+mir_eval==0.8.2
+optuna
+soundfile
+setuptools>=68

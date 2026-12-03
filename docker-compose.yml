@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  experiment-env:
+    build: .
+    container_name: psz_experiment_container
+    # コンテナがすぐに終了しないようにする設定
+    tty: true
+    volumes:
+      # 手元のフォルダ（./）とコンテナ内の（/workspace）をリアルタイムに同期
+      - ./:/workspace

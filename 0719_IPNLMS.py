@@ -1,0 +1,1511 @@
+﻿import os
+import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+import pyroomacoustics as pra
+import time
+from scipy.fft import fft, ifft
+import japanize_matplotlib # 日本語表示を有効化
+from scipy.signal import butter, lfilter
+from pesq import pesq
+import mir_eval
+from scipy.io import wavfile  # ★★★ 音声ファイル保存用に追加 ★★★
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PLANT_IDENTIFICATION_DIR = os.path.join(SCRIPT_DIR, "Comparison of Plant Identification")
+
+# ▼▼▼【モード選択】▼▼▼
+# True: 非定常環境 (指定した時間でプラントが変化)
+# False: 定常環境 (プラントは変化しない)
+is_non_stationary = True
+change_time_s = 30
+plot_change_times = [20, 40, 60, 80]  # ★追加: グラフの縦線描画用
+# ▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+# === 0. シミュレーション設定 ===
+# --- 物理的な条件 ---
+room_dim = [10, 8, 4]
+fs = 4000
+c = 343.0
+n_speakers = 10
+
+# --- スピーカー位置 ---
+arc_center = np.array([room_dim[0]/2, 2.5, room_dim[2]/2])
+radius = 1.5
+angles = np.linspace(-0.45, 0.45, n_speakers) # 角度はラジアン
+speaker_positions = np.array([
+    arc_center[0] + radius * np.cos(angles),
+    arc_center[1] + radius * np.sin(angles),
+    np.full(n_speakers, arc_center[2])
+]).T
+
+fixed_index = n_speakers - 1
+fixed_gain = 1 + 0j
+
+# --- 制御点（エラーマイク位置） ---
+M_B = 8     # Bright zoneのマイク数
+M_D = 8     # Dark zoneのマイク数
+mic_separation = 0.8
+mic_interval = 0.04
+
+# --- Position 1 のマイク位置 ---
+mic_line_B = np.linspace(- (M_B - 1) * mic_interval / 2, (M_B - 1) * mic_interval / 2, M_B)
+mic_line_D = np.linspace(- (M_D - 1) * mic_interval / 2, (M_D - 1) * mic_interval / 2, M_D)
+zone_center_y = arc_center[1] + 2.0
+bright_zone_center_1 = np.array([arc_center[0] - mic_separation/2, zone_center_y, arc_center[2]])
+dark_zone_center_1 = np.array([arc_center[0] + mic_separation/2, zone_center_y, arc_center[2]])
+points_A1 = np.array([
+    bright_zone_center_1[0] + mic_line_B,
+    np.full(M_B, bright_zone_center_1[1]),
+    np.full(M_B, bright_zone_center_1[2])
+]).T
+points_B1 = np.array([
+    dark_zone_center_1[0] + mic_line_D,
+    np.full(M_D, dark_zone_center_1[1]),
+    np.full(M_D, dark_zone_center_1[2])
+]).T
+
+# --- Position 2〜5 のマイク位置 (100秒間で4回移動) ---
+pos_shift = 0.28
+
+bright_zone_center_2 = bright_zone_center_1 + np.array([0, pos_shift, 0])
+dark_zone_center_2 = dark_zone_center_1 + np.array([0, pos_shift, 0])
+
+bright_zone_center_3 = bright_zone_center_2.copy()
+dark_zone_center_3 = dark_zone_center_2 + np.array([0, pos_shift, 0])
+
+bright_zone_center_4 = bright_zone_center_3 + np.array([0, pos_shift, 0])
+dark_zone_center_4 = dark_zone_center_3.copy()
+
+bright_zone_center_5 = bright_zone_center_4 + np.array([-pos_shift, 0, 0])
+dark_zone_center_5 = dark_zone_center_4 + np.array([pos_shift, 0, 0])
+
+points_A2 = np.array([
+    bright_zone_center_2[0] + mic_line_B,
+    np.full(M_B, bright_zone_center_2[1]),
+    np.full(M_B, bright_zone_center_2[2])
+]).T
+points_B2 = np.array([
+    dark_zone_center_2[0] + mic_line_D,
+    np.full(M_D, dark_zone_center_2[1]),
+    np.full(M_D, dark_zone_center_2[2])
+]).T
+
+points_A3 = np.array([
+    bright_zone_center_3[0] + mic_line_B,
+    np.full(M_B, bright_zone_center_3[1]),
+    np.full(M_B, bright_zone_center_3[2])
+]).T
+points_B3 = np.array([
+    dark_zone_center_3[0] + mic_line_D,
+    np.full(M_D, dark_zone_center_3[1]),
+    np.full(M_D, dark_zone_center_3[2])
+]).T
+
+points_A4 = np.array([
+    bright_zone_center_4[0] + mic_line_B,
+    np.full(M_B, bright_zone_center_4[1]),
+    np.full(M_B, bright_zone_center_4[2])
+]).T
+points_B4 = np.array([
+    dark_zone_center_4[0] + mic_line_D,
+    np.full(M_D, dark_zone_center_4[1]),
+    np.full(M_D, dark_zone_center_4[2])
+]).T
+
+points_A5 = np.array([
+    bright_zone_center_5[0] + mic_line_B,
+    np.full(M_B, bright_zone_center_5[1]),
+    np.full(M_B, bright_zone_center_5[2])
+]).T
+points_B5 = np.array([
+    dark_zone_center_5[0] + mic_line_D,
+    np.full(M_D, dark_zone_center_5[1]),
+    np.full(M_D, dark_zone_center_5[2])
+]).T
+
+mic_locations = np.vstack((
+    points_A1, points_B1,
+    points_A2, points_B2,
+    points_A3, points_B3,
+    points_A4, points_B4,
+    points_A5, points_B5,
+)).T
+
+
+# === 1. RIR(部屋インパルス応答)の計算 ===
+print("--- 1. RIR計算 (Position 1〜5) ---")
+start_time_rir = time.time()
+room = pra.ShoeBox(room_dim, fs=fs, max_order=0, sigma2_awgn=0)
+for pos in speaker_positions:
+    room.add_source(pos)
+room.add_microphone_array(mic_locations)
+room.compute_rir()
+end_time_rir = time.time()
+print(f"RIR計算完了。 (所要時間: {end_time_rir - start_time_rir:.4f}秒)")
+
+L = 128
+L_fft = 2 * L
+hop_size = L
+
+zone_mic_count = M_B + M_D
+rir_groups = [
+    room.rir[i * zone_mic_count:(i + 1) * zone_mic_count]
+    for i in range(5)
+]
+
+rir_A1 = rir_groups[0][:M_B]
+rir_B1 = rir_groups[0][M_B:]
+rir_A2 = rir_groups[1][:M_B]
+rir_B2 = rir_groups[1][M_B:]
+rir_A3 = rir_groups[2][:M_B]
+rir_B3 = rir_groups[2][M_B:]
+rir_A4 = rir_groups[3][:M_B]
+rir_B4 = rir_groups[3][M_B:]
+rir_A5 = rir_groups[4][:M_B]
+rir_B5 = rir_groups[4][M_B:]
+
+def get_per_mic_rir(s_all_mics, n_speakers, M_zone, max_len):
+    s_per_mic = np.zeros((M_zone, n_speakers, max_len))
+    for m_idx in range(M_zone):
+        for s_idx in range(n_speakers):
+            rir = s_all_mics[m_idx][s_idx]
+            len_to_copy = min(len(rir), max_len)
+            s_per_mic[m_idx, s_idx, :len_to_copy] = rir[:len_to_copy]
+    return s_per_mic
+
+max_rir_len = 0
+for rir_list_pos in room.rir:
+    for rir_list in rir_list_pos:
+        if len(rir_list) > max_rir_len:
+            max_rir_len = len(rir_list)
+max_len_L = min(max_rir_len, L)
+
+S_A1 = get_per_mic_rir(rir_A1, n_speakers, M_B, max_len_L)
+S_B1 = get_per_mic_rir(rir_B1, n_speakers, M_D, max_len_L)
+S_A2 = get_per_mic_rir(rir_A2, n_speakers, M_B, max_len_L)
+S_B2 = get_per_mic_rir(rir_B2, n_speakers, M_D, max_len_L)
+S_A3 = get_per_mic_rir(rir_A3, n_speakers, M_B, max_len_L)
+S_B3 = get_per_mic_rir(rir_B3, n_speakers, M_D, max_len_L)
+S_A4 = get_per_mic_rir(rir_A4, n_speakers, M_B, max_len_L)
+S_B4 = get_per_mic_rir(rir_B4, n_speakers, M_D, max_len_L)
+S_A5 = get_per_mic_rir(rir_A5, n_speakers, M_B, max_len_L)
+S_B5 = get_per_mic_rir(rir_B5, n_speakers, M_D, max_len_L)
+
+# マイクごとの周波数伝達関数
+H_A1_true = fft(S_A1, n=L_fft, axis=2)
+H_B1_true = fft(S_B1, n=L_fft, axis=2)
+H_A2_true = fft(S_A2, n=L_fft, axis=2)
+H_B2_true = fft(S_B2, n=L_fft, axis=2)
+H_A3_true = fft(S_A3, n=L_fft, axis=2)
+H_B3_true = fft(S_B3, n=L_fft, axis=2)
+H_A4_true = fft(S_A4, n=L_fft, axis=2)
+H_B4_true = fft(S_B4, n=L_fft, axis=2)
+H_A5_true = fft(S_A5, n=L_fft, axis=2)
+H_B5_true = fft(S_B5, n=L_fft, axis=2)
+
+# === 2. 初期フィルタ設定 ===
+print("\n--- 2. 初期フィルタ設定 ---")
+w_initial = np.zeros((n_speakers, L))
+w_initial[:, 0] = 1.0
+print("初期フィルタ(時間領域)を設定完了。")
+
+# === 3. 固定ステップサイズでの音響制御 ===
+print("\n--- 3. 固定ステップサイズでの音響制御 ---")
+
+# 周波数領域FxNLMSの固定ステップサイズ
+fixed_step_size = 0.1
+
+# 互換用の定義（補助関数と既存プロットが参照するため残す）
+# mu_amplitude_low = fixed_step_size
+# mu_amplitude_high = fixed_step_size
+# phase_ratio_initial = 1.0
+# phase_ratio_converged = 1.0
+# target_alignment_ratio = 0.08
+# alignment_sensitivity = 2.0
+# scale_factor_min = 1.0
+# scale_factor_max = 1.0
+# scale_factor_ac_center = 15.0
+# scale_factor_ac_width = 2.0
+# converged_scale_target = 1.0
+# adaptive_update_seconds = 0.1
+mu_plant = 1.0
+ipnlms_alpha = 1.0
+alpha = 2.0
+delta_norm = 1e-5
+forgetting_factor = 0.85
+epsilon = 1e-12
+
+T = 100
+n_samples = int(T * fs)
+
+def butter_bandpass_filter(data, lowcut, highcut, fs, order=6):
+    nyq = 0.5 * fs
+    low = lowcut / nyq
+    high = highcut / nyq
+    b, a = butter(order, [low, high], btype='band')
+    return lfilter(b, a, data)
+
+print("\n音源: 帯域ホワイトノイズ (100-1000Hz)")
+np.random.seed(42)  # 再現性のため
+white_noise = np.random.randn(n_samples)
+source_signal = butter_bandpass_filter(white_noise, 100.0, 1000.0, fs)
+
+
+# 初期化
+W = fft(w_initial, n=L_fft, axis=1)
+# ブライトゾーンの目標信号: 固定スピーカーからの直接音を再現
+# ダークゾーンの目標信号: 0 (消音)
+desired_signal_A = np.zeros(n_samples)
+desired_signal_B = np.zeros(n_samples)
+
+start_time_fdaf = time.time()
+x_buffer = np.zeros(L_fft)
+n_blocks = (n_samples - hop_size) // hop_size + 1
+error_history_A, error_history_B, ac_history = [], [], []
+power_time_avg_control = np.zeros(L_fft)
+
+ident_error_history_A = []
+ident_error_history_B = []
+ident_time_history = []
+
+# プラントモデルをマイクごとの伝達関数として初期化
+H_A_model = np.copy(H_A1_true)
+H_B_model = np.copy(H_B1_true)
+
+# 学習過程の統計用（ブライト/ダークゾーンの各マイク平均・分散）
+bright_mean_history = []
+bright_var_history = []
+dark_mean_history = []
+dark_var_history = []
+
+# フィルタ係数統計（各スピーカーの平均・分散）
+filter_mean_history = []
+filter_var_history = []
+
+# フィルタ係数の完全な履歴（全スピーカー × 全タップ）
+filter_history = []
+
+# === 周波数帯域設定 ===
+freqs_full = np.fft.fftfreq(L_fft, 1/fs)
+control_low_freq = 100
+control_high_freq = 1000
+
+pos_band_indices = np.where((freqs_full >= control_low_freq) & (freqs_full <= control_high_freq))[0]
+neg_band_indices = np.where((freqs_full <= -control_low_freq) & (freqs_full >= -control_high_freq))[0]
+
+
+def analyze_frequency_phase_alignment(reference_signal: np.ndarray,
+                                       output_signal: np.ndarray,
+                                       fs: int,
+                                       change_time: float,
+                                       window_length: int,
+                                       hop_length: int,
+                                       freq_low: float,
+                                       freq_high: float):
+    """ブライトゾーンの参照信号と出力信号の位相・振幅差を周波数別に解析する"""
+    if window_length <= 0 or hop_length <= 0:
+        return None
+    if len(reference_signal) < window_length or len(output_signal) < window_length:
+        return None
+
+    window = np.hanning(window_length)
+    n_fft = window_length
+    freqs = np.fft.rfftfreq(n_fft, d=1 / fs)
+    band_mask = (freqs >= freq_low) & (freqs <= freq_high)
+    if not np.any(band_mask):
+        return None
+
+    eps = 1e-9
+    pre_phase, post_phase = [], []
+    pre_amp, post_amp = [], []
+
+    for start_idx in range(0, len(reference_signal) - window_length + 1, hop_length):
+        end_idx = start_idx + window_length
+        ref_slice = reference_signal[start_idx:end_idx] * window
+        out_slice = output_signal[start_idx:end_idx] * window
+
+        ref_fft = np.fft.rfft(ref_slice, n=n_fft)
+        out_fft = np.fft.rfft(out_slice, n=n_fft)
+
+        phase_diff = np.angle(out_fft * np.conj(ref_fft))
+        amp_ratio_db = 20 * np.log10((np.abs(out_fft) + eps) / (np.abs(ref_fft) + eps))
+
+        center_time = (start_idx + end_idx) / 2 / fs
+        if center_time < change_time:
+            pre_phase.append(phase_diff)
+            pre_amp.append(amp_ratio_db)
+        else:
+            post_phase.append(phase_diff)
+            post_amp.append(amp_ratio_db)
+
+    def _stack_or_none(seq):
+        return np.stack(seq, axis=0) if len(seq) > 0 else None
+
+    return {
+        "freqs": freqs,
+        "band_mask": band_mask,
+        "pre_phase": _stack_or_none(pre_phase),
+        "post_phase": _stack_or_none(post_phase),
+        "pre_amp": _stack_or_none(pre_amp),
+        "post_amp": _stack_or_none(post_amp),
+    }
+
+print(f"\n2段階FDAF(Overlap-Save)適応処理を開始します... (ブロック数: {n_blocks})")
+print(f"固定ステップサイズ: {fixed_step_size:.3f}")
+if is_non_stationary:
+    print(f"注意: {plot_change_times}秒で環境が変化します。")
+
+# SDR/PESQ計算用
+reference_signal_full = []
+output_signal_full = []
+dark_output_signal_full = []
+
+# ステップサイズの履歴記録用
+mu_amplitude_history = []
+mu_phase_history = []
+amplitude_update_history = []
+phase_update_history = []
+adaptive_scale_factor_history = []
+phase_ratio_history = []
+target_diff_bright_history = []
+target_diff_dark_history = []
+alignment_metric_history = []
+
+# 実行時間測定用
+block_execution_times = []  # 各ブロックの処理時間
+second_execution_times = []  # 1秒ごとの累積処理時間
+blocks_per_second = fs // hop_size
+
+# ★★★ 音声データ保存用の変数を初期化 ★★★
+audio_clip_B_29s, audio_clip_D_29s = [], []
+audio_clip_B_99s, audio_clip_D_99s = [], []
+# ★★★ ここまで追加 ★★★
+
+for i in range(n_blocks):
+    # ブロック処理開始時刻
+    block_start_time = time.time()
+    
+    # --- 共通の信号準備 ---
+    current_time = i * hop_size / fs
+    if is_non_stationary:
+        if current_time >= 80.0:
+            H_A_true, H_B_true = H_A5_true, H_B5_true
+        elif current_time >= 60.0:
+            H_A_true, H_B_true = H_A4_true, H_B4_true
+        elif current_time >= 40.0:
+            H_A_true, H_B_true = H_A3_true, H_B3_true
+        elif current_time >= 20.0:
+            H_A_true, H_B_true = H_A2_true, H_B2_true
+        else:
+            H_A_true, H_B_true = H_A1_true, H_B1_true
+    else:
+        H_A_true, H_B_true = H_A1_true, H_B1_true
+
+    # 固定ステップサイズの周波数領域FxNLMS
+    mu_amplitude_vec = np.full(L_fft, fixed_step_size)
+    mu_phase_vec = np.full(L_fft, fixed_step_size)
+    
+    # ステップサイズを記録 (制御帯域の平均)
+    mu_amplitude_history.append(fixed_step_size)
+    mu_phase_history.append(fixed_step_size)
+    
+    start = i * hop_size
+    x_buffer[:hop_size] = x_buffer[hop_size:]
+    x_buffer[hop_size:] = source_signal[start : start + hop_size]
+    X = fft(x_buffer, n=L_fft)
+    
+    U = W * X
+
+    # マイクごとの音圧を計算
+    p_A_time_block = ifft(np.sum(H_A_true * U[np.newaxis, :, :], axis=1), axis=1).real
+    p_B_time_block = ifft(np.sum(H_B_true * U[np.newaxis, :, :], axis=1), axis=1).real
+    
+    P_A_observed = fft(p_A_time_block, axis=1)
+    P_B_observed = fft(p_B_time_block, axis=1)
+
+    # --- ステージ1: プラント同定 IPNLMS (マイクごと) ---
+    p_model_A_freq = np.sum(H_A_model * U[np.newaxis, :, :], axis=1)
+    p_model_B_freq = np.sum(H_B_model * U[np.newaxis, :, :], axis=1)
+    
+    E_ident_A = P_A_observed - p_model_A_freq
+    E_ident_B = P_B_observed - p_model_B_freq
+
+    ident_time_history.append(current_time)
+
+    # 周波数領域での誤差のパワー（全マイク・全周波数ビンの平均）を計算
+    ident_power_A = np.mean(np.abs(E_ident_A)**2)
+    ident_power_B = np.mean(np.abs(E_ident_B)**2)
+    ident_error_history_A.append(ident_power_A)
+    ident_error_history_B.append(ident_power_B)
+
+    abs_H_A = np.abs(H_A_model)
+    abs_H_B = np.abs(H_B_model)
+    sum_abs_H_A = np.sum(abs_H_A, axis=1, keepdims=True)
+    sum_abs_H_B = np.sum(abs_H_B, axis=1, keepdims=True)
+
+    K_A = (
+        (1.0 - ipnlms_alpha) / (2.0 * n_speakers)
+        + ((1.0 + ipnlms_alpha) * abs_H_A) / (2.0 * sum_abs_H_A + epsilon)
+    )
+    K_B = (
+        (1.0 - ipnlms_alpha) / (2.0 * n_speakers)
+        + ((1.0 + ipnlms_alpha) * abs_H_B) / (2.0 * sum_abs_H_B + epsilon)
+    )
+
+    weighted_power_A = np.sum(K_A * (np.abs(U)[np.newaxis, :, :] ** 2), axis=1)
+    weighted_power_B = np.sum(K_B * (np.abs(U)[np.newaxis, :, :] ** 2), axis=1)
+
+    H_A_model += (
+        (mu_plant / (weighted_power_A + delta_norm))[:, np.newaxis, :]
+        * (K_A * np.conj(U)[np.newaxis, :, :] * E_ident_A[:, np.newaxis, :])
+    )
+    H_B_model += (
+        (mu_plant / (weighted_power_B + delta_norm))[:, np.newaxis, :]
+        * (K_B * np.conj(U)[np.newaxis, :, :] * E_ident_B[:, np.newaxis, :])
+    )
+
+    # # --- ステージ1: プラント同定 FD-IPNLMS (マイクごと) ---
+    
+    # # 1. 誤差の計算 (周波数領域)
+    # p_model_A_freq = np.sum(H_A_model * U[np.newaxis, :, :], axis=1)
+    # p_model_B_freq = np.sum(H_B_model * U[np.newaxis, :, :], axis=1)
+    
+    # E_ident_A = P_A_observed - p_model_A_freq
+    # E_ident_B = P_B_observed - p_model_B_freq
+
+    # ident_time_history.append(current_time)
+    # ident_error_history_A.append(np.mean(np.abs(E_ident_A)**2))
+    # ident_error_history_B.append(np.mean(np.abs(E_ident_B)**2))
+
+    # # 2. プラントモデルを時間領域のインパルス応答に変換 (スパース性評価のため)
+    # h_A_time = ifft(H_A_model, axis=2).real
+    # h_B_time = ifft(H_B_model, axis=2).real
+
+    # # 3. 時間領域でのIPNLMS重み K(n) の計算
+    # abs_h_A = np.abs(h_A_time)
+    # abs_h_B = np.abs(h_B_time)
+    
+    # # タップ方向(axis=2)で絶対値の和を計算
+    # sum_abs_h_A = np.sum(abs_h_A, axis=2, keepdims=True)
+    # sum_abs_h_B = np.sum(abs_h_B, axis=2, keepdims=True)
+
+    # # 分母はスピーカー数ではなく、フィルタのタップ長(L_fft)
+    # K_A_time = (
+    #     (1.0 - ipnlms_alpha) / (2.0 * L_fft)
+    #     + ((1.0 + ipnlms_alpha) * abs_h_A) / (2.0 * sum_abs_h_A + epsilon)
+    # )
+    # K_B_time = (
+    #     (1.0 - ipnlms_alpha) / (2.0 * L_fft)
+    #     + ((1.0 + ipnlms_alpha) * abs_h_B) / (2.0 * sum_abs_h_B + epsilon)
+    # )
+
+    # # 4. 周波数領域での基本勾配の計算
+    # grad_H_A_freq = np.conj(U)[np.newaxis, :, :] * E_ident_A[:, np.newaxis, :]
+    # grad_H_B_freq = np.conj(U)[np.newaxis, :, :] * E_ident_B[:, np.newaxis, :]
+
+    # # 5. 勾配を時間領域に戻してIPNLMSの重みを適用
+    # grad_h_A_time = ifft(grad_H_A_freq, axis=2).real
+    # grad_h_B_time = ifft(grad_H_B_freq, axis=2).real
+    
+    # weighted_grad_h_A_time = K_A_time * grad_h_A_time
+    # weighted_grad_h_B_time = K_B_time * grad_h_B_time
+
+    # # 6. 重み付けされた勾配を周波数領域に再変換
+    # weighted_grad_H_A_freq = fft(weighted_grad_h_A_time, axis=2)
+    # weighted_grad_H_B_freq = fft(weighted_grad_h_B_time, axis=2)
+
+    # # 7. パワー正規化とフィルタの更新
+    # # ※計算コスト削減のため、各ビンごとの厳密な重み付き入力パワーではなく、標準の入力パワーで近似正規化します
+    # norm_power_plant = np.sum(np.abs(U)**2, axis=0)
+    
+    # H_A_model += (mu_plant / (norm_power_plant + delta_norm))[np.newaxis, np.newaxis, :] * weighted_grad_H_A_freq
+    # H_B_model += (mu_plant / (norm_power_plant + delta_norm))[np.newaxis, np.newaxis, :] * weighted_grad_H_B_freq
+
+    # --- ステージ2: 音場制御 FxNLMS（極座標分離学習版） ---
+    # ブライトゾーンの目標信号を計算: 現在位置での固定スピーカーからの直接音を再現
+    d_A_primary_control_freq = H_A_true[:, fixed_index, :] * X
+    d_A_primary_control_time = ifft(d_A_primary_control_freq, axis=1).real
+    d_A_primary_control_valid = d_A_primary_control_time[:, hop_size:]
+    
+    d_B_block_os = desired_signal_B[start : start + hop_size]
+    
+    p_A_valid_time = p_A_time_block[:, hop_size:]
+    p_B_valid_time = p_B_time_block[:, hop_size:]
+
+    dark_output_signal_full.append(p_B_valid_time[0, :].copy())
+
+    # ★★★ ここから追加 ★★★
+    # --- 特定時間の音声データを収集 ---
+    # 29秒台のデータ (プラント変化直前) を収集
+    if 29.0 <= current_time < 30.0:
+        # 各ゾーンの1番目のマイクの音圧をリストに追加
+        audio_clip_B_29s.extend(p_A_valid_time[0, :].tolist())
+        audio_clip_D_29s.extend(p_B_valid_time[0, :].tolist())
+    # 99秒台のデータ (シミュレーション終了直前) を収集
+    elif 99.0 <= current_time < 100.0:
+        audio_clip_B_99s.extend(p_A_valid_time[0, :].tolist())
+        audio_clip_D_99s.extend(p_B_valid_time[0, :].tolist())
+    # ★★★ ここまで追加 ★★★
+
+    e_A_block = d_A_primary_control_valid - p_A_valid_time
+    e_B_block = d_B_block_os - p_B_valid_time
+
+    E_A_control = fft(np.hstack([np.zeros((M_B, hop_size)), e_A_block]), n=L_fft)
+    E_B_control = fft(np.hstack([np.zeros((M_D, hop_size)), e_B_block]), n=L_fft)
+
+    # 真値差分ベースの指標（振幅基準）
+    bright_reference = np.maximum(np.mean(np.abs(d_A_primary_control_valid)), epsilon)
+    bright_diff_ratio = np.mean(np.abs(e_A_block)) / bright_reference
+    dark_diff_ratio = np.mean(np.abs(p_B_valid_time)) / bright_reference
+    target_diff_bright_history.append(bright_diff_ratio)
+    target_diff_dark_history.append(dark_diff_ratio)
+    alignment_metric_history.append((bright_diff_ratio + alpha * dark_diff_ratio) / (1.0 + alpha))
+
+    # 各マイク毎の平均値・分散を記録
+    bright_means = np.mean(p_A_valid_time, axis=1)
+    bright_vars = np.var(p_A_valid_time, axis=1)
+    dark_means = np.mean(p_B_valid_time, axis=1)
+    dark_vars = np.var(p_B_valid_time, axis=1)
+
+    bright_mean_history.append(bright_means)
+    bright_var_history.append(bright_vars)
+    dark_mean_history.append(dark_means)
+    dark_var_history.append(dark_vars)
+
+    # マイクごとに勾配を計算
+    X_filtered_A_per_mic = H_A_model * X
+    X_filtered_B_per_mic = H_B_model * X
+    
+    grad_A_per_mic = np.conj(X_filtered_A_per_mic) * E_A_control[:, np.newaxis, :]
+    grad_B_per_mic = np.conj(X_filtered_B_per_mic) * E_B_control[:, np.newaxis, :]
+    
+    grad_A = np.sum(grad_A_per_mic, axis=0)
+    grad_B = np.sum(grad_B_per_mic, axis=0)
+
+    # 正規化のためのパワー計算
+    inst_power_A = np.sum(np.abs(X_filtered_A_per_mic)**2, axis=(0,1))
+    inst_power_B = np.sum(np.abs(X_filtered_B_per_mic)**2, axis=(0,1))
+    current_power = inst_power_A + alpha * inst_power_B
+    power_time_avg_control = forgetting_factor * power_time_avg_control + (1 - forgetting_factor) * current_power
+
+    # === 極座標分離学習による更新 ===
+    # 1. 現在のフィルタを極座標表現に変換
+    W_amplitude = np.abs(W) + epsilon  # 振幅（ゼロ除算防止）
+    W_phase = np.angle(W)              # 位相
+    
+    # 2. 複素勾配から振幅・位相方向の勾配を計算
+    gradient_complex = -1 * grad_A + alpha * grad_B
+    
+    # 振幅方向の勾配: Re(gradient * conj(W/|W|))
+    W_normalized = W / (W_amplitude + epsilon)
+    gradient_amplitude = np.real(gradient_complex * np.conj(W_normalized))
+    
+    # 位相方向の勾配: Im(gradient * conj(W/|W|))
+    gradient_phase = np.imag(gradient_complex * np.conj(W_normalized))
+    
+    # 3. 正規化されたステップサイズ
+    mu_amplitude_normalized = mu_amplitude_vec / (delta_norm + power_time_avg_control)
+    mu_phase_normalized = mu_phase_vec / (delta_norm + power_time_avg_control)
+    
+    # 4. 振幅と位相を別々に更新
+    W_amplitude_new = W_amplitude + mu_amplitude_normalized * gradient_amplitude
+    W_phase_new = W_phase + mu_phase_normalized * gradient_phase
+    
+    # 振幅は正の値に制限
+    W_amplitude_new = np.maximum(W_amplitude_new, epsilon)
+    
+    # スピーカーゲインの上限を2倍に制限
+    max_gain = 2.0
+    W_amplitude_new = np.minimum(W_amplitude_new, max_gain)
+    
+    # 5. 極座標から複素数に再変換
+    W = W_amplitude_new * np.exp(1j * W_phase_new)
+    W[fixed_index, :] = fixed_gain
+    
+    # フィルタ係数の時間領域統計（各スピーカー）
+    w_time_current = ifft(W, n=L_fft, axis=1).real[:, :L]
+    filter_mean_history.append(np.mean(w_time_current, axis=1))
+    filter_var_history.append(np.var(w_time_current, axis=1))
+    
+    # すべてのスピーカーのフィルタ係数を保存
+    filter_history.append(w_time_current.copy())
+
+    # --- パフォーマンス評価 ---
+    power_A = np.mean(p_A_valid_time**2)
+    power_B = np.mean(p_B_valid_time**2)
+    ac_block = 10 * np.log10(power_A / (power_B + epsilon) + epsilon)
+    ac_history.append(ac_block)
+    error_history_A.append(np.mean(e_A_block**2))
+    error_history_B.append(np.mean(e_B_block**2))
+    
+    # SDR/PESQ用の信号記録
+    # アプローチ2: 現在のブライトゾーン位置での音質を評価
+    # 参照信号: 現在位置での理想信号 (固定スピーカーからの直接音)
+    # 出力信号: 現在位置での実際の音圧 (全スピーカーの合成音)
+    # 意味: 制御系が現在制御している位置での音質を評価
+    d_A_primary_freq = H_A_true[:, fixed_index, :] * X
+    d_A_primary_time = ifft(d_A_primary_freq, axis=1).real
+    d_A_primary_valid = d_A_primary_time[:, hop_size:]
+    
+    reference_signal_full.append(d_A_primary_valid[0, :].copy())
+    output_signal_full.append(p_A_valid_time[0, :].copy())
+
+    # ブロック処理終了時刻と記録
+    block_end_time = time.time()
+    block_execution_time = block_end_time - block_start_time
+    block_execution_times.append(block_execution_time)
+    
+    # 1秒ごとの進捗表示と実行時間計測
+    if i > 0 and (i + 1) % blocks_per_second == 0:
+        avg_ac_last_second = np.mean(ac_history[-blocks_per_second:])
+        avg_error_A_db = 10 * np.log10(np.mean(error_history_A[-blocks_per_second:]) + epsilon)
+        avg_error_B_db = 10 * np.log10(np.mean(error_history_B[-blocks_per_second:]) + epsilon)
+        
+        # 1秒分の処理時間を計算
+        second_exec_time = np.sum(block_execution_times[-blocks_per_second:])
+        second_execution_times.append(second_exec_time)
+        
+        print(f"経過時間 {current_time+1:.0f}秒, AC: {avg_ac_last_second:.2f} dB, 誤差(BZ){avg_error_A_db:.2f} dB, (DZ){avg_error_B_db:.2f} dB, 処理時間: {second_exec_time*1000:.2f} ms")
+
+total_fdaf_time = time.time() - start_time_fdaf
+print(f"FDAF適応完了。 (所要時間: {total_fdaf_time:.2f}秒)")
+
+# 実行時間の統計を出力
+if len(block_execution_times) > 0:
+    avg_block_time = np.mean(block_execution_times) * 1000  # ms
+    max_block_time = np.max(block_execution_times) * 1000
+    min_block_time = np.min(block_execution_times) * 1000
+    print(f"\n--- 実行時間統計 ---")
+    print(f"ブロック処理時間: 平均 {avg_block_time:.4f} ms, 最大 {max_block_time:.4f} ms, 最小 {min_block_time:.4f} ms")
+    print(f"1ブロック = {hop_size}サンプル = {hop_size/fs*1000:.2f} ms")
+    
+if len(second_execution_times) > 0:
+    avg_second_time = np.mean(second_execution_times) * 1000  # ms
+    max_second_time = np.max(second_execution_times) * 1000
+    min_second_time = np.min(second_execution_times) * 1000
+    print(f"\n1秒サンプル処理時間: 平均 {avg_second_time:.2f} ms, 最大 {max_second_time:.2f} ms, 最小 {min_second_time:.2f} ms")
+    print(f"1秒サンプル = {fs}サンプル = {blocks_per_second}ブロック")
+    print(f"リアルタイム率: {avg_second_time/1000*100:.3f}% (平均), {max_second_time/1000*100:.3f}% (最大)")
+    
+    # FLOPs計算
+    total_flops_per_sample = 17570.0  # 計算量分析から
+    total_flops_per_second = total_flops_per_sample * fs
+    estimated_cpu_performance = total_flops_per_second / (avg_second_time / 1000)  # FLOPs/秒
+    print(f"\n推定CPU性能: {estimated_cpu_performance/1e9:.2f} GFLOPs/秒 (理論計算量 {total_flops_per_second/1e6:.2f} MFLOPs/秒)")
+    
+    # レイテンシー
+    algorithmic_latency = hop_size / fs * 1000  # ms
+    processing_latency = avg_block_time  # ms
+    total_latency = algorithmic_latency + processing_latency
+    print(f"\nレイテンシー:")
+    print(f"  アルゴリズム的遅延: {algorithmic_latency:.2f} ms (ブロックサイズ)")
+    print(f"  処理時間遅延: {processing_latency:.4f} ms (平均)")
+    print(f"  総レイテンシー: {total_latency:.2f} ms")
+
+w_final_all = ifft(W, n=L_fft, axis=1).real
+w_final = w_final_all[:, :L]
+
+# === AC履歴の保存 ===
+# if len(ac_history) > 0:
+    # print(f"\nAC履歴を保存中...")
+    # np.savez(
+    #     '提案法4-9_results.npz',
+    #     ac_history=np.array(ac_history),
+    #     time=np.arange(len(ac_history)) * (hop_size / fs),
+    # )
+    # print("AC履歴を保存しました: 提案法4-9_results.npz")
+
+# === フィルタ係数の保存（別ファイル） ===
+#if len(filter_history) > 0:
+    # print(f"\nフィルタ係数を保存中...")
+    # filter_history_array = np.array(filter_history)
+    # print(f"  フィルタ係数の形状: {filter_history_array.shape} (ブロック数 × スピーカー数 × タップ数)")
+    # print(f"  ファイルサイズ推定: {filter_history_array.nbytes / 1024 / 1024:.2f} MB")
+    # np.savez(
+    #     '提案法4-9_filter_coefficients.npz',
+    #     filter_coefficients=filter_history_array,
+    #     time=np.arange(filter_history_array.shape[0]) * (hop_size / fs),
+    #     n_speakers=n_speakers,
+    #     n_taps=L,
+    # )
+    # print("フィルタ係数を保存しました: 提案法4-9_filter_coefficients.npz")
+
+# # === フィルタ係数分散履歴の集計と保存 ===
+# filter_var_history_array = np.array(filter_var_history) if len(filter_var_history) > 0 else np.empty((0, n_speakers))
+# if filter_var_history_array.size > 0:
+#     filter_variance_time_axis = np.arange(filter_var_history_array.shape[0]) * (hop_size / fs)
+#     filter_variance_mean = np.mean(filter_var_history_array, axis=1)
+#     filter_variance_min = np.min(filter_var_history_array, axis=1)
+#     filter_variance_max = np.max(filter_var_history_array, axis=1)
+# else:
+#     filter_variance_time_axis = np.array([])
+#     filter_variance_mean = np.array([])
+#     filter_variance_min = np.array([])
+#     filter_variance_max = np.array([])
+
+# comparison_dir = os.path.join("comparison_logs", "filter_variance_histories")
+# os.makedirs(comparison_dir, exist_ok=True)
+# current_method_tag = "proposed4_8"
+# current_method_label = "提案法4-7"
+# current_color = "tab:red"
+# current_variance_path = os.path.join(comparison_dir, f"{current_method_tag}.npz")
+
+# if filter_var_history_array.size > 0:
+#     # np.savez(
+#     #     current_variance_path,
+#     #     time=filter_variance_time_axis,
+#     #     per_speaker=filter_var_history_array,
+#     #     mean=filter_variance_mean,
+#     #     min=filter_variance_min,
+#     #     max=filter_variance_max,
+#     #     method=current_method_label,
+#     # )
+#     #  print(f"フィルタ係数分散履歴を保存: {current_variance_path}")
+# else:
+#     print("フィルタ係数分散履歴が空のため、保存をスキップしました。")
+
+# counterpart_method_tag = "proposed4_6"
+# counterpart_method_label = "提案法4-6"
+# counterpart_color = "tab:blue"
+# counterpart_variance_path = os.path.join(comparison_dir, f"{counterpart_method_tag}.npz")
+
+# === 3.5. SDRとPESQの時間推移を計算 ===
+print("\n--- 3.5. SDRとPESQの時間推移を計算 ---")
+reference_full = np.concatenate(reference_signal_full)
+output_full = np.concatenate(output_signal_full)
+
+window_length = int(1.0 * fs)
+hop_length = int(0.5 * fs)
+
+sdr_history = []
+pesq_history = []
+time_centers = []
+
+n_windows = (len(reference_full) - window_length) // hop_length + 1
+
+print(f"SDR/PESQ計算中... (ウィンドウ数: {n_windows})")
+for w_idx in range(n_windows):
+    start_idx = w_idx * hop_length
+    end_idx = start_idx + window_length
+    
+    if end_idx > len(reference_full):
+        break
+    
+    ref_window = reference_full[start_idx:end_idx]
+    out_window = output_full[start_idx:end_idx]
+    
+    # 入力信号と同じ帯域（100-1000Hz）でフィルタリング
+    ref_window_filtered = butter_bandpass_filter(ref_window, 100.0, 1000.0, fs)
+    out_window_filtered = butter_bandpass_filter(out_window, 100.0, 1000.0, fs)
+    
+    time_center = (start_idx + end_idx) / 2 / fs
+    time_centers.append(time_center)
+    
+    # SDR計算（帯域フィルタ後の信号で評価）
+    try:
+        sdr_val, _, _, _ = mir_eval.separation.bss_eval_sources(
+            ref_window_filtered.reshape(1, -1), 
+            out_window_filtered.reshape(1, -1),
+            compute_permutation=False
+        )
+        sdr_history.append(sdr_val[0])
+    except:
+        sdr_history.append(np.nan)
+    
+    # PESQ計算（帯域フィルタ後の信号で評価）
+    try:
+        from scipy.signal import resample
+        ref_8k = resample(ref_window_filtered, len(ref_window_filtered) * 2)
+        out_8k = resample(out_window_filtered, len(out_window_filtered) * 2)
+        pesq_val = pesq(8000, ref_8k, out_8k, 'nb')
+        pesq_history.append(pesq_val)
+    except Exception as e:
+        pesq_history.append(np.nan)
+        if w_idx == 0:
+            print(f"PESQ計算エラー: {e}")
+
+print(f"SDR/PESQ計算完了。")
+
+os.makedirs(PLANT_IDENTIFICATION_DIR, exist_ok=True)
+plant_identification_save_path = os.path.join(
+    PLANT_IDENTIFICATION_DIR,
+    "ipnlms_plant_identification_errors.npz",
+)
+np.savez_compressed(
+    plant_identification_save_path,
+    time=np.array(ident_time_history),
+    bright_zone_identification_error=np.array(ident_error_history_A),
+    dark_zone_identification_error=np.array(ident_error_history_B),
+    method="IPNLMS",
+    ipnlms_alpha=ipnlms_alpha,
+    mu_plant=mu_plant,
+    delta_norm=delta_norm,
+)
+print(f"プラント同定誤差を保存: {plant_identification_save_path}")
+
+# SDR/PESQデータの保存
+# sdr_pesq_save_dir = 'comparison_logs'
+# os.makedirs(sdr_pesq_save_dir, exist_ok=True)
+# sdr_pesq_file = os.path.join(sdr_pesq_save_dir, 'proposed49_sdr_pesq.npz')
+# np.savez(
+#     sdr_pesq_file,
+#     sdr_history=np.array(sdr_history),
+#     pesq_history=np.array(pesq_history),
+#     time_centers=np.array(time_centers)
+# )
+# print(f"SDR/PESQ履歴を保存: {sdr_pesq_file}")
+
+# SDRとPESQのグラフ化
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+
+ax1.plot(time_centers, sdr_history, label='SDR', linewidth=1.5)
+if is_non_stationary:
+    for i, t in enumerate(plot_change_times):
+        ax1.axvline(x=t, color='r', linestyle='--', label='プラント変化' if i == 0 else None)
+ax1.set_ylabel('SDR [dB]')
+ax1.set_title('Signal-to-Distortion Ratio (SDR) の時間推移（非線形スケール係数制御）')
+ax1.grid(True)
+ax1.legend()
+
+ax2.plot(time_centers, pesq_history, label='PESQ', linewidth=1.5, color='orange')
+if is_non_stationary:
+    for i, t in enumerate(plot_change_times):
+        ax2.axvline(x=t, color='r', linestyle='--', label='プラント変化' if i == 0 else None)
+ax2.set_xlabel('時間 [s]')
+ax2.set_ylabel('PESQ')
+ax2.set_title('Perceptual Evaluation of Speech Quality (PESQ) の時間推移（非線形スケール係数制御）')
+ax2.grid(True)
+ax2.legend()
+
+plt.tight_layout()
+
+
+    
+# # === フィルタ係数分散の推移を可視化 ===
+# if filter_var_history_array.size > 0:
+#     print("\n--- フィルタ係数分散の推移を可視化 ---")
+#     fig_var, ax_var = plt.subplots(figsize=(10, 5))
+#     ax_var.plot(
+#         filter_variance_time_axis,
+#         filter_variance_mean,
+#         label=f"{current_method_label} 平均分散",
+#         color=current_color,
+#         linewidth=2,
+#         zorder=3,
+#     )
+#     ax_var.fill_between(
+#         filter_variance_time_axis,
+#         filter_variance_min,
+#         filter_variance_max,
+#         color=current_color,
+#         alpha=0.2,
+#         label=f"{current_method_label} min-max",
+#         zorder=2,
+#     )
+
+#     if os.path.exists(counterpart_variance_path):
+#         with np.load(counterpart_variance_path) as counterpart_data:
+#             counterpart_time = counterpart_data["time"]
+#             per_speaker = counterpart_data["per_speaker"] if "per_speaker" in counterpart_data.files else None
+#             if "mean" in counterpart_data.files:
+#                 counterpart_mean = counterpart_data["mean"]
+#             elif per_speaker is not None:
+#                 counterpart_mean = np.mean(per_speaker, axis=1)
+#             else:
+#                 counterpart_mean = np.array([])
+#             if "min" in counterpart_data.files and "max" in counterpart_data.files:
+#                 counterpart_min = counterpart_data["min"]
+#                 counterpart_max = counterpart_data["max"]
+#             elif per_speaker is not None:
+#                 counterpart_min = np.min(per_speaker, axis=1)
+#                 counterpart_max = np.max(per_speaker, axis=1)
+#             else:
+#                 counterpart_min = np.array([])
+#                 counterpart_max = np.array([])
+
+#         if counterpart_mean.size > 0:
+#             ax_var.plot(
+#                 counterpart_time,
+#                 counterpart_mean,
+#                 label=f"{counterpart_method_label} 平均分散",
+#                 color=counterpart_color,
+#                 linewidth=2,
+#                 linestyle="--",
+#                 zorder=3,
+#             )
+#             ax_var.fill_between(
+#                 counterpart_time,
+#                 counterpart_min,
+#                 counterpart_max,
+#                 color=counterpart_color,
+#                 alpha=0.15,
+#                 label=f"{counterpart_method_label} min-max",
+#                 zorder=1,
+#             )
+#         else:
+#             print(f"{counterpart_method_label} の分散データが不完全のため、グラフへの反映をスキップしました。")
+#     else:
+#         print(f"{counterpart_method_label} の分散履歴ファイルが見つかりませんでした: {counterpart_variance_path}")
+#         print(f"{counterpart_method_label} のスクリプトを先に実行すると比較グラフが更新されます。")
+
+#     if is_non_stationary:
+#         for i, t in enumerate(plot_change_times):
+#             ax_var.axvline(x=t, color="r", linestyle="--", alpha=0.5, label="プラント変化" if i == 0 else None)
+
+#     ax_var.set_xlabel("時間 [s]")
+#     ax_var.set_ylabel("フィルタ係数分散 (平均)")
+#     ax_var.set_title("フィルタ係数分散の推移比較 (提案法4-6 vs 4-7)")
+#     ax_var.grid(True, alpha=0.3)
+#     ax_var.legend(loc='best')
+#     plt.tight_layout()
+
+#     overlay_plot_path = os.path.join(comparison_dir, "filter_variance_history_overlay.png")
+#     # plt.savefig(overlay_plot_path, dpi=300, bbox_inches='tight')
+#     # print(f"フィルタ係数分散比較グラフを保存: {overlay_plot_path}")
+# else:
+#     print("フィルタ係数分散履歴が空のため、比較グラフを作成できません。")
+
+# # === 極座標分離学習の可視化 ===
+# print("\n--- 極座標分離学習の統計を可視化 ---")
+# fig_polar, (ax_p1, ax_p2) = plt.subplots(2, 1, figsize=(12, 8))
+
+# time_axis_updates = np.arange(len(amplitude_update_history)) * hop_size / fs
+
+# # 上段: 振幅更新量の推移
+# ax_p1.plot(time_axis_updates, amplitude_update_history, 'b-', linewidth=1.5, alpha=0.7, label='振幅更新量')
+# if is_non_stationary:
+#     for i, t in enumerate(plot_change_times):
+#         ax_p1.axvline(x=t, color='r', linestyle='--', alpha=0.5, label='環境変化' if i == 0 else None)
+# ax_p1.set_ylabel('振幅更新量', fontsize=12)
+# ax_p1.set_title('振幅成分の更新量推移（真値差分ベース）', fontsize=14, fontweight='bold')
+# ax_p1.grid(True, alpha=0.3)
+# ax_p1.legend(loc='best')
+# ax_p1.set_xlim([0, T])
+
+# # 下段: 位相更新量の推移
+# ax_p2.plot(time_axis_updates, phase_update_history, 'r-', linewidth=1.5, alpha=0.7, label='位相更新量')
+# if is_non_stationary:
+#     for i, t in enumerate(plot_change_times):
+#         ax_p2.axvline(x=t, color='r', linestyle='--', alpha=0.5, label='環境変化' if i == 0 else None)
+# ax_p2.set_xlabel('時間 [s]', fontsize=12)
+# ax_p2.set_ylabel('位相更新量', fontsize=12)
+# ax_p2.set_title('位相成分の更新量推移（真値差分ベース）', fontsize=14, fontweight='bold')
+# ax_p2.grid(True, alpha=0.3)
+# ax_p2.legend(loc='best')
+# ax_p2.set_xlim([0, T])
+# plt.tight_layout()
+# plt.savefig('polar_learning_updates.png', dpi=300, bbox_inches='tight')
+# print("極座標学習の更新量グラフ保存: polar_learning_updates.png")
+
+# === ステップサイズの推移を可視化 ===
+if len(mu_amplitude_history) > 0 and len(mu_phase_history) > 0:
+    print("ステップサイズの推移を描画中...")
+    time_axis_mu = np.arange(len(mu_amplitude_history)) * hop_size / fs
+    
+    fig_mu, axes_mu = plt.subplots(4, 1, figsize=(12, 12))
+    
+    # 上段: 振幅ステップサイズ
+    axes_mu[0].plot(time_axis_mu, mu_amplitude_history, 'b-', linewidth=1.5, alpha=0.8, label='振幅μ')
+    if is_non_stationary:
+        for i, t in enumerate(plot_change_times):
+            axes_mu[0].axvline(x=t, color='r', linestyle='--', alpha=0.5, label='環境変化' if i == 0 else None)
+    axes_mu[0].set_ylabel('振幅ステップサイズ μ_amp', fontsize=12)
+    axes_mu[0].set_title('真値差分ベースのステップサイズ推移（位相比率動的調整）', 
+                         fontsize=14, fontweight='bold')
+    axes_mu[0].grid(True, alpha=0.3)
+    axes_mu[0].legend(loc='best')
+    axes_mu[0].set_xlim([0, T])
+    # y軸の範囲を自動調整
+    amp_min, amp_max = np.min(mu_amplitude_history), np.max(mu_amplitude_history)
+    amp_margin = max((amp_max - amp_min) * 0.05, 0.01)
+    axes_mu[0].set_ylim([amp_min - amp_margin, amp_max + amp_margin])
+    # 統計情報をテキストで表示
+    amp_stats_text = f'Min: {amp_min:.4f}, Max: {amp_max:.4f}, Mean: {np.mean(mu_amplitude_history):.4f}'
+    axes_mu[0].text(0.02, 0.98, amp_stats_text, transform=axes_mu[0].transAxes, 
+                    fontsize=9, verticalalignment='top', bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
+    
+    # 中段: 位相ステップサイズ
+    axes_mu[1].plot(time_axis_mu, mu_phase_history, 'r-', linewidth=1.5, alpha=0.8, label='位相μ')
+    if is_non_stationary:
+        for i, t in enumerate(plot_change_times):
+            axes_mu[1].axvline(x=t, color='r', linestyle='--', alpha=0.5, label='環境変化' if i == 0 else None)
+    axes_mu[1].set_ylabel('位相ステップサイズ μ_phase', fontsize=12)
+    axes_mu[1].grid(True, alpha=0.3)
+    axes_mu[1].legend(loc='best')
+    axes_mu[1].set_xlim([0, T])
+    # y軸の範囲を自動調整
+    phase_min, phase_max = np.min(mu_phase_history), np.max(mu_phase_history)
+    phase_margin = max((phase_max - phase_min) * 0.05, 0.01)
+    axes_mu[1].set_ylim([phase_min - phase_margin, phase_max + phase_margin])
+    # 統計情報をテキストで表示
+    phase_stats_text = f'Min: {phase_min:.4f}, Max: {phase_max:.4f}, Mean: {np.mean(mu_phase_history):.4f}'
+    axes_mu[1].text(0.02, 0.98, phase_stats_text, transform=axes_mu[1].transAxes, 
+                    fontsize=9, verticalalignment='top', bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
+    
+    axes_mu[2].axis('off')
+    axes_mu[3].axis('off')
+    
+    plt.tight_layout()
+    # plt.savefig('step_size_history_target_diff.png', dpi=300, bbox_inches='tight')
+    # print("ステップサイズ推移グラフ保存: step_size_history_target_diff.png")
+
+# # 真値差分指標の可視化
+# if len(target_diff_bright_history) > 0:
+#     time_axis_diff = np.arange(len(target_diff_bright_history)) * hop_size / fs
+#     plt.figure(figsize=(10, 5))
+#     plt.plot(time_axis_diff, np.array(target_diff_bright_history) * 100.0, label='Bright diff ratio [%]', color='navy')
+#     plt.plot(time_axis_diff, np.array(target_diff_dark_history) * 100.0, label='Dark diff ratio [%]', color='crimson')
+#     plt.plot(time_axis_diff, np.array(alignment_metric_history) * 100.0, label='Alignment metric [%]', color='darkgreen', linewidth=2, alpha=0.8)
+#     plt.axhline(target_alignment_ratio * 100.0, color='k', linestyle='--', linewidth=1.0, label='Target ratio')
+#     if is_non_stationary:
+#         for i, t in enumerate(plot_change_times):
+#             plt.axvline(x=t, color='r', linestyle='--', linewidth=1.2, alpha=0.6, label='環境変化' if i == 0 else None)
+#     plt.xlabel('時間 [s]')
+#     plt.ylabel('差分比 [%]')
+#     plt.title('真値差分指標の推移 (振幅基準)')
+#     plt.grid(True, alpha=0.3)
+#     plt.legend()
+#     plt.tight_layout()
+#     # plt.savefig('target_difference_metrics.png', dpi=300, bbox_inches='tight')
+#     # print('真値差分指標グラフ保存: target_difference_metrics.png')
+
+# # === 整合性メトリクスの推移 ===
+# if len(alignment_metric_history) > 0:
+#     print("整合性メトリクスの推移を描画中...")
+#     time_axis_alignment = np.arange(len(alignment_metric_history)) * hop_size / fs
+#     alignment_array = np.array(alignment_metric_history)
+#     moving_avg_window_alignment = min(10, len(alignment_array))
+#     if moving_avg_window_alignment >= 2:
+#         alignment_smooth = np.convolve(
+#             alignment_array,
+#             np.ones(moving_avg_window_alignment) / moving_avg_window_alignment,
+#             mode='valid'
+#         )
+#         alignment_time_smooth = time_axis_alignment[moving_avg_window_alignment - 1:]
+#     else:
+#         alignment_smooth = alignment_array
+#         alignment_time_smooth = time_axis_alignment
+
+#     plt.figure(figsize=(8, 4))
+#     plt.plot(time_axis_alignment, alignment_array, label='整合性メトリクス', color='teal', alpha=0.4, linewidth=1.0)
+#     if len(alignment_smooth) > 0:
+#         plt.plot(alignment_time_smooth, alignment_smooth, label=f'移動平均 ({moving_avg_window_alignment}点)', color='teal', linewidth=2.0)
+#     if is_non_stationary:
+#         for i, t in enumerate(plot_change_times):
+#             plt.axvline(x=t, color='r', linestyle='--', label='プラント変化' if i == 0 else None)
+#     plt.title('学習中の整合性メトリクスの推移')
+#     plt.xlabel('時間 [s]')
+#     plt.ylabel('整合性メトリクス')
+#     plt.grid(True)
+#     plt.legend()
+#     plt.tight_layout()
+#     # plt.savefig('alignment_metric_history.png', dpi=300, bbox_inches='tight')
+#     # print('整合性メトリクス推移グラフ保存: alignment_metric_history.png')
+
+# === 4. シミュレーション結果の評価 ===
+print("\n--- 4. シミュレーション結果の評価 ---")
+freq_axis = np.fft.rfftfreq(L_fft, 1/fs)
+n_freq_bins = len(freq_axis)
+W_final_freq = W[:, :n_freq_bins]
+
+if is_non_stationary:
+    H_A_final_eval = np.mean(H_A2_true, axis=0)[:,:n_freq_bins]
+    H_B_final_eval = np.mean(H_B2_true, axis=0)[:,:n_freq_bins]
+else:
+    H_A_final_eval = np.mean(H_A1_true, axis=0)[:,:n_freq_bins]
+    H_B_final_eval = np.mean(H_B1_true, axis=0)[:,:n_freq_bins]
+
+P_A = np.sum(H_A_final_eval * W_final_freq, axis=0)
+P_B = np.sum(H_B_final_eval * W_final_freq, axis=0)
+acoustic_contrast = 20 * np.log10(np.abs(P_A) + epsilon) - 20 * np.log10(np.abs(P_B) + epsilon)
+
+plt.figure(figsize=(8, 4))
+ax = plt.gca()
+plt.plot(freq_axis, acoustic_contrast, label='音響コントラスト (A-B)', color='purple', linewidth=2)
+ax.axvspan(0, control_low_freq, color='lightgray', alpha=0.7, label='制御範囲外', zorder=1)
+ax.axvspan(control_high_freq, fs / 2, color='lightgray', alpha=0.7, zorder=1)
+plt.xlim(0, fs / 2)
+plt.xlabel('周波数 [Hz]')
+plt.ylabel('音響コントラスト [dB]')
+plt.title('学習後のフィルタによる音響コントラストの周波数特性（非線形スケール係数制御）')
+plt.grid(True, which="both", ls="--")
+plt.legend()
+plt.tight_layout()
+
+# --- 全体の平均性能の評価 ---
+eval_lowcut = 100.0
+eval_highcut = 1000.0
+band_indices = np.where((freq_axis >= eval_lowcut) & (freq_axis <= eval_highcut))[0]
+if len(band_indices) > 0:
+    avg_contrast_in_band = np.mean(acoustic_contrast[band_indices])
+    print(f"\n--- 全体の平均性能 ({eval_lowcut:.0f} - {eval_highcut:.0f} Hz) ---")
+    print(f"平均音響コントラスト: {avg_contrast_in_band:.2f} dB")
+
+print("\n--- 全体の平均性能 (時間領域・最終値) ---")
+blocks_per_second = fs // hop_size
+if len(ac_history) >= blocks_per_second:
+    final_ac_time_domain = np.mean(ac_history[-blocks_per_second:])
+    print(f"最終音響コントラスト (時間領域): {final_ac_time_domain:.2f} dB")
+else:
+    final_ac_time_domain = np.mean(ac_history)
+    print(f"最終音響コントラスト (時間領域): {final_ac_time_domain:.2f} dB")
+
+# === 5. 学習過程の可視化 ===
+print("\n--- 5. 学習過程の可視化 ---")
+
+# 収束速度の評価（AC値ベース、0dBを初期値として）
+print("\n--- 収束速度の評価 (AC値ベース、0dB基準) ---")
+ac_array = np.array(ac_history)
+time_per_block = hop_size / fs
+
+# 移動平均ウィンドウサイズ
+moving_avg_window = 10
+
+if is_non_stationary:
+    # プラント変化時刻のブロックインデックス
+    change_block_index = int(change_time_s / time_per_block)
+    
+    # プラント変化前の評価（0dBから最終値までの時定数）
+    transient_period_ratio = 0.05
+    start_eval_index = int(change_block_index * transient_period_ratio)
+    
+    if change_block_index - start_eval_index > moving_avg_window:
+        ac_before = ac_array[start_eval_index:change_block_index]
+        
+        # 移動平均を計算
+        ac_before_smooth = np.convolve(ac_before, np.ones(moving_avg_window)/moving_avg_window, mode='valid')
+        
+        AC_initial = 0.0  # 0dBを初期値とする
+        final_ac_start_index = int(len(ac_before_smooth) * 0.8)
+        AC_final = np.mean(ac_before_smooth[final_ac_start_index:])
+        total_rise = AC_final - AC_initial
+        AC_target = AC_initial + total_rise * (1 - 1 / np.e)
+        convergence_indices = np.where(ac_before_smooth > AC_target)[0]
+        
+        if len(convergence_indices) > 0:
+            # 移動平均により遅延した分を補正
+            convergence_block_index = convergence_indices[0] + start_eval_index + (moving_avg_window // 2)
+            convergence_time = convergence_block_index * time_per_block
+            print(f"学習の時定数 (プラント変化前): {convergence_time:.4f} 秒  ({convergence_block_index} ブロック)")
+            print(f"  初期AC: {AC_initial:.2f} dB -> 最終AC: {AC_final:.2f} dB (上昇量: {total_rise:.2f} dB)")
+            print(f"  目標AC (63.2%): {AC_target:.2f} dB")
+        else:
+            print("プラント変化前: 収束が完了しなかったか、評価期間が短すぎます。")
+    else:
+        print("プラント変化前: 評価するにはデータが少なすぎます。")
+    
+    # # プラント変化後の評価（一度最小値まで下がってから上昇する過程で時定数を計算）
+    # if len(ac_array) - change_block_index > moving_avg_window + 10:
+    #     ac_after = ac_array[change_block_index:]
+        
+    #     # 移動平均を計算
+    #     ac_after_smooth = np.convolve(ac_after, np.ones(moving_avg_window)/moving_avg_window, mode='valid')
+        
+    #     # 最初の156ブロック（約5秒）以内で最小値を探す（ACが下がりきった地点）
+    #     search_window = min(156, len(ac_after_smooth) // 2)
+    #     min_index = np.argmin(ac_after_smooth[:search_window])
+    #     AC_min = ac_after_smooth[min_index]
+        
+    #     # 最小値以降のデータで時定数を計算
+    #     ac_after_recovery = ac_after_smooth[min_index:]
+    #     AC_initial_after = 0.0  # 0dBを初期値とする
+    #     final_ac_start_index = int(len(ac_after_recovery) * 0.8)
+    #     AC_final_after = np.mean(ac_after_recovery[final_ac_start_index:])
+    #     total_rise_after = AC_final_after - AC_initial_after
+    #     AC_target_after = AC_initial_after + total_rise_after * (1 - 1 / np.e)
+        
+    #     convergence_indices_after = np.where(ac_after_recovery > AC_target_after)[0]
+        
+    #     if len(convergence_indices_after) > 0:
+    #         # プラント変化後のブロック数：最小値地点 + 収束地点
+    #         convergence_block_relative = min_index + convergence_indices_after[0]
+    #         convergence_time_after = convergence_block_relative * time_per_block
+    #         absolute_time = change_time_s + convergence_time_after
+                        
+    #         print(f"\n学習の時定数 (プラント変化後、30秒地点から): {convergence_time_after:.4f} 秒  ({convergence_block_relative} ブロック)")
+    #         print(f"  最小AC: {AC_min:.2f} dB (プラント変化後 {min_index * time_per_block:.2f} 秒)")
+    #         print(f"  初期AC: {AC_initial_after:.2f} dB -> 最終AC: {AC_final_after:.2f} dB (上昇量: {total_rise_after:.2f} dB)")
+    #         print(f"  目標AC (63.2%): {AC_target_after:.2f} dB")
+    #     else:
+    #         print("プラント変化後: 収束が完了しなかったか、評価期間が短すぎます。")
+    # else:
+    #     print("プラント変化後: 評価するにはデータが少なすぎます。")
+else:
+    # 非定常でない場合（AC値ベース、0dBを初期値として）
+    transient_period_ratio = 0.05
+    start_eval_index = int(len(ac_array) * transient_period_ratio)
+    
+    # 移動平均ウィンドウサイズ
+    moving_avg_window = 10
+    
+    if len(ac_array) - start_eval_index > moving_avg_window:
+        ac_eval = ac_array[start_eval_index:]
+        
+        # 移動平均を計算
+        ac_eval_smooth = np.convolve(ac_eval, np.ones(moving_avg_window)/moving_avg_window, mode='valid')
+        
+        AC_initial = 0.0  # 0dBを初期値とする
+        final_ac_start_index = int(len(ac_eval_smooth) * 0.8)
+        AC_final = np.mean(ac_eval_smooth[final_ac_start_index:])
+        total_rise = AC_final - AC_initial
+        AC_target = AC_initial + total_rise * (1 - 1 / np.e)
+        convergence_indices = np.where(ac_eval_smooth > AC_target)[0]
+        
+        if len(convergence_indices) > 0:
+            # 移動平均により遅延した分を補正
+            convergence_block_index = convergence_indices[0] + start_eval_index + (moving_avg_window // 2)
+            convergence_time = convergence_block_index * time_per_block
+            print(f"学習の時定数: {convergence_time:.4f} 秒  ({convergence_block_index} ブロック)")
+            print(f"  初期AC: {AC_initial:.2f} dB -> 最終AC: {AC_final:.2f} dB (上昇量: {total_rise:.2f} dB)")
+            print(f"  目標AC (63.2%): {AC_target:.2f} dB")
+        else:
+            print("収束が完了しなかったか、評価期間が短すぎます。")
+    else:
+        print("評価するにはデータが少なすぎます。")
+
+# 誤差の収束曲線
+time_axis_err = np.arange(len(error_history_B)) * hop_size / fs
+plt.figure(figsize=(8, 4))
+plt.plot(time_axis_err, 10 * np.log10(np.maximum(epsilon, error_history_A)), label='ブライトゾーン誤差 $E_A$')
+plt.plot(time_axis_err, 10 * np.log10(np.maximum(epsilon, error_history_B)), label=f'ダークゾーン誤差 $E_B$ (重み $\\alpha$={alpha})')
+if is_non_stationary:
+    for i, t in enumerate(plot_change_times):
+        plt.axvline(x=t, color='r', linestyle='--', label='プラント変化' if i == 0 else None)
+plt.title('学習中の誤差信号パワー（非線形スケール係数制御）')
+plt.xlabel('時間 [s]')
+plt.ylabel('誤差パワー [dB]')
+plt.grid(True)
+plt.legend()
+plt.tight_layout()
+
+# 学習後のフィルタ係数
+plt.figure(figsize=(8, 4))
+for j in range(n_speakers):
+    if j == fixed_index:
+        plt.plot(w_final[j, :], label=f'スピーカー {j+1} (固定)', linestyle='--')
+    else:
+        plt.plot(w_final[j, :], label=f'スピーカー {j+1}')
+plt.title('学習後の適応フィルタ係数 (時間領域) - 非線形スケール係数制御')
+plt.xlabel('タップ数')
+plt.ylabel('係数値')
+plt.grid(True)
+plt.legend()
+plt.tight_layout()
+
+# === プラント同定誤差の推移を可視化 ===
+print("\n--- プラント同定誤差の推移を可視化 ---")
+time_axis_ident = np.arange(len(ident_error_history_A)) * hop_size / fs
+
+# dB表記に変換 (ゼロ除算防止のためのepsilonを加算)
+ident_error_A_db = 10 * np.log10(np.array(ident_error_history_A) + epsilon)
+ident_error_B_db = 10 * np.log10(np.array(ident_error_history_B) + epsilon)
+
+fig_ident, ax_ident = plt.subplots(figsize=(10, 5))
+ax_ident.plot(time_axis_ident, ident_error_A_db, label='同定誤差 (ブライトゾーン)', color='tab:red', alpha=0.8)
+ax_ident.plot(time_axis_ident, ident_error_B_db, label='同定誤差 (ダークゾーン)', color='tab:blue', alpha=0.8)
+
+if is_non_stationary:
+    for i, t in enumerate(plot_change_times):
+        ax_ident.axvline(x=t, color='black', linestyle='--', linewidth=1.5, alpha=0.7, label='プラント変化' if i == 0 else None)
+
+ax_ident.set_xlabel('時間 [s]')
+ax_ident.set_ylabel('同定誤差パワー [dB]')
+ax_ident.set_title('ステージ1: プラントモデル同定誤差の推移')
+ax_ident.grid(True, alpha=0.3)
+ax_ident.legend(loc='best')
+plt.tight_layout()
+# グラフを保存する場合は以下のコメントアウトを外す
+# plt.savefig('plant_identification_error.png', dpi=300, bbox_inches='tight')
+
+# === 6. 学習過程のAC推移を可視化 ===
+print("\n--- 6. 学習過程のAC推移を可視化 ---")
+plt.figure(figsize=(8, 4))
+time_axis_ac = np.arange(len(ac_history)) * hop_size / fs
+plt.plot(time_axis_ac, ac_history, label='音響コントラスト (AC)', color='purple', linewidth=2)
+if is_non_stationary:
+    for i, t in enumerate(plot_change_times):
+        plt.axvline(x=t, color='r', linestyle='--', label='プラント変化' if i == 0 else None)
+plt.title('学習中の音響コントラスト(AC)の推移（非線形スケール係数制御）')
+plt.xlabel('時間 [s]')
+plt.ylabel('音響コントラスト [dB]')
+plt.grid(True)
+plt.legend()
+plt.tight_layout()
+
+# # === 7. 振幅・位相ずれの時間推移 ===
+# print("\n--- 7. 振幅・位相ずれの時間推移 ---")
+# time_axis_error = np.arange(len(amplitude_error_bright_history)) * hop_size / fs
+
+# # 振幅ずれのプロット
+# fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+
+# # (1) ブライトゾーン: 振幅ずれ（dBで表示）
+# ax1 = axes[0, 0]
+# amplitude_error_bright_array = np.array(amplitude_error_bright_history)
+# amplitude_bright_db = 20 * np.log10(amplitude_error_bright_array + epsilon)
+# ax1.plot(time_axis_error, amplitude_bright_db, color='blue', linewidth=2, label='振幅誤差レベル')
+# if is_non_stationary:
+#     for i, t in enumerate(plot_change_times):
+#         ax1.axvline(x=t, color='r', linestyle='--', linewidth=2, alpha=0.7, label='プラント変化' if i == 0 else None)
+# ax1.set_xlabel('時間 [s]', fontsize=12)
+# ax1.set_ylabel('振幅誤差レベル [dB]', fontsize=12)
+# ax1.set_title('ブライトゾーン: 振幅ずれ（目標信号からのずれ）', fontsize=13, fontweight='bold')
+# ax1.grid(True, alpha=0.3)
+# ax1.legend()
+
+# # (2) ブライトゾーン: 位相ずれ（[-π, π]の範囲）
+# ax2 = axes[0, 1]
+# phase_error_bright_array = np.array(phase_error_bright_history)
+# ax2.plot(time_axis_error, np.rad2deg(phase_error_bright_array), color='green', linewidth=2, label='位相誤差')
+# if is_non_stationary:
+#     for i, t in enumerate(plot_change_times):
+#         ax2.axvline(x=t, color='r', linestyle='--', linewidth=2, alpha=0.7, label='プラント変化' if i == 0 else None)
+# ax2.set_xlabel('時間 [s]', fontsize=12)
+# ax2.set_ylabel('位相誤差 [度]', fontsize=12)
+# ax2.set_title('ブライトゾーン: 位相ずれ（目標信号からのずれ、[-180°, 180°]）', fontsize=13, fontweight='bold')
+# ax2.set_ylim([-180, 180])
+# ax2.grid(True, alpha=0.3)
+# ax2.legend()
+
+# # (3) ダークゾーン: 振幅（絶対値）
+# ax3 = axes[1, 0]
+# amplitude_error_dark_array = np.array(amplitude_error_dark_history)
+# amplitude_dark_db = 20 * np.log10(amplitude_error_dark_array + epsilon)
+# ax3.plot(time_axis_error, amplitude_dark_db, color='red', linewidth=2, label='振幅レベル')
+# if is_non_stationary:
+#     for i, t in enumerate(plot_change_times):
+#         ax3.axvline(x=t, color='r', linestyle='--', linewidth=2, alpha=0.7, label='プラント変化' if i == 0 else None)
+# ax3.set_xlabel('時間 [s]', fontsize=12)
+# ax3.set_ylabel('振幅レベル [dB]', fontsize=12)
+# ax3.set_title('ダークゾーン: 振幅レベル（目標はゼロ）', fontsize=13, fontweight='bold')
+# ax3.grid(True, alpha=0.3)
+# ax3.legend()
+
+# # (4) ダークゾーン: 位相（[-π, π]の範囲）
+# ax4 = axes[1, 1]
+# phase_error_dark_array = np.array(phase_error_dark_history)
+# ax4.plot(time_axis_error, np.rad2deg(phase_error_dark_array), color='orange', linewidth=2, label='位相')
+# if is_non_stationary:
+#     for i, t in enumerate(plot_change_times):
+#         ax4.axvline(x=t, color='r', linestyle='--', linewidth=2, alpha=0.7, label='プラント変化' if i == 0 else None)
+# ax4.set_xlabel('時間 [s]', fontsize=12)
+# ax4.set_ylabel('位相 [度]', fontsize=12)
+# ax4.set_title('ダークゾーン: 位相（[-180°, 180°]）', fontsize=13, fontweight='bold')
+# ax4.set_ylim([-180, 180])
+# ax4.grid(True, alpha=0.3)
+# ax4.legend()
+
+# plt.tight_layout()
+
+# # 統計情報を出力
+# print(f"\nブライトゾーン振幅ずれ:")
+# print(f"  平均: {np.mean(amplitude_bright_db):.2f} dB")
+# print(f"  最終値: {amplitude_bright_db[-1]:.2f} dB")
+# print(f"\nブライトゾーン位相ずれ:")
+# print(f"  平均: {np.rad2deg(np.mean(phase_error_bright_array)):.2f}度")
+# print(f"  最終値: {np.rad2deg(phase_error_bright_array[-1]):.2f}度")
+# print(f"\nダークゾーン振幅レベル:")
+# print(f"  平均: {np.mean(amplitude_dark_db):.2f} dB")
+# print(f"  最終値: {amplitude_dark_db[-1]:.2f} dB")
+# print(f"\nダークゾーン位相:")
+# print(f"  平均: {np.rad2deg(np.mean(phase_error_dark_array)):.2f}度")
+# print(f"  最終値: {np.rad2deg(phase_error_dark_array[-1]):.2f}度")
+
+
+
+# === 最後の5秒間の平均性能を計算 ===
+print("\n" + "=" * 60)
+print("【最後の5秒間の平均性能】")
+print("=" * 60)
+
+# ACの最後の5秒間（ac_historyはhop_size/fs秒ごとのサンプル）
+ac_sample_rate = fs / hop_size  # サンプル/秒
+ac_samples_5s = int(5 * ac_sample_rate)  # 5秒分のサンプル数
+if len(ac_history) >= ac_samples_5s:
+    ac_final_5s = np.mean(ac_history[-ac_samples_5s:])
+    print(f"AC (最後の5秒): {ac_final_5s:.2f} dB")
+else:
+    ac_final_all = np.mean(ac_history)
+    print(f"AC (全期間): {ac_final_all:.2f} dB (5秒未満のデータ)")
+
+# SDR/PESQの最後の5秒間（0.5秒ごとのサンプル）
+sdr_pesq_sample_rate = 1.0 / (hop_length / fs)  # サンプル/秒
+sdr_pesq_samples_5s = int(5 * sdr_pesq_sample_rate)  # 5秒分のサンプル数
+if len(sdr_history) >= sdr_pesq_samples_5s:
+    sdr_final_5s = np.mean(sdr_history[-sdr_pesq_samples_5s:])
+    pesq_final_5s = np.mean(pesq_history[-sdr_pesq_samples_5s:])
+    print(f"SDR (最後の5秒): {sdr_final_5s:.2f} dB")
+    print(f"PESQ (最後の5秒): {pesq_final_5s:.3f}")
+else:
+    sdr_final_all = np.mean(sdr_history)
+    pesq_final_all = np.mean(pesq_history)
+    print(f"SDR (全期間): {sdr_final_all:.2f} dB (5秒未満のデータ)")
+    print(f"PESQ (全期間): {pesq_final_all:.3f} (5秒未満のデータ)")
+
+
+# # === 8. ブライト/ダークゾーン波形の重ね合わせ表示 ===
+# print("\n--- ブライト/ダークゾーン波形表示を生成 ---")
+# if output_signal_full and dark_output_signal_full:
+#     bright_waveform = np.concatenate(output_signal_full)
+#     dark_waveform = np.concatenate(dark_output_signal_full)
+#     max_len_wave = min(len(bright_waveform), len(dark_waveform), n_samples)
+#     time_axis_wave = np.arange(max_len_wave) / fs
+
+#     fig_wave, ax_wave = plt.subplots(figsize=(9, 4.5))
+#     ax_wave.plot(time_axis_wave, bright_waveform[:max_len_wave], color='tab:red', linewidth=0.8)
+#     ax_wave.plot(time_axis_wave, dark_waveform[:max_len_wave], color='tab:blue', linewidth=0.8)
+#     if is_non_stationary:
+#         for t in plot_change_times:
+#             ax_wave.axvline(x=t, color='red', linestyle='--', linewidth=1.2)
+
+#     ax_wave.set_xlabel('時間 [s]')
+#     ax_wave.set_ylabel('音圧 [Pa]')
+#     ax_wave.set_title('ブライト/ダークゾーン波形 (100秒)')
+#     ax_wave.set_xlim(0, T)
+#     ax_wave.set_ylim(-6.0, 6.0)
+
+#     fig_wave.tight_layout()
+#     waveform_plot_dir = os.path.join(SCRIPT_DIR, 'waveform_plots')
+#     os.makedirs(waveform_plot_dir, exist_ok=True)
+#     overlay_waveform_path = os.path.join(waveform_plot_dir, 'bright_dark_waveforms.png')
+#     # fig_wave.savefig(overlay_waveform_path, dpi=300, bbox_inches='tight')
+#     plt.close(fig_wave)
+#     # print(f"ブライト/ダーク波形グラフを保存: {overlay_waveform_path}")
+# else:
+#     print("波形を表示するためのデータが不足しています。")
+
+
+# # ★★★ ここから追加 ★★★
+# print("\n--- 特定時点の音声データを保存 (提案法4-9) ---")
+# output_audio_dir = "提案法4-9_simulation_audio_clips"
+# os.makedirs(output_audio_dir, exist_ok=True)
+
+# def save_wav_clip(filename, data_samples, fs):
+#     """音声サンプルリストをWAVファイルとして保存する関数（正規化なし）"""
+#     if not data_samples:
+#         print(f"{filename} のデータが収集されませんでした。スキップします。")
+#         return
+    
+#     # PythonリストをNumpy配列に変換
+#     audio_data = np.array(data_samples, dtype=np.float32)
+    
+#     # --- 音量の正規化処理を削除 ---
+#     # 浮動小数点数の信号を16-bit整数形式に直接変換します。
+#     # これにより、各ファイル間の「相対的な音量差」がそのまま保たれます。
+#     audio_int16 = np.int16(audio_data * 32767)
+    
+#     # ファイルに書き出し
+#     filepath = os.path.join(output_audio_dir, filename)
+#     wavfile.write(filepath, fs, audio_int16)
+#     print(f"音声クリップを {filepath} に保存しました（正規化なし）。")
+
+# # 収集したデータをWAVファイルとして保存
+# save_wav_clip("bright_zone_29s-30s.wav", audio_clip_B_29s, fs)
+# save_wav_clip("dark_zone_29s-30s.wav", audio_clip_D_29s, fs)
+# save_wav_clip("bright_zone_99s-100s.wav", audio_clip_B_99s, fs)
+# save_wav_clip("dark_zone_99s-100s.wav", audio_clip_D_99s, fs)
+# # ★★★ ここまで追加 ★★★
+
+
+plt.show()
