@@ -9,5 +9,3 @@ pesq==0.0.4
 pystoi
 mir_eval==0.8.2
 optuna
-soundfile
-setuptools>=68

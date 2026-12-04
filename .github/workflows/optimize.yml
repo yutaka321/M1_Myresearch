@@ -1,0 +1,95 @@
+name: Optuna Parameter Optimization
+
+on:
+  # 手動トリガー（GitHubのActions画面から実行）
+  workflow_dispatch:
+    inputs:
+      n_trials:
+        description: 'Number of Optuna trials'
+        required: true
+        default: '100'
+        type: string
+      timeout:
+        description: 'Timeout in seconds (leave empty for default 20000s)'
+        required: false
+        type: string
+      resume_from_artifact:
+        description: 'Resume from artifact number (leave empty for new run)'
+        required: false
+        type: string
+
+  # 自動実行したい場合のみコメントアウトを外してください
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - 'optimize_circular.py'
+  #     - '.github/workflows/optimize.yml'
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350  # 6時間以内に設定（GitHubの制限対策）
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsndfile1 ffmpeg
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Create output directories
+        run: |
+          mkdir -p optuna_outputs
+          mkdir -p optuna_outputs/databases
+
+      - name: Run Optuna optimization
+        env:
+          TRIALS: ${{ github.event_name == 'push' && '2000' || github.event.inputs.n_trials || '100' }}
+          TIMEOUT: ${{ github.event.inputs.timeout || '20000' }}
+        run: |
+          TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+          STUDY_NAME="circular-speaker-${TIMESTAMP}"
+          DB_PATH="optuna_outputs/databases/${STUDY_NAME}.db"
+          SUMMARY_PATH="optuna_outputs/${STUDY_NAME}_summary.json"
+          CSV_PATH="optuna_outputs/${STUDY_NAME}_trials.csv"
+
+          python 1123_スピーカー真円形_optuna.py \
+            --trials ${TRIALS} \
+            --timeout ${TIMEOUT} \
+            --study-name ${STUDY_NAME} \
+            --sqlite-path ${DB_PATH} \
+            --summary-path ${SUMMARY_PATH} \
+            --trials-csv ${CSV_PATH}
+
+      - name: Upload optimization results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: optuna-results-${{ github.run_number }}
+          path: |
+            optuna_outputs/*.json
+            optuna_outputs/*.csv
+            optuna_outputs/databases/*.db
+          retention-days: 90
+
+      - name: Display best parameters
+        if: success()
+        run: |
+          echo "=== Optimization completed successfully ==="
+          if ls optuna_outputs/*_summary.json 1> /dev/null 2>&1; then
+            cat optuna_outputs/*_summary.json
+          fi
