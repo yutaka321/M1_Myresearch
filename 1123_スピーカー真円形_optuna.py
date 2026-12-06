@@ -228,6 +228,7 @@ def run_simulation(params: dict[str, float]) -> dict[str, float]:
     x_buffer = np.zeros(L_fft)
     power_time_avg_control = np.zeros(L_fft)
     ac_history: list[float] = []
+    dark_error_power_history: list[float] = []
     target_diff_bright_history: list[float] = []
     target_diff_dark_history: list[float] = []
     reference_mic_signal_full: list[np.ndarray] = []
@@ -375,12 +376,20 @@ def run_simulation(params: dict[str, float]) -> dict[str, float]:
         ac_history.append(
             float(10 * np.log10(power_A / (power_B + epsilon) + epsilon))
         )
+        dark_error_power_history.append(
+            float(10 * np.log10(max(float(power_B), epsilon)))
+        )
         reference_mic_signal_full.append(d_A_primary_control_valid.copy())
         output_mic_signal_full.append(p_A_valid_time.copy())
 
     ac_array = np.asarray(ac_history)
     ac_samples_5s = int(5 * fs / hop_size)
     final_ac = float(np.mean(ac_array[-ac_samples_5s:]))
+    final_dark_error_power_db = float(
+        np.mean(dark_error_power_history[-ac_samples_5s:])
+    )
+    if not np.isfinite(final_dark_error_power_db):
+        raise RuntimeError("有効なダークゾーン誤差パワーを計算できませんでした。")
 
     time_per_block = hop_size / fs
     moving_avg_window = 10
@@ -459,6 +468,7 @@ def run_simulation(params: dict[str, float]) -> dict[str, float]:
 
     return {
         "ac": final_ac,
+        "dark_error_power_db": final_dark_error_power_db,
         "tau": tau,
         "sdr": average_valid(sdr_history),
         "pesq": average_valid(pesq_history),
@@ -469,10 +479,10 @@ def objective(trial: optuna.Trial) -> float:
     """Minimize post-change convergence time subject to AC, SDR, and PESQ limits."""
     params = {
         "mu_amplitude_low": trial.suggest_float(
-            "mu_amplitude_low", 0.10, 0.80, step=0.05
+            "mu_amplitude_low", 0.10, 0.50, step=0.05
         ),
         "mu_amplitude_high": trial.suggest_float(
-            "mu_amplitude_high", 0.05, 0.50, step=0.05
+            "mu_amplitude_high", 0.05, 0.40, step=0.05
         ),
         "phase_ratio_initial": trial.suggest_float(
             "phase_ratio_initial", 1.0, 2.0, step=0.1
@@ -480,7 +490,7 @@ def objective(trial: optuna.Trial) -> float:
         "phase_ratio_converged": trial.suggest_float(
             "phase_ratio_converged", 0.5, 1.5, step=0.1
         ),
-        "mu_plant": trial.suggest_float("mu_plant", 0.05, 0.20, step=0.01),
+        "mu_plant": trial.suggest_float("mu_plant", 0.05, 0.20, step=0.05),
         "alpha": trial.suggest_float("alpha", 1.0, 5.0, step=0.5),
         "forgetting_factor": trial.suggest_float(
             "forgetting_factor", 0.85, 0.99, step=0.05
@@ -492,13 +502,13 @@ def objective(trial: optuna.Trial) -> float:
             "alignment_sensitivity", 1.0, 5.0, step=0.5
         ),
         "scale_factor_min": trial.suggest_float(
-            "scale_factor_min", 0.1, 1.0, step=0.1
+            "scale_factor_min", 0.1, 1.5, step=0.1
         ),
         "scale_factor_max": trial.suggest_float(
-            "scale_factor_max", 3.0, 5.0, step=0.2
+            "scale_factor_max", 2.0, 5.0, step=0.5
         ),
         "scale_factor_ac_center": trial.suggest_float(
-            "scale_factor_ac_center", 10.0, 15.0, step=0.5
+            "scale_factor_ac_center", 1.0, 11.0, step=0.5
         ),
         "scale_factor_ac_width": trial.suggest_float(
             "scale_factor_ac_width", 0.5, 5.0, step=0.5
@@ -510,7 +520,7 @@ def objective(trial: optuna.Trial) -> float:
             "phase_ratio_smoothing", 0.85, 0.99, step=0.05
         ),
         "phase_ratio_ac_center": trial.suggest_float(
-            "phase_ratio_ac_center", 5.0, 15.0, step=0.5
+            "phase_ratio_ac_center", 1.0, 11.0, step=0.5
         ),
         "phase_ratio_ac_width": trial.suggest_float(
             "phase_ratio_ac_width", 0.5, 5.0, step=0.5
@@ -547,7 +557,13 @@ def objective(trial: optuna.Trial) -> float:
     constraint_ac = results["ac"] >= 8.00
     constraint_sdr = results["sdr"] >= 12.0
     constraint_pesq = results["pesq"] >= 4.000
-    constraints_satisfied = constraint_ac and constraint_sdr and constraint_pesq
+    constraint_dark_error_power = results["dark_error_power_db"] <= 10.0
+    constraints_satisfied = (
+        constraint_ac
+        and constraint_sdr
+        and constraint_pesq
+        and constraint_dark_error_power
+    )
 
     if constraints_satisfied:
         score = results["tau"]
@@ -559,13 +575,17 @@ def objective(trial: optuna.Trial) -> float:
             score += (12.0 - results["sdr"]) * 1000.0
         if not constraint_pesq:
             score += (4.000 - results["pesq"]) * 5000.0
+        if not constraint_dark_error_power:
+            score += (results["dark_error_power_db"] - 10.0) * 1000.0
 
     print(
         f"Trial {trial.number}: AC={results['ac']:.2f} dB, "
+        f"Dark error power={results['dark_error_power_db']:.2f} dB, "
         f"SDR={results['sdr']:.2f} dB, PESQ={results['pesq']:.3f}, "
         f"Tau={results['tau']:.3f} s, Score={score:.3f}"
     )
     trial.set_user_attr("ac", results["ac"])
+    trial.set_user_attr("dark_error_power_db", results["dark_error_power_db"])
     trial.set_user_attr("sdr", results["sdr"])
     trial.set_user_attr("pesq", results["pesq"])
     trial.set_user_attr("tau", results["tau"])
@@ -582,7 +602,7 @@ def main() -> None:
     parser.add_argument(
         "--study-name",
         type=str,
-        default="1123-circular-speaker",
+        default="1123-circular-speaker-dark-power",
         help="スタディ名",
     )
     parser.add_argument("--sqlite-path", type=str, default=None, help="SQLite DBパス")
@@ -650,9 +670,14 @@ def main() -> None:
         "best_params": study.best_params,
         "best_metrics": {
             key: best_trial.user_attrs.get(key)
-            for key in ("ac", "sdr", "pesq", "tau")
+            for key in ("ac", "dark_error_power_db", "sdr", "pesq", "tau")
         },
-        "constraints": {"min_ac": 8.00, "min_sdr": 12.0, "min_pesq": 4.000},
+        "constraints": {
+            "min_ac": 8.00,
+            "min_sdr": 12.0,
+            "min_pesq": 4.000,
+            "max_dark_error_power_db": 10.0,
+        },
     }
     with open(args.summary_path, "w", encoding="utf-8") as summary_file:
         json.dump(summary, summary_file, indent=2, ensure_ascii=False)
@@ -666,8 +691,12 @@ def main() -> None:
 
     print(f"最良スコア: {study.best_value:.3f}")
     print(f"最良試行番号: {best_trial.number}")
+    best_dark_error_power_db = best_trial.user_attrs.get(
+        "dark_error_power_db", float("nan")
+    )
     print(
         f"最良指標: AC={best_trial.user_attrs['ac']:.2f} dB, "
+        f"Dark error power={best_dark_error_power_db:.2f} dB, "
         f"SDR={best_trial.user_attrs['sdr']:.2f} dB, "
         f"PESQ={best_trial.user_attrs['pesq']:.3f}, "
         f"Tau={best_trial.user_attrs['tau']:.3f} s"
