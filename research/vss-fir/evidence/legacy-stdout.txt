@@ -1,0 +1,31 @@
+RIR計算中...
+RIR計算完了
+{
+  "parameters": {
+    "mu_amplitude_low": 0.15,
+    "mu_amplitude_high": 0.05,
+    "phase_ratio_initial": 1.0,
+    "phase_ratio_converged": 0.8,
+    "mu_plant": 0.05,
+    "alpha": 2.5,
+    "forgetting_factor": 0.85,
+    "target_alignment_ratio": 0.02,
+    "alignment_sensitivity": 4.5,
+    "scale_factor_min": 0.8,
+    "scale_factor_max": 5.0,
+    "scale_factor_ac_center": 4.5,
+    "scale_factor_ac_width": 0.5,
+    "converged_scale_target": 0.5,
+    "phase_ratio_smoothing": 0.95,
+    "phase_ratio_ac_center": 8.5,
+    "phase_ratio_ac_width": 1.5,
+    "max_gain": 2.0
+  },
+  "metrics": {
+    "ac": 8.043554744778195,
+    "dark_error_power_db": 7.531258213219671,
+    "tau": 8.992,
+    "sdr": 12.325677068392098,
+    "pesq": 4.023556238412857
+  }
+}

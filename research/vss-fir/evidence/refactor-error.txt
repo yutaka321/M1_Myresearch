@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/M1_Myresearch-stage1/research/vss-fir/compare.py", line 177, in <module>
+    args.output.write_text(json.dumps(run(args.gain_cap, args.fixed_multiplier),
+  File "/workspace/M1_Myresearch-stage1/research/vss-fir/compare.py", line 87, in run
+    probe = project(np.full(SPEAKERS * TAPS, cap)).reshape(SPEAKERS, TAPS)
+TypeError: project() missing 1 required positional argument: 'cap'

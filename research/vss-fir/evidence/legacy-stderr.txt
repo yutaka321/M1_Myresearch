@@ -1,0 +1,4 @@
+/workspace/M1_Myresearch-stage1/1123_スピーカー真円形_optuna.py:445: FutureWarning: mir_eval.separation.bss_eval_sources
+	Deprecated as of mir_eval version 0.8.
+	It will be removed in mir_eval version 0.9.
+  sdr_val, _, _, _ = mir_eval.separation.bss_eval_sources(
