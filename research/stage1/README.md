@@ -50,3 +50,32 @@ CC=gcc CXX=g++ CFLAGS=-O1 CXXFLAGS=-O1 "$PY" -m pip install -r requirements.txt 
 - 比較に使った 500 Hz の音響コントラストは 3.333663 dB から 14.497833 dB に変化した。明ゾーン NMSE は 0 から 0.024950、暗ゾーン平均二乗振幅は 0.167289 から 0.011640、最大ゲインは 1 から 0.796760、正則化目的関数は 1.339315 から 0.166165。実行は 3.10 で約 0.519 秒、3.12 で約 0.569 秒で、結果 JSON の数値は一致した。
 - `evidence/stage1-runs.json` に、上記のコマンド、全バージョン、時間、標準出力と標準エラーを保存した。ナイキスト周波数 2000 Hz を入力した意図的な失敗（終了コード2）と、0.05秒制限でのタイムアウト（終了コード124）の記録も含む。
 - Node.js v24.22.3 で `node research/2026-12-09/causal_block_gradient.js` と `node research/2026-12-09/projected_vss.js` を再実行した。前者は移動量 0 m / 0.28 m で勾配方向の相対誤差が約 4.34e-8 / 5.04e-9。後者は移動量2条件 × 5周波数で損失増加違反0件、音響コントラスト約 12.06–19.02 dB。両方の標準出力を `evidence/` に保存した。
+
+## 第2段階の手動実験ワークフロー
+
+`.github/workflows/research-experiment.yml` は `workflow_dispatch` 専用。研究ブランチ `research/theoretical-vss-202612` を指定すると、Ubuntu 24.04 と Python 3.10 で依存のインストール、`pip check`、import・構文検査、圧力マッチングを順に実行する。周波数の既定値は 500 Hz。シミュレーションは乱数を使わず、seed を JSON の `null` として記録する。
+
+仮説は、周波数500 Hzの直接音モデルで、正則化付き圧力マッチングが単一スピーカー駆動より正則化目的関数を下げること。配置、目標音場、評価点を固定し、上記の基準法と比較する。実行時には、有限の16×10伝達行列が得られ、目的関数が基準を許容誤差以上に超えないことを検査する。
+
+- ジョブ上限10分、pip インストール上限330秒（停止シグナルから15秒で強制終了）、環境確認・数値実験はそれぞれ子プロセス上限60秒。共通の concurrency グループで同時実行を防ぎ、実行中のジョブは新しい要求で取り消さない。GitHub は同じグループの待機中の実行を新しい要求で置き換える場合がある。
+- GitHub トークンは `contents: read`。チェックアウトの認証情報を Git 設定に保存しない。
+- Artifact 名は `m1-research-<run_id>-<attempt>`、保持期間は7日。要求 SHA・UTC 時刻・周波数・seed は `request.json`、ステップの状態は `outcomes.json`、依存導入の出力は `install.txt` に保存する。各 Python 実行の SHA・実行時間・依存バージョン・終了コードは `run.json`、実験条件と数値は `stdout.txt` の JSON、エラーは `stderr.txt` に含まれる。
+- 実験失敗や子プロセスのタイムアウトでもジョブは失敗扱いとし、`always()` でその時点までの記録をアップロードする。依存導入で停止した場合は数値結果が生成されない。ジョブ自体の強制停止やランナー喪失時は Artifact のアップロードを保証できない。チェックアウトや Python セットアップ自体の診断は GitHub のステップログも参照する。
+
+### GitHub 上での実行条件
+
+GitHub の [手動実行の公式手順](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) では、`workflow_dispatch` を起動するために、そのワークフローが既定ブランチに存在し、実行者にリポジトリの書き込み権限が必要とされる。このリポジトリの既定ブランチは `main`。研究用ブランチへの push だけではこの新規ワークフローを起動できない。既定ブランチにすでにある `optimize.yml` は別の実験を実行する。
+
+プロジェクトの承認を得て両ブランチにワークフローを反映し、Actions と使用アクションの許可・ランナー利用枠を確認した後、Actions 画面の **Run workflow** で研究用ブランチを選ぶ。CLI では以下に相当する。
+
+```sh
+gh workflow run research-experiment.yml \
+  --repo yutaka321/M1_Myresearch \
+  --ref research/theoretical-vss-202612 -f frequency_hz=500
+```
+
+既定ブランチを保護したまま進める間は、上記の隔離環境と `run.py` で同じ Python 実験を再実行し、研究ブランチ側に記録を残す。
+
+### 第2段階のローカル検証
+
+`actionlint 1.7.7` と各シェルステップの `bash -n` を通過。Python 3.10.22 の隔離環境で YAML 内の依存導入・確認・実験コマンドを実行した。500 Hz は終了コード0、2000 Hz の入力エラーは2、検証時だけ上限を0.05秒に短縮した試験は124。毎回 `request.json`、ステップ状態、実験の終了コードと標準出力・標準エラーが生成された。500 Hz のコントラストは基準3.333663 dB、圧力マッチング14.497833 dBで、第1段階の数値と一致した。GitHub ホスト上の実行と Artifact アップロードは未検証。
