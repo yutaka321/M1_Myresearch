@@ -1,0 +1,259 @@
+{
+  "cases": [
+    {
+      "result_type": "simulation",
+      "parameters": {
+        "room_m": [
+          10,
+          8,
+          4
+        ],
+        "sound_speed_m_per_s": 343.0,
+        "sample_rate_hz": 4000,
+        "frequency_hz": 125,
+        "speaker_radius_m": 2.0,
+        "speaker_count": 10,
+        "mic_radius_m": 0.2,
+        "mics_per_zone": 8,
+        "bright_center_m": [
+          4.6,
+          4.5,
+          2.0
+        ],
+        "dark_center_m": [
+          5.4,
+          4.5,
+          2.0
+        ],
+        "image_source_order": 0,
+        "regularization": 0.001,
+        "reference_speaker_zero_based": 5,
+        "seed": null
+      },
+      "transfer_matrix_shape": [
+        16,
+        10
+      ],
+      "reference": {
+        "bright_power": 0.3605479675794839,
+        "dark_power": 0.1673349267811508,
+        "acoustic_contrast_db": 3.3337645375506053,
+        "bright_nmse": 0.0,
+        "peak_gain": 1.0,
+        "objective": 1.3396794142492061
+      },
+      "pressure_matching": {
+        "bright_power": 0.34860458349396684,
+        "dark_power": 0.0038167008360468473,
+        "acoustic_contrast_db": 19.60644972929681,
+        "bright_nmse": 0.008153261907853284,
+        "peak_gain": 1.4656122435952008,
+        "objective": 0.059532104382146525
+      }
+    },
+    {
+      "result_type": "simulation",
+      "parameters": {
+        "room_m": [
+          10,
+          8,
+          4
+        ],
+        "sound_speed_m_per_s": 343.0,
+        "sample_rate_hz": 4000,
+        "frequency_hz": 250,
+        "speaker_radius_m": 2.0,
+        "speaker_count": 10,
+        "mic_radius_m": 0.2,
+        "mics_per_zone": 8,
+        "bright_center_m": [
+          4.6,
+          4.5,
+          2.0
+        ],
+        "dark_center_m": [
+          5.4,
+          4.5,
+          2.0
+        ],
+        "image_source_order": 0,
+        "regularization": 0.001,
+        "reference_speaker_zero_based": 5,
+        "seed": null
+      },
+      "transfer_matrix_shape": [
+        16,
+        10
+      ],
+      "reference": {
+        "bright_power": 0.3605265151980428,
+        "dark_power": 0.16732582179201347,
+        "acoustic_contrast_db": 3.333742441060953,
+        "bright_nmse": 0.0,
+        "peak_gain": 1.0,
+        "objective": 1.3396065743361079
+      },
+      "pressure_matching": {
+        "bright_power": 0.3474386907522249,
+        "dark_power": 0.003298505057402396,
+        "acoustic_contrast_db": 20.22561025517181,
+        "bright_nmse": 0.008333202631718979,
+        "peak_gain": 2.0671042139178764,
+        "objective": 0.06436865980428237
+      }
+    },
+    {
+      "result_type": "simulation",
+      "parameters": {
+        "room_m": [
+          10,
+          8,
+          4
+        ],
+        "sound_speed_m_per_s": 343.0,
+        "sample_rate_hz": 4000,
+        "frequency_hz": 500,
+        "speaker_radius_m": 2.0,
+        "speaker_count": 10,
+        "mic_radius_m": 0.2,
+        "mics_per_zone": 8,
+        "bright_center_m": [
+          4.6,
+          4.5,
+          2.0
+        ],
+        "dark_center_m": [
+          5.4,
+          4.5,
+          2.0
+        ],
+        "image_source_order": 0,
+        "regularization": 0.001,
+        "reference_speaker_zero_based": 5,
+        "seed": null
+      },
+      "transfer_matrix_shape": [
+        16,
+        10
+      ],
+      "reference": {
+        "bright_power": 0.360441305258427,
+        "dark_power": 0.16728933354426295,
+        "acoustic_contrast_db": 3.333663027209219,
+        "bright_nmse": 0.0,
+        "peak_gain": 1.0,
+        "objective": 1.3393146683541035
+      },
+      "pressure_matching": {
+        "bright_power": 0.3278930212142388,
+        "dark_power": 0.011639889504067611,
+        "acoustic_contrast_db": 14.49783315728929,
+        "bright_nmse": 0.02495009886807811,
+        "peak_gain": 0.7967599316547593,
+        "objective": 0.16616532098610026
+      }
+    },
+    {
+      "result_type": "simulation",
+      "parameters": {
+        "room_m": [
+          10,
+          8,
+          4
+        ],
+        "sound_speed_m_per_s": 343.0,
+        "sample_rate_hz": 4000,
+        "frequency_hz": 750,
+        "speaker_radius_m": 2.0,
+        "speaker_count": 10,
+        "mic_radius_m": 0.2,
+        "mics_per_zone": 8,
+        "bright_center_m": [
+          4.6,
+          4.5,
+          2.0
+        ],
+        "dark_center_m": [
+          5.4,
+          4.5,
+          2.0
+        ],
+        "image_source_order": 0,
+        "regularization": 0.001,
+        "reference_speaker_zero_based": 5,
+        "seed": null
+      },
+      "transfer_matrix_shape": [
+        16,
+        10
+      ],
+      "reference": {
+        "bright_power": 0.36029498611777644,
+        "dark_power": 0.16722692383247378,
+        "acoustic_contrast_db": 3.333520175846614,
+        "bright_nmse": 0.0,
+        "peak_gain": 1.0,
+        "objective": 1.3388153906597902
+      },
+      "pressure_matching": {
+        "bright_power": 0.2662173493924465,
+        "dark_power": 0.03464571168006325,
+        "acoustic_contrast_db": 8.85586868158989,
+        "bright_nmse": 0.06817340777475868,
+        "peak_gain": 0.6896496832458296,
+        "objective": 0.4745606949325547
+      }
+    },
+    {
+      "result_type": "simulation",
+      "parameters": {
+        "room_m": [
+          10,
+          8,
+          4
+        ],
+        "sound_speed_m_per_s": 343.0,
+        "sample_rate_hz": 4000,
+        "frequency_hz": 1000,
+        "speaker_radius_m": 2.0,
+        "speaker_count": 10,
+        "mic_radius_m": 0.2,
+        "mics_per_zone": 8,
+        "bright_center_m": [
+          4.6,
+          4.5,
+          2.0
+        ],
+        "dark_center_m": [
+          5.4,
+          4.5,
+          2.0
+        ],
+        "image_source_order": 0,
+        "regularization": 0.001,
+        "reference_speaker_zero_based": 5,
+        "seed": null
+      },
+      "transfer_matrix_shape": [
+        16,
+        10
+      ],
+      "reference": {
+        "bright_power": 0.3601006919239622,
+        "dark_power": 0.1671432306341465,
+        "acoustic_contrast_db": 3.3333516366813774,
+        "bright_nmse": 0.0,
+        "peak_gain": 1.0,
+        "objective": 1.3381458450731718
+      },
+      "pressure_matching": {
+        "bright_power": 0.317106540946235,
+        "dark_power": 0.01503500797534052,
+        "acoustic_contrast_db": 13.241015374888367,
+        "bright_nmse": 0.035232752237382196,
+        "peak_gain": 0.7170534147126125,
+        "objective": 0.22272595774717585
+      }
+    }
+  ]
+}
