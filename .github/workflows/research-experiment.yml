@@ -1,0 +1,130 @@
+name: Research numerical experiment
+
+on:
+  workflow_dispatch:
+    inputs:
+      frequency_hz:
+        description: Frequency in Hz (greater than 0 and less than 2000)
+        type: number
+        default: 500
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m1-theoretical-vss-experiment
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  experiment:
+    if: github.ref == 'refs/heads/research/theoretical-vss-202612'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      FREQUENCY_HZ: ${{ inputs.frequency_hz }}
+      CC: gcc
+      CXX: g++
+      CFLAGS: -O1
+      CXXFLAGS: -O1
+
+    steps:
+      - name: Record dispatch settings
+        id: request
+        run: |
+          mkdir -p "$RUNNER_TEMP/m1-research"
+          python3 - "$RUNNER_TEMP/m1-research/request.json" <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import sys
+
+          record = {
+              "started_at_utc": datetime.now(timezone.utc).isoformat(),
+              "commit_sha": os.environ["GITHUB_SHA"],
+              "ref": os.environ["GITHUB_REF"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "result_type": "simulation",
+              "frequency_hz_requested": os.environ["FREQUENCY_HZ"],
+              "seed": None,
+          }
+          Path(sys.argv[1]).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Check out dispatched commit
+        id: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.10
+        id: python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.10'
+
+      - name: Install and check dependencies
+        id: install
+        run: |
+          {
+            python --version
+            gcc --version
+            timeout --kill-after=15s 330s python -m pip install --disable-pip-version-check \
+              -r requirements.txt 'setuptools<82'
+            python -m pip check
+          } 2>&1 | tee "$RUNNER_TEMP/m1-research/install.txt"
+
+      - name: Verify imports and syntax
+        id: environment
+        run: |
+          python research/stage1/run.py --timeout 60 \
+            "$RUNNER_TEMP/m1-research/environment" research/stage1/check_environment.py
+
+      - name: Run numerical experiment
+        id: simulation
+        run: |
+          python research/stage1/run.py --timeout 60 \
+            "$RUNNER_TEMP/m1-research/simulation" research/stage1/simulate.py \
+            --frequency-hz "$FREQUENCY_HZ"
+
+      - name: Record step outcomes
+        if: always()
+        env:
+          REQUEST: ${{ steps.request.outcome }}
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          PYTHON: ${{ steps.python.outcome }}
+          INSTALL: ${{ steps.install.outcome }}
+          ENVIRONMENT: ${{ steps.environment.outcome }}
+          SIMULATION: ${{ steps.simulation.outcome }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/m1-research"
+          python3 - "$RUNNER_TEMP/m1-research/outcomes.json" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import sys
+
+          steps = ("REQUEST", "CHECKOUT", "PYTHON", "INSTALL", "ENVIRONMENT", "SIMULATION")
+          outcomes = {step.lower(): os.environ[step] for step in steps}
+          Path(sys.argv[1]).write_text(json.dumps(outcomes, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Upload experiment records
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: m1-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/m1-research/*.json
+            ${{ runner.temp }}/m1-research/install.txt
+            ${{ runner.temp }}/m1-research/*/run.json
+            ${{ runner.temp }}/m1-research/*/stdout.txt
+            ${{ runner.temp }}/m1-research/*/stderr.txt
+          if-no-files-found: error
+          retention-days: 7
