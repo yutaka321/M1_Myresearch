@@ -15,10 +15,10 @@ ALPHA, RIDGE = 2.5, 1e-4
 METHODS = ("fixed", "legacy_scale_proxy", "theoretical")
 
 
-def plant(shift):
+def plant(shift, mic_angle_offset=0.0):
     a = 2 * np.pi * np.arange(SPEAKERS) / SPEAKERS
     speakers = np.column_stack((5 + 2 * np.cos(a), 4 + 2 * np.sin(a)))
-    a = 2 * np.pi * np.arange(MICS) / MICS
+    a = 2 * np.pi * np.arange(MICS) / MICS + mic_angle_offset
     ring = 0.2 * np.column_stack((np.cos(a), np.sin(a)))
     mics = np.vstack((ring + [4.6, 4.5 + shift], ring + [5.4, 4.5 + shift]))
     distance = np.linalg.norm(mics[:, None] - speakers, axis=2)
@@ -41,8 +41,8 @@ def project(w, cap):
     return w.ravel()
 
 
-def prepare():
-    rng = np.random.default_rng(SEED)
+def prepare(seed=SEED):
+    rng = np.random.default_rng(seed)
     source = sosfilt(butter(6, [100, 1000], fs=FS, btype="bandpass", output="sos"),
                      rng.standard_normal(BLOCKS * BLOCK))
     windows = sliding_window_view(np.pad(source, (TAPS - 1, 0)), TAPS)[:, ::-1]
@@ -74,26 +74,46 @@ def proxy_scale(residual, target, output):
     return np.clip((0.3 + 4.5 * (alignment - 0.02)) * (1 - blend) + 0.5 * blend, 0.8, 5)
 
 
-def run(cap, fixed_multiplier):
-    weights = {m: np.zeros(SPEAKERS * TAPS) for m in METHODS}
-    emitted = {m: np.zeros((SPEAKERS, BLOCKS * BLOCK)) for m in METHODS}
-    records = {m: [] for m in METHODS}
-    timing = dict.fromkeys(METHODS, 0.0)
+def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
+        initial_gain=0.0, extra_updates=None, evaluate_holdout=False):
+    extra_updates = extra_updates or {}
+    methods = (*METHODS, *extra_updates)
+    initial = np.zeros((SPEAKERS, TAPS))
+    initial[:, 0] = initial_gain
+    if abs(initial_gain) > cap:
+        raise ValueError("The initial gain exceeds the cap")
+    weights = {m: initial.ravel().copy() for m in methods}
+    emitted = {m: np.zeros((SPEAKERS, BLOCKS * BLOCK)) for m in methods}
+    records = {m: [] for m in methods}
+    timing = dict.fromkeys(methods, 0.0)
     zone_weight = np.repeat(np.repeat([1, np.sqrt(ALPHA)], MICS), BLOCK)
     taps = np.arange(SPEAKERS)[None, :, None]
-    rng = np.random.default_rng(SEED + 1)
+    rng = np.random.default_rng(seed + 1)
     grad_errors = []
     stream_error = 0.0
     probe = project(np.full(SPEAKERS * TAPS, cap), cap).reshape(SPEAKERS, TAPS)
     assert np.allclose(np.sum(np.abs(probe), axis=1), cap)
     # Use the same precomputed step in every block of the fixed comparator.
+    calibration_seed = seed if calibration_seed is None else calibration_seed
     max_trace = max(np.linalg.norm(matrix * zone_weight[:, None] /
                                   np.sqrt(BLOCK * 2 * MICS), "fro") ** 2
-                    for _, matrix, _, _, _ in prepare())
+                    for _, matrix, _, _, _ in prepare(calibration_seed))
     fixed_step = fixed_multiplier / (max_trace + RIDGE)
-    for start, matrix, target, paths, windows in prepare():
+    if evaluate_holdout:
+        rotated_plants = [plant(shift, np.pi / MICS) for shift in (0, 0.28)]
+        positions = np.arange(BLOCK)[None, None, :]
+    for start, matrix, target, paths, windows in prepare(seed):
+        if evaluate_holdout:
+            held_paths = []
+            held_target = np.zeros((MICS, BLOCK))
+            for delay, h in rotated_plants[start >= CHANGE * BLOCK]:
+                index = start + positions - delay[..., None]
+                sample = np.maximum(index, 0)
+                gain = h[..., None] * (index >= 0)
+                held_paths.append((sample, gain))
+                held_target += gain[:MICS, 5] * windows[sample[:MICS, 5], 0]
         A = matrix * (zone_weight / np.sqrt(BLOCK * 2 * MICS))[:, None]
-        for method in METHODS:
+        for method in methods:
             begin = perf_counter()
             w, history = weights[method], emitted[method]
             offset = np.zeros_like(target)
@@ -125,7 +145,11 @@ def run(cap, fixed_multiplier):
                     fd = (loss(w + 1e-5 * direction) - loss(w - 1e-5 * direction)) / 2e-5
                     grad_errors.append(abs(fd - gradient @ direction) /
                                        max(abs(fd), abs(gradient @ direction), 1e-12))
-            candidate = project(w - step * gradient, cap)
+            if method in extra_updates:
+                proposal, step = extra_updates[method](w, gradient, A, target, prior)
+            else:
+                proposal = w - step * gradient
+            candidate = project(proposal, cap)
             after = loss(candidate)
             if method == "theoretical":
                 while after > before - 0.25 * np.sum((candidate - w) ** 2) / step + 1e-14:
@@ -146,21 +170,37 @@ def run(cap, fixed_multiplier):
             desired = target[:MICS]
             bz = np.mean(bright ** 2)
             dz = np.mean(dark ** 2)
-            nmse = np.mean((bright - desired) ** 2) / np.mean(desired ** 2)
+            target_power = np.mean(desired ** 2)
+            cross = np.mean(bright * desired)
+            nmse = np.mean((bright - desired) ** 2) / target_power
             l1 = np.max(np.sum(np.abs(candidate.reshape(SPEAKERS, TAPS)), axis=1))
             peak = np.max(np.abs(np.fft.rfft(candidate.reshape(SPEAKERS, TAPS), n=4096)))
             timing[method] += perf_counter() - begin
+            held_metrics = {}
+            if evaluate_holdout:
+                held_output = sum(np.sum(gain * history[taps, sample], axis=1)
+                                  for sample, gain in held_paths)
+                held_bz, held_dz = np.split(held_output, 2)
+                held_dark_power = np.mean(held_dz ** 2)
+                held_ac = 10 * np.log10((np.mean(held_bz ** 2) + 1e-15)
+                                        / (held_dark_power + 1e-15))
+                held_nmse = np.mean((held_bz - held_target) ** 2) / np.mean(held_target ** 2)
+                held_metrics = {"holdout_ac_db": float(held_ac),
+                                "holdout_bz_nmse": float(held_nmse),
+                                "holdout_dz_power": float(held_dark_power)}
             records[method].append(dict(ac_db=float(10 * np.log10((bz + 1e-15) / (dz + 1e-15))),
                                         bz_nmse=float(nmse), dz_power=float(dz), peak_gain=float(peak),
+                                        bright_power=float(bz), target_power=float(target_power),
+                                        bright_target_cross=float(cross),
                                         l1_bound=float(l1), step=float(step), loss_before=float(before),
-                                        loss_after=float(after), backtracks=rejects))
+                                        loss_after=float(after), backtracks=rejects, **held_metrics))
     assert max(grad_errors) < 1e-5 and stream_error < 1e-12
     assert all(r["l1_bound"] <= cap + 1e-12 for rows in records.values() for r in rows)
     assert all(r["loss_after"] <= r["loss_before"] + 1e-13 for r in records["theoretical"])
     return {"settings": dict(fs=FS, block=BLOCK, taps=TAPS, speakers=SPEAKERS, microphones_per_zone=MICS,
-                             seed=SEED, blocks=BLOCKS, change_block=CHANGE, shift_m=0.28,
+                             seed=seed, calibration_seed=calibration_seed, initial_gain=initial_gain, blocks=BLOCKS, change_block=CHANGE, shift_m=0.28,
                              alpha=ALPHA, ridge=RIDGE, gain_cap=cap, fixed_step=fixed_step,
-                             fixed_multiplier=fixed_multiplier),
+                             fixed_multiplier=fixed_multiplier, evaluate_holdout=evaluate_holdout),
             "gradient_relative_errors": grad_errors, "stream_max_abs_error": stream_error,
             "method_elapsed_seconds": timing, "blocks": records}
 
