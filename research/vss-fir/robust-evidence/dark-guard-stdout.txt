@@ -1,0 +1,92 @@
+{
+  "budgets": {
+    "dark_guard_0": {
+      "budget": 3e-05,
+      "projection_segment_infeasible": 342,
+      "control_violations": 342,
+      "holdout_violations": 358,
+      "shortened_updates": 350
+    },
+    "dark_guard_1": {
+      "budget": 5e-05,
+      "projection_segment_infeasible": 86,
+      "control_violations": 86,
+      "holdout_violations": 222,
+      "shortened_updates": 115
+    }
+  },
+  "summary": {
+    "methods": {
+      "theoretical": {
+        "ac_db": 9.287962041348793,
+        "bz_nmse": 0.19974490765083,
+        "dz_power": 4.082719304316368e-05,
+        "holdout_ac_db": 8.003230704936021,
+        "holdout_bz_nmse": 0.20279193117220998,
+        "holdout_dz_power": 5.394823055837521e-05,
+        "gain_max": 0.6365920140132393,
+        "active_gain_blocks": 0,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          0.544,
+          0.352,
+          0.448
+        ],
+        "method_elapsed_seconds": [
+          0.8859050590690458,
+          0.8988790879957378,
+          0.8199557500338415
+        ],
+        "matched_dz_scale": 0.9770121148883203,
+        "matched_dz_bz_nmse": 0.20826962629757867
+      },
+      "dark_guard_0": {
+        "ac_db": 9.357164973459218,
+        "bz_nmse": 0.20670158598932623,
+        "dz_power": 3.8971706235681844e-05,
+        "holdout_ac_db": 8.070667036144842,
+        "holdout_bz_nmse": 0.20964596727146925,
+        "holdout_dz_power": 5.1507101014806085e-05,
+        "gain_max": 0.6271359016323036,
+        "active_gain_blocks": 0,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          0.544,
+          0.64,
+          0.448
+        ],
+        "method_elapsed_seconds": [
+          1.090118856940535,
+          1.0987218270020094,
+          1.0069930948957335
+        ],
+        "matched_dz_scale": 1.0,
+        "matched_dz_bz_nmse": 0.2067015859893263
+      },
+      "dark_guard_1": {
+        "ac_db": 9.319442627658008,
+        "bz_nmse": 0.2007360767024682,
+        "dz_power": 4.057998504831421e-05,
+        "holdout_ac_db": 8.035310325818509,
+        "holdout_bz_nmse": 0.20380341597435844,
+        "holdout_dz_power": 5.36241434501809e-05,
+        "gain_max": 0.6396392541041876,
+        "active_gain_blocks": 0,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          0.544,
+          0.64,
+          0.448
+        ],
+        "method_elapsed_seconds": [
+          1.0986723410896957,
+          1.0956262200052151,
+          1.0082999039586866
+        ],
+        "matched_dz_scale": 0.9799835118305693,
+        "matched_dz_bz_nmse": 0.20809991718729076
+      }
+    },
+    "matched_dz_power": 3.8971706235681844e-05
+  }
+}

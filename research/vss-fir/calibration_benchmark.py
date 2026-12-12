@@ -38,14 +38,15 @@ def fixed_update(step):
     return update
 
 
-def trials(cap, nominal_step, polar, factors):
+def trials(cap, nominal_step, polar, factors, *, seed=CALIBRATION_SEED):
     candidates = {
         "fixed": {factor: fixed_update(nominal_step * factor) for factor in factors},
         "polar": {factor: polar(factor) for factor in factors},
     }
     callbacks = {f"{method}:{factor}": update
                  for method, group in candidates.items() for factor, update in group.items()}
-    result = run(cap, NOMINAL_MULTIPLIER, seed=CALIBRATION_SEED, initial_gain=INITIAL_GAIN,
+    result = run(cap, NOMINAL_MULTIPLIER, seed=seed, calibration_seed=CALIBRATION_SEED,
+                 initial_gain=INITIAL_GAIN,
                  extra_updates=callbacks, base_methods=(), precomputed_fixed_step=nominal_step)
     scores = {}
     for method in candidates:

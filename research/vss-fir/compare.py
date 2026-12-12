@@ -84,9 +84,10 @@ def calibrated_step(seed, multiplier):
 
 def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
         initial_gain=0.0, extra_updates=None, evaluate_holdout=False,
-        base_methods=METHODS, precomputed_fixed_step=None):
+        base_methods=METHODS, precomputed_fixed_step=None, theoretical_guards=None):
     extra_updates = extra_updates or {}
-    methods = (*base_methods, *extra_updates)
+    theoretical_guards = theoretical_guards or {}
+    methods = (*base_methods, *extra_updates, *theoretical_guards)
     initial = np.zeros((SPEAKERS, TAPS))
     initial[:, 0] = initial_gain
     if abs(initial_gain) > cap:
@@ -122,6 +123,7 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
                 held_target += gain[:MICS, 5] * windows[sample[:MICS, 5], 0]
         A = matrix * (zone_weight / np.sqrt(BLOCK * 2 * MICS))[:, None]
         for method in methods:
+            theoretical = method == "theoretical" or method in theoretical_guards
             begin = perf_counter()
             w, history = weights[method], emitted[method]
             offset = np.zeros_like(target)
@@ -142,12 +144,12 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
             rejects = 0
             if method == "legacy_scale_proxy":
                 step *= proxy_scale(prior - target, target, prior)
-            if method == "theoretical":
+            if theoretical:
                 ag = A @ gradient
                 norm = gradient @ gradient
                 if norm:
                     step = norm / (ag @ ag + RIDGE * norm)
-                if start in (0, CHANGE * BLOCK):
+                if method == "theoretical" and start in (0, CHANGE * BLOCK):
                     direction = rng.standard_normal(w.size)
                     direction /= np.linalg.norm(direction)
                     fd = (loss(w + 1e-5 * direction) - loss(w - 1e-5 * direction)) / 2e-5
@@ -159,7 +161,7 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
                 proposal = w - step * gradient
             candidate = project(proposal, cap)
             after = loss(candidate)
-            if method == "theoretical":
+            if theoretical:
                 while after > before - 0.25 * np.sum((candidate - w) ** 2) / step + 1e-14:
                     if rejects >= 40:
                         raise RuntimeError("Projected line search failed")
@@ -167,6 +169,14 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
                     rejects += 1
                     candidate = project(w - step * gradient, cap)
                     after = loss(candidate)
+            guard_metrics = {}
+            if method in theoretical_guards:
+                before_dark = prior[MICS:]
+                after_dark = (matrix @ candidate).reshape(target.shape)[MICS:] + offset[MICS:]
+                fraction, feasible = theoretical_guards[method](before_dark, after_dark)
+                candidate = w + fraction * (candidate - w)
+                after = loss(candidate)
+                guard_metrics = {"dark_guard_fraction": fraction, "dark_guard_feasible": feasible}
             weights[method] = candidate
             history[:, start:start + BLOCK] = candidate.reshape(SPEAKERS, TAPS) @ windows[start:start + BLOCK].T
             output = np.zeros_like(target)
@@ -201,10 +211,12 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
                                         bright_power=float(bz), target_power=float(target_power),
                                         bright_target_cross=float(cross),
                                         l1_bound=float(l1), step=float(step), loss_before=float(before),
-                                        loss_after=float(after), backtracks=rejects, **held_metrics))
+                                        loss_after=float(after), backtracks=rejects, **held_metrics, **guard_metrics))
     assert all(error < 1e-5 for error in grad_errors) and stream_error < 1e-12
     assert all(r["l1_bound"] <= cap + 1e-12 for rows in records.values() for r in rows)
-    assert all(r["loss_after"] <= r["loss_before"] + 1e-13 for r in records.get("theoretical", ()))
+    assert all(r["loss_after"] <= r["loss_before"] + 1e-13
+               for method in ("theoretical", *theoretical_guards)
+               for r in records.get(method, ()))
     return {"settings": dict(fs=FS, block=BLOCK, taps=TAPS, speakers=SPEAKERS, microphones_per_zone=MICS,
                              seed=seed, calibration_seed=calibration_seed, initial_gain=initial_gain, blocks=BLOCKS, change_block=CHANGE, shift_m=0.28,
                              alpha=ALPHA, ridge=RIDGE, gain_cap=cap, fixed_step=fixed_step,
