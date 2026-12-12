@@ -74,10 +74,19 @@ def proxy_scale(residual, target, output):
     return np.clip((0.3 + 4.5 * (alignment - 0.02)) * (1 - blend) + 0.5 * blend, 0.8, 5)
 
 
+def calibrated_step(seed, multiplier):
+    zone_weight = np.repeat(np.repeat([1, np.sqrt(ALPHA)], MICS), BLOCK)
+    max_trace = max(np.linalg.norm(matrix * zone_weight[:, None] /
+                                  np.sqrt(BLOCK * 2 * MICS), "fro") ** 2
+                    for _, matrix, _, _, _ in prepare(seed))
+    return multiplier / (max_trace + RIDGE)
+
+
 def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
-        initial_gain=0.0, extra_updates=None, evaluate_holdout=False):
+        initial_gain=0.0, extra_updates=None, evaluate_holdout=False,
+        base_methods=METHODS, precomputed_fixed_step=None):
     extra_updates = extra_updates or {}
-    methods = (*METHODS, *extra_updates)
+    methods = (*base_methods, *extra_updates)
     initial = np.zeros((SPEAKERS, TAPS))
     initial[:, 0] = initial_gain
     if abs(initial_gain) > cap:
@@ -95,10 +104,9 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
     assert np.allclose(np.sum(np.abs(probe), axis=1), cap)
     # Use the same precomputed step in every block of the fixed comparator.
     calibration_seed = seed if calibration_seed is None else calibration_seed
-    max_trace = max(np.linalg.norm(matrix * zone_weight[:, None] /
-                                  np.sqrt(BLOCK * 2 * MICS), "fro") ** 2
-                    for _, matrix, _, _, _ in prepare(calibration_seed))
-    fixed_step = fixed_multiplier / (max_trace + RIDGE)
+    fixed_step = precomputed_fixed_step
+    if fixed_step is None:
+        fixed_step = calibrated_step(calibration_seed, fixed_multiplier)
     if evaluate_holdout:
         rotated_plants = [plant(shift, np.pi / MICS) for shift in (0, 0.28)]
         positions = np.arange(BLOCK)[None, None, :]
@@ -194,9 +202,9 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
                                         bright_target_cross=float(cross),
                                         l1_bound=float(l1), step=float(step), loss_before=float(before),
                                         loss_after=float(after), backtracks=rejects, **held_metrics))
-    assert max(grad_errors) < 1e-5 and stream_error < 1e-12
+    assert all(error < 1e-5 for error in grad_errors) and stream_error < 1e-12
     assert all(r["l1_bound"] <= cap + 1e-12 for rows in records.values() for r in rows)
-    assert all(r["loss_after"] <= r["loss_before"] + 1e-13 for r in records["theoretical"])
+    assert all(r["loss_after"] <= r["loss_before"] + 1e-13 for r in records.get("theoretical", ()))
     return {"settings": dict(fs=FS, block=BLOCK, taps=TAPS, speakers=SPEAKERS, microphones_per_zone=MICS,
                              seed=seed, calibration_seed=calibration_seed, initial_gain=initial_gain, blocks=BLOCKS, change_block=CHANGE, shift_m=0.28,
                              alpha=ALPHA, ridge=RIDGE, gain_cap=cap, fixed_step=fixed_step,

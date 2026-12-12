@@ -1,0 +1,172 @@
+{
+  "selected_factors": {
+    "fixed": 4.0,
+    "polar": 4.0
+  },
+  "calibration_scores": {
+    "fixed": [
+      {
+        "factor": 0.25,
+        "mean_tail_loss": 0.0001619257918094083
+      },
+      {
+        "factor": 0.5,
+        "mean_tail_loss": 0.00013297991757388593
+      },
+      {
+        "factor": 1.0,
+        "mean_tail_loss": 0.00011511783630286474
+      },
+      {
+        "factor": 2.0,
+        "mean_tail_loss": 0.00010500152821260852
+      },
+      {
+        "factor": 4.0,
+        "mean_tail_loss": 9.944712182685562e-05
+      }
+    ],
+    "polar": [
+      {
+        "factor": 0.25,
+        "mean_tail_loss": 0.00017115637738631417
+      },
+      {
+        "factor": 0.5,
+        "mean_tail_loss": 0.00015278620190788808
+      },
+      {
+        "factor": 1.0,
+        "mean_tail_loss": 0.00014062173486537407
+      },
+      {
+        "factor": 2.0,
+        "mean_tail_loss": 0.00013263765360619245
+      },
+      {
+        "factor": 4.0,
+        "mean_tail_loss": 0.00012371075510632907
+      }
+    ]
+  },
+  "summary": {
+    "methods": {
+      "fixed": {
+        "ac_db": 6.934878425499815,
+        "bz_nmse": 0.44686354531744155,
+        "dz_power": 2.8300331415084842e-05,
+        "holdout_ac_db": 6.626289424512979,
+        "holdout_bz_nmse": 0.4517124175332701,
+        "holdout_dz_power": 2.9892266026216665e-05,
+        "gain_max": 0.24344607106068872,
+        "active_gain_blocks": 319,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.7110792581224814,
+          0.7128984180744737,
+          0.7732819040247705
+        ],
+        "matched_dz_scale": 0.9277157966989998,
+        "matched_dz_bz_nmse": 0.47489307127127417
+      },
+      "theoretical": {
+        "ac_db": 9.286702295409457,
+        "bz_nmse": 0.368117844017675,
+        "dz_power": 2.517367192828518e-05,
+        "holdout_ac_db": 8.68787560916036,
+        "holdout_bz_nmse": 0.37143881259663014,
+        "holdout_dz_power": 2.837405651574033e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 360,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.7840483109903289,
+          0.7944155769946519,
+          0.884997306013247
+        ],
+        "matched_dz_scale": 0.9836428247639828,
+        "matched_dz_bz_nmse": 0.3741011108125083
+      },
+      "fixed_calibrated": {
+        "ac_db": 9.14655881073539,
+        "bz_nmse": 0.3780963161071177,
+        "dz_power": 2.4356866998869462e-05,
+        "holdout_ac_db": 8.56669531473464,
+        "holdout_bz_nmse": 0.38134811616743264,
+        "holdout_dz_power": 2.7343329483399445e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 357,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.6563698010286316,
+          0.6500443869153969,
+          0.7407713501306716
+        ],
+        "matched_dz_scale": 1.0,
+        "matched_dz_bz_nmse": 0.3780963161071177
+      },
+      "polar_calibrated": {
+        "ac_db": 6.169205640880379,
+        "bz_nmse": 0.48327199558865,
+        "dz_power": 2.740074180430821e-05,
+        "holdout_ac_db": 5.797089803467232,
+        "holdout_bz_nmse": 0.4868645565163555,
+        "holdout_dz_power": 2.9275416637666807e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 360,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          3.676241403023596,
+          3.60103716107551,
+          3.8549175430089235
+        ],
+        "matched_dz_scale": 0.9428216618836921,
+        "matched_dz_bz_nmse": 0.5050239387477873
+      },
+      "polar_default": {
+        "ac_db": 4.417464888783271,
+        "bz_nmse": 0.5527775040095673,
+        "dz_power": 3.203147867762477e-05,
+        "holdout_ac_db": 4.188359041192277,
+        "holdout_bz_nmse": 0.5563520682099024,
+        "holdout_dz_power": 3.310167766885199e-05,
+        "gain_max": 0.24007549565599412,
+        "active_gain_blocks": 359,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.7690047450596467,
+          0.758340181040694,
+          0.8179854399641044
+        ],
+        "matched_dz_scale": 0.8720115123244736,
+        "matched_dz_bz_nmse": 0.5974255842312428
+      }
+    },
+    "matched_dz_power": 2.4356866998869462e-05
+  }
+}

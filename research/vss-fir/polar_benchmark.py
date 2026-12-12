@@ -28,11 +28,19 @@ def sigmoid(x):
     return 1.0 / (1.0 + np.exp(-np.clip(x, -60, 60)))
 
 
+def spectral_power(operator):
+    """Sum weighted FIR design power along cosine and sine directions."""
+    response = np.fft.rfft(operator.reshape(-1, SPEAKERS, TAPS), n=FFT_SIZE)
+    return np.sum(response.real ** 2 + response.imag ** 2, axis=(0, 1)) / TAPS
+
+
 class PolarUpdate:
     """Legacy amplitude/phase equations with a true FIR-gradient interface."""
 
-    def __init__(self, parameters):
+    def __init__(self, parameters, *, step_scale=1.0, power_function=spectral_power):
         self.p = parameters
+        self.step_scale = step_scale
+        self.spectral_power = power_function
         freq = np.fft.rfftfreq(FFT_SIZE, 1 / FS)
         self.band = (freq >= 100) & (freq <= 1000)
         self.nominal = np.linspace(parameters["mu_amplitude_low"],
@@ -67,12 +75,10 @@ class PolarUpdate:
         self.ratios.append((bright / max(np.sum(target[:MICS] ** 2), floor),
                             dark / max(bright, floor),
                             float(10 * np.log10((bright + floor) / (dark + floor)))))
-        # Evaluate the exact quadratic along cosine and sine FIR directions.
-        response = np.fft.rfft(operator.reshape(-1, SPEAKERS, TAPS), n=FFT_SIZE)
-        power = np.sum(response.real ** 2 + response.imag ** 2, axis=(0, 1)) / TAPS
+        power = self.spectral_power(operator)
         forgetting = p["forgetting_factor"]
         self.power = forgetting * self.power + (1 - forgetting) * power
-        multiplier = self.amp / (1e-5 + self.power[self.band])
+        multiplier = self.step_scale * self.amp / (1e-5 + self.power[self.band])
 
         spectrum = np.fft.rfft(weights.reshape(SPEAKERS, TAPS), n=FFT_SIZE)
         descent = -np.fft.rfft(gradient.reshape(SPEAKERS, TAPS), n=FFT_SIZE)
