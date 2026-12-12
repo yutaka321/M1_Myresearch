@@ -1,0 +1,231 @@
+{
+  "diagnostics": [
+    {
+      "band_cartesian": {
+        "slope_relative_errors": [
+          1.1135138530579444e-07,
+          1.7977343965411022e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_radial": {
+        "slope_relative_errors": [
+          2.7597956452182457e-07,
+          1.0146562870209785e-08
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_phase": {
+        "slope_relative_errors": [
+          5.355666758758295e-07,
+          1.689393376000885e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_both": {
+        "slope_relative_errors": [
+          1.1135138530579444e-07,
+          1.2255980875642011e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      }
+    },
+    {
+      "band_cartesian": {
+        "slope_relative_errors": [
+          7.100398878533815e-08,
+          1.0068792554150433e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_radial": {
+        "slope_relative_errors": [
+          4.1020256212094914e-07,
+          5.964046570506836e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_phase": {
+        "slope_relative_errors": [
+          7.653506926863424e-08,
+          3.424682885521232e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_both": {
+        "slope_relative_errors": [
+          7.100398862673682e-08,
+          2.9139016840702034e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      }
+    },
+    {
+      "band_cartesian": {
+        "slope_relative_errors": [
+          1.3666478777302606e-08,
+          9.374326682671965e-08
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_radial": {
+        "slope_relative_errors": [
+          3.1530835174755203e-07,
+          3.0134562152391484e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_phase": {
+        "slope_relative_errors": [
+          5.076289325047707e-07,
+          1.0950011421361055e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      },
+      "polar_both": {
+        "slope_relative_errors": [
+          1.1040705019282888e-07,
+          1.3243729468077715e-07
+        ],
+        "backtracks": 0,
+        "rejected_or_stationary_blocks": 0
+      }
+    }
+  ],
+  "summary": {
+    "methods": {
+      "theoretical": {
+        "ac_db": 9.286702295409457,
+        "bz_nmse": 0.368117844017675,
+        "dz_power": 2.517367192828518e-05,
+        "holdout_ac_db": 8.68787560916036,
+        "holdout_bz_nmse": 0.37143881259663014,
+        "holdout_dz_power": 2.837405651574033e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 360,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.8273591761535499,
+          0.8070704729761928,
+          0.7306940781709272
+        ],
+        "matched_dz_scale": 1.0,
+        "matched_dz_bz_nmse": 0.368117844017675,
+        "mean_tail_si_sdr_db": 4.871648093774495
+      },
+      "band_cartesian": {
+        "ac_db": 9.078320635905921,
+        "bz_nmse": 0.3719483827011602,
+        "dz_power": 2.5878067061210733e-05,
+        "holdout_ac_db": 8.48515510166838,
+        "holdout_bz_nmse": 0.3747874087127413,
+        "holdout_dz_power": 2.9173580718358166e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 360,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.9143941620714031,
+          0.9249175780278165,
+          0.8409450819017366
+        ],
+        "matched_dz_scale": 0.986296216233246,
+        "matched_dz_bz_nmse": 0.37697145899457707,
+        "mean_tail_si_sdr_db": 4.85846976107009
+      },
+      "polar_radial": {
+        "ac_db": 8.253739420536103,
+        "bz_nmse": 0.38475366423626434,
+        "dz_power": 2.935028716590997e-05,
+        "holdout_ac_db": 7.8140302172926415,
+        "holdout_bz_nmse": 0.3882704771735989,
+        "holdout_dz_power": 3.1947476601207784e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 360,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.9003829710709397,
+          0.8935576828371268,
+          0.8255526149296202
+        ],
+        "matched_dz_scale": 0.9261196663208636,
+        "matched_dz_bz_nmse": 0.4131369727024318,
+        "mean_tail_si_sdr_db": 4.793283213040051
+      },
+      "polar_phase": {
+        "ac_db": 3.3284018933369013,
+        "bz_nmse": 0.6814260106028561,
+        "dz_power": 3.438195743561813e-05,
+        "holdout_ac_db": 3.1451055021982777,
+        "holdout_bz_nmse": 0.6891633978024578,
+        "holdout_dz_power": 3.516328122447198e-05,
+        "gain_max": 0.17249117691389051,
+        "active_gain_blocks": 333,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.8804929071338847,
+          0.8654030921752565,
+          0.8139028729638085
+        ],
+        "matched_dz_scale": 0.8556733081819348,
+        "matched_dz_bz_nmse": 0.7157693179511131,
+        "mean_tail_si_sdr_db": -0.8114534271187148
+      },
+      "polar_both": {
+        "ac_db": 5.284902139975215,
+        "bz_nmse": 0.5090280142540545,
+        "dz_power": 3.309589373358637e-05,
+        "holdout_ac_db": 4.985962139774282,
+        "holdout_bz_nmse": 0.5143704637235462,
+        "holdout_dz_power": 3.471721002131426e-05,
+        "gain_max": 0.22987791424020965,
+        "active_gain_blocks": 355,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.8708383881894406,
+          0.84569366206415,
+          0.8098845750791952
+        ],
+        "matched_dz_scale": 0.8721400437474042,
+        "matched_dz_bz_nmse": 0.5559111861435773,
+        "mean_tail_si_sdr_db": 3.7895615129669626
+      }
+    },
+    "matched_dz_power": 2.517367192828518e-05
+  }
+}
