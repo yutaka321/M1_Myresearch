@@ -84,10 +84,11 @@ def calibrated_step(seed, multiplier):
 
 def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
         initial_gain=0.0, extra_updates=None, evaluate_holdout=False,
-        base_methods=METHODS, precomputed_fixed_step=None, theoretical_guards=None):
+        base_methods=METHODS, precomputed_fixed_step=None, theoretical_guards=None, theoretical_refiners=None):
     extra_updates = extra_updates or {}
     theoretical_guards = theoretical_guards or {}
-    methods = (*base_methods, *extra_updates, *theoretical_guards)
+    theoretical_refiners = theoretical_refiners or {}
+    methods = (*base_methods, *extra_updates, *theoretical_guards, *theoretical_refiners)
     initial = np.zeros((SPEAKERS, TAPS))
     initial[:, 0] = initial_gain
     if abs(initial_gain) > cap:
@@ -123,7 +124,8 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
                 held_target += gain[:MICS, 5] * windows[sample[:MICS, 5], 0]
         A = matrix * (zone_weight / np.sqrt(BLOCK * 2 * MICS))[:, None]
         for method in methods:
-            theoretical = method == "theoretical" or method in theoretical_guards
+            theoretical = (method == "theoretical" or method in theoretical_guards
+                           or method in theoretical_refiners)
             begin = perf_counter()
             w, history = weights[method], emitted[method]
             offset = np.zeros_like(target)
@@ -177,6 +179,11 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
                 candidate = w + fraction * (candidate - w)
                 after = loss(candidate)
                 guard_metrics = {"dark_guard_fraction": fraction, "dark_guard_feasible": feasible}
+            if method in theoretical_refiners:
+                candidate, guard_metrics = theoretical_refiners[method](
+                    w, candidate, A, b, matrix, offset, cap
+                )
+                after = loss(candidate)
             weights[method] = candidate
             history[:, start:start + BLOCK] = candidate.reshape(SPEAKERS, TAPS) @ windows[start:start + BLOCK].T
             output = np.zeros_like(target)
@@ -214,8 +221,10 @@ def run(cap, fixed_multiplier, *, seed=SEED, calibration_seed=None,
                                         loss_after=float(after), backtracks=rejects, **held_metrics, **guard_metrics))
     assert all(error < 1e-5 for error in grad_errors) and stream_error < 1e-12
     assert all(r["l1_bound"] <= cap + 1e-12 for rows in records.values() for r in rows)
+    monotone_refiners = [name for name, refiner in theoretical_refiners.items()
+                         if refiner.preserve_loss]
     assert all(r["loss_after"] <= r["loss_before"] + 1e-13
-               for method in ("theoretical", *theoretical_guards)
+               for method in ("theoretical", *theoretical_guards, *monotone_refiners)
                for r in records.get(method, ()))
     return {"settings": dict(fs=FS, block=BLOCK, taps=TAPS, speakers=SPEAKERS, microphones_per_zone=MICS,
                              seed=seed, calibration_seed=calibration_seed, initial_gain=initial_gain, blocks=BLOCKS, change_block=CHANGE, shift_m=0.28,
