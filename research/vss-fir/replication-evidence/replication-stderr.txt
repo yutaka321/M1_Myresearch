@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/M1_Myresearch-stage1/research/vss-fir/replicate_week.py", line 60, in <module>
+    summary, traces = zip(*(replicate(path, fixed_step) for path in (args.gain2, args.gain025)))
+  File "/workspace/M1_Myresearch-stage1/research/vss-fir/replicate_week.py", line 60, in <genexpr>
+    summary, traces = zip(*(replicate(path, fixed_step) for path in (args.gain2, args.gain025)))
+  File "/workspace/M1_Myresearch-stage1/research/vss-fir/replicate_week.py", line 39, in replicate
+    cases = evaluate(cap, step, data["optuna_reference_parameters"], data["selected_factors"],
+KeyError: 'optuna_reference_parameters'

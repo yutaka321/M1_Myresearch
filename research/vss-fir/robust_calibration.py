@@ -55,9 +55,9 @@ def rank_candidates(candidates):
     return sorted(rows, key=key)
 
 
-def evaluate(cap, step, parameters, selected):
+def evaluate(cap, step, parameters, selected, *, seeds=EVAL_SEEDS):
     results = []
-    for seed in EVAL_SEEDS:
+    for seed in seeds:
         power = SharedPower()
         updates = {
             "fixed_robust": fixed_update(step * selected["fixed"]),

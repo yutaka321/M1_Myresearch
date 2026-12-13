@@ -1,0 +1,20 @@
+[
+  {
+    "shift": 0,
+    "maxDelay": 33,
+    "gradientDirectionalRelativeError": 4.33501421842099e-8,
+    "mu": 0.09204191672134408,
+    "before": 1.0505822219397492,
+    "after": 0.6742871179796578,
+    "ratio": 0.6418223189943987
+  },
+  {
+    "shift": 0.28,
+    "maxDelay": 36,
+    "gradientDirectionalRelativeError": 5.041009323111602e-9,
+    "mu": 0.061415500051457184,
+    "before": 1.2869426768717511,
+    "after": 0.8277078581829086,
+    "ratio": 0.6431582952823258
+  }
+]

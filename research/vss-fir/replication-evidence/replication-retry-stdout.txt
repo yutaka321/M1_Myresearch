@@ -1,0 +1,658 @@
+{
+  "comparison": [
+    {
+      "gain_cap": 2.0,
+      "source_trace": "research/vss-fir/robust-evidence/robust-2-verified-trace.json.gz",
+      "selected_factors": {
+        "fixed": 4.0,
+        "polar": 8.0
+      },
+      "prior_per_seed": [
+        {
+          "seed": 20261211,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 8.27847216879242,
+              "holdout_bz_nmse": 0.20275132723522696,
+              "holdout_dz_power": 5.474108815992419e-05,
+              "control_si_sdr_db": 8.213513710488993
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 8.107177420817143,
+              "holdout_bz_nmse": 0.24012037795833252,
+              "holdout_dz_power": 4.8594116232385285e-05,
+              "control_si_sdr_db": 7.74725468023704
+            },
+            "polar_robust": {
+              "holdout_ac_db": 6.673603526949334,
+              "holdout_bz_nmse": 0.29162504534005385,
+              "holdout_dz_power": 5.68033079693037e-05,
+              "control_si_sdr_db": 6.861185964416018
+            }
+          }
+        },
+        {
+          "seed": 20261221,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 7.7746397981482005,
+              "holdout_bz_nmse": 0.20306339588951464,
+              "holdout_dz_power": 5.2527363504687594e-05,
+              "control_si_sdr_db": 8.671881653415346
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 7.527168887542989,
+              "holdout_bz_nmse": 0.24812167010736874,
+              "holdout_dz_power": 4.6178435935139696e-05,
+              "control_si_sdr_db": 8.090278221751284
+            },
+            "polar_robust": {
+              "holdout_ac_db": 6.331218052234032,
+              "holdout_bz_nmse": 0.30251901870923054,
+              "holdout_dz_power": 5.2222998552375365e-05,
+              "control_si_sdr_db": 6.851783752537145
+            }
+          }
+        },
+        {
+          "seed": 20261231,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 7.956580147867443,
+              "holdout_bz_nmse": 0.2025610703918883,
+              "holdout_dz_power": 5.4576240010513865e-05,
+              "control_si_sdr_db": 8.460650670265935
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 7.698143180948624,
+              "holdout_bz_nmse": 0.24408371474175516,
+              "holdout_dz_power": 4.834322418987904e-05,
+              "control_si_sdr_db": 7.993237488812942
+            },
+            "polar_robust": {
+              "holdout_ac_db": 6.345350455782094,
+              "holdout_bz_nmse": 0.2891659303739545,
+              "holdout_dz_power": 5.882995102756761e-05,
+              "control_si_sdr_db": 6.898367012273356
+            }
+          }
+        }
+      ],
+      "new_per_seed": [
+        {
+          "seed": 20261251,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 7.823394539391747,
+              "holdout_bz_nmse": 0.2000695513450034,
+              "holdout_dz_power": 6.059536610889275e-05,
+              "control_si_sdr_db": 8.708803888554264
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 7.616504497720568,
+              "holdout_bz_nmse": 0.24499199007604816,
+              "holdout_dz_power": 5.314000213799215e-05,
+              "control_si_sdr_db": 8.00902404904206
+            },
+            "polar_robust": {
+              "holdout_ac_db": 6.36846481170521,
+              "holdout_bz_nmse": 0.2923038208903425,
+              "holdout_dz_power": 6.214175214086164e-05,
+              "control_si_sdr_db": 6.916706408738086
+            }
+          }
+        },
+        {
+          "seed": 20261261,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 8.30037743524841,
+              "holdout_bz_nmse": 0.19720112668447193,
+              "holdout_dz_power": 5.7908089849936914e-05,
+              "control_si_sdr_db": 8.129423037384997
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 8.061484528110928,
+              "holdout_bz_nmse": 0.23610644029838893,
+              "holdout_dz_power": 5.0326993747256236e-05,
+              "control_si_sdr_db": 7.907364044300329
+            },
+            "polar_robust": {
+              "holdout_ac_db": 6.761692469499347,
+              "holdout_bz_nmse": 0.2888264684258216,
+              "holdout_dz_power": 5.976083393406999e-05,
+              "control_si_sdr_db": 6.595040714456842
+            }
+          }
+        },
+        {
+          "seed": 20261271,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 7.937321206927379,
+              "holdout_bz_nmse": 0.20134534017377353,
+              "holdout_dz_power": 5.359810970181301e-05,
+              "control_si_sdr_db": 8.552431747948164
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 7.7356181518280325,
+              "holdout_bz_nmse": 0.24419734293854725,
+              "holdout_dz_power": 4.721946509989696e-05,
+              "control_si_sdr_db": 7.930048037533412
+            },
+            "polar_robust": {
+              "holdout_ac_db": 6.493032705688059,
+              "holdout_bz_nmse": 0.2909663070396137,
+              "holdout_dz_power": 5.553052549913115e-05,
+              "control_si_sdr_db": 6.791386240600006
+            }
+          }
+        },
+        {
+          "seed": 20261281,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 8.346196952439254,
+              "holdout_bz_nmse": 0.19221270470236143,
+              "holdout_dz_power": 5.424923726186229e-05,
+              "control_si_sdr_db": 8.57541440570715
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 8.086776824857017,
+              "holdout_bz_nmse": 0.23587534947115615,
+              "holdout_dz_power": 4.827197268198757e-05,
+              "control_si_sdr_db": 7.908935275170855
+            },
+            "polar_robust": {
+              "holdout_ac_db": 6.662218573842651,
+              "holdout_bz_nmse": 0.28379614218480315,
+              "holdout_dz_power": 5.6661858892523474e-05,
+              "control_si_sdr_db": 7.122956815377847
+            }
+          }
+        }
+      ],
+      "prior_summary": {
+        "methods": {
+          "theoretical": {
+            "ac_db": 9.287962041348793,
+            "bz_nmse": 0.19974490765083,
+            "dz_power": 4.082719304316368e-05,
+            "holdout_ac_db": 8.003230704936021,
+            "holdout_bz_nmse": 0.20279193117220998,
+            "holdout_dz_power": 5.394823055837521e-05,
+            "gain_max": 0.6365920140132393,
+            "active_gain_blocks": 0,
+            "loss_increases": 0,
+            "recovery_seconds": [
+              0.544,
+              0.352,
+              0.448
+            ],
+            "method_elapsed_seconds": [
+              0.7640388530708151,
+              0.745926511081052,
+              0.7699111109250225
+            ],
+            "matched_dz_scale": 0.972578321160698,
+            "matched_dz_bz_nmse": 0.2099672715844449
+          },
+          "fixed_robust": {
+            "ac_db": 8.770974558224209,
+            "bz_nmse": 0.24123577088110865,
+            "dz_power": 3.861879263744218e-05,
+            "holdout_ac_db": 7.777496496436252,
+            "holdout_bz_nmse": 0.24410858760248547,
+            "holdout_dz_power": 4.7705258785801346e-05,
+            "gain_max": 0.5530555727035916,
+            "active_gain_blocks": 0,
+            "loss_increases": 0,
+            "recovery_seconds": [
+              1.152,
+              1.28,
+              1.056
+            ],
+            "method_elapsed_seconds": [
+              0.6117819880601019,
+              0.6075230030255625,
+              0.672273167030653
+            ],
+            "matched_dz_scale": 1.0,
+            "matched_dz_bz_nmse": 0.24123577088110865
+          },
+          "polar_robust": {
+            "ac_db": 7.167555084299999,
+            "bz_nmse": 0.29051380128562015,
+            "dz_power": 4.825922166511185e-05,
+            "holdout_ac_db": 6.450057344988486,
+            "holdout_bz_nmse": 0.2944366648077464,
+            "holdout_dz_power": 5.595208584974889e-05,
+            "gain_max": 1.1505331258328966,
+            "active_gain_blocks": 0,
+            "loss_increases": 16,
+            "recovery_seconds": [
+              null,
+              null,
+              null
+            ],
+            "method_elapsed_seconds": [
+              3.704765072950977,
+              3.5735534479899798,
+              3.5963158831145847
+            ],
+            "matched_dz_scale": 0.8945594119067903,
+            "matched_dz_bz_nmse": 0.33514861101093146
+          }
+        },
+        "matched_dz_power": 3.861879263744218e-05
+      },
+      "new_summary": {
+        "methods": {
+          "theoretical": {
+            "ac_db": 9.300146784259912,
+            "bz_nmse": 0.195104790683514,
+            "dz_power": 4.354441521286706e-05,
+            "holdout_ac_db": 8.101822533501698,
+            "holdout_bz_nmse": 0.19770718072640256,
+            "holdout_dz_power": 5.658770073062624e-05,
+            "gain_max": 0.6456397486875748,
+            "active_gain_blocks": 0,
+            "loss_increases": 0,
+            "recovery_seconds": [
+              0.48,
+              0.672,
+              0.416,
+              0.544
+            ],
+            "method_elapsed_seconds": [
+              0.7677984940819442,
+              0.7048722290201113,
+              0.7194534369918983,
+              0.7040165060316212
+            ],
+            "matched_dz_scale": 0.9681450814669209,
+            "matched_dz_bz_nmse": 0.20689837820242651
+          },
+          "fixed_robust": {
+            "ac_db": 8.798808225302086,
+            "bz_nmse": 0.23803479209659084,
+            "dz_power": 4.0814393693033854e-05,
+            "holdout_ac_db": 7.875096000629137,
+            "holdout_bz_nmse": 0.2402927806960351,
+            "holdout_dz_power": 4.973960841678323e-05,
+            "gain_max": 0.534404873523618,
+            "active_gain_blocks": 0,
+            "loss_increases": 0,
+            "recovery_seconds": [
+              1.216,
+              1.152,
+              1.184,
+              0.576
+            ],
+            "method_elapsed_seconds": [
+              0.6063677151105367,
+              0.573056038148934,
+              0.5893716707068961,
+              0.576545799151063
+            ],
+            "matched_dz_scale": 1.0,
+            "matched_dz_bz_nmse": 0.2380347920965909
+          },
+          "polar_robust": {
+            "ac_db": 7.2377858323174,
+            "bz_nmse": 0.2857703307898468,
+            "dz_power": 5.1032900126570294e-05,
+            "holdout_ac_db": 6.571352140183817,
+            "holdout_bz_nmse": 0.2889731846351452,
+            "holdout_dz_power": 5.852374261664656e-05,
+            "gain_max": 1.5712590617750561,
+            "active_gain_blocks": 3,
+            "loss_increases": 16,
+            "recovery_seconds": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "method_elapsed_seconds": [
+              3.5596178919658996,
+              3.475710845901631,
+              3.5429158589686267,
+              3.4062605200742837
+            ],
+            "matched_dz_scale": 0.8942965389727405,
+            "matched_dz_bz_nmse": 0.3302256277764265
+          }
+        },
+        "matched_dz_power": 4.0814393693033854e-05
+      }
+    },
+    {
+      "gain_cap": 0.25,
+      "source_trace": "research/vss-fir/robust-evidence/robust-0.25-verified-trace.json.gz",
+      "selected_factors": {
+        "fixed": 8.0,
+        "polar": 16.0
+      },
+      "prior_per_seed": [
+        {
+          "seed": 20261211,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 9.033161112025116,
+              "holdout_bz_nmse": 0.365196634333351,
+              "holdout_dz_power": 2.937493575938013e-05,
+              "control_si_sdr_db": 4.727386447511265
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 9.314734440316098,
+              "holdout_bz_nmse": 0.3652165430744085,
+              "holdout_dz_power": 2.7437527217535137e-05,
+              "control_si_sdr_db": 4.710987614139791
+            },
+            "polar_robust": {
+              "holdout_ac_db": 8.324031816709407,
+              "holdout_bz_nmse": 0.3774753459710415,
+              "holdout_dz_power": 3.185692751761838e-05,
+              "control_si_sdr_db": 4.789242252405579
+            }
+          }
+        },
+        {
+          "seed": 20261221,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 8.308426281785376,
+              "holdout_bz_nmse": 0.37774676940858376,
+              "holdout_dz_power": 2.7620656071932895e-05,
+              "control_si_sdr_db": 5.030158893402309
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 8.567541119898197,
+              "holdout_bz_nmse": 0.38258170451956686,
+              "holdout_dz_power": 2.5391091478649096e-05,
+              "control_si_sdr_db": 5.002561329060798
+            },
+            "polar_robust": {
+              "holdout_ac_db": 7.5624190369054505,
+              "holdout_bz_nmse": 0.39763189449663117,
+              "holdout_dz_power": 2.9664795355302434e-05,
+              "control_si_sdr_db": 4.986196459058428
+            }
+          }
+        },
+        {
+          "seed": 20261231,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 8.722039433670584,
+              "holdout_bz_nmse": 0.3713730340479557,
+              "holdout_dz_power": 2.812657771590796e-05,
+              "control_si_sdr_db": 4.857398940409911
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 8.7099416684134,
+              "holdout_bz_nmse": 0.37859117953887195,
+              "holdout_dz_power": 2.6999028963791614e-05,
+              "control_si_sdr_db": 4.830575931610196
+            },
+            "polar_robust": {
+              "holdout_ac_db": 7.918652352434252,
+              "holdout_bz_nmse": 0.3925151662314945,
+              "holdout_dz_power": 3.0346080394589657e-05,
+              "control_si_sdr_db": 4.761164554446809
+            }
+          }
+        }
+      ],
+      "new_per_seed": [
+        {
+          "seed": 20261251,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 8.5594786828374,
+              "holdout_bz_nmse": 0.37308815399210066,
+              "holdout_dz_power": 3.074690611487978e-05,
+              "control_si_sdr_db": 5.027182102567529
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 8.745460391180693,
+              "holdout_bz_nmse": 0.3808463886870733,
+              "holdout_dz_power": 2.8562147899071593e-05,
+              "control_si_sdr_db": 4.8988722931551365
+            },
+            "polar_robust": {
+              "holdout_ac_db": 7.766333214935654,
+              "holdout_bz_nmse": 0.39758281515371346,
+              "holdout_dz_power": 3.303273459698949e-05,
+              "control_si_sdr_db": 4.800841755295417
+            }
+          }
+        },
+        {
+          "seed": 20261261,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 9.193126610682631,
+              "holdout_bz_nmse": 0.3612469333319755,
+              "holdout_dz_power": 2.9320405516772628e-05,
+              "control_si_sdr_db": 4.6985501901575
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 9.279807384545295,
+              "holdout_bz_nmse": 0.36519638503942214,
+              "holdout_dz_power": 2.7820150627917347e-05,
+              "control_si_sdr_db": 4.758368796861399
+            },
+            "polar_robust": {
+              "holdout_ac_db": 8.217378835223503,
+              "holdout_bz_nmse": 0.3803934576901975,
+              "holdout_dz_power": 3.281886838480561e-05,
+              "control_si_sdr_db": 4.728894205191154
+            }
+          }
+        },
+        {
+          "seed": 20261271,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 8.613731547910032,
+              "holdout_bz_nmse": 0.37320080923776217,
+              "holdout_dz_power": 2.802325427908946e-05,
+              "control_si_sdr_db": 4.78213255899845
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 8.73729313880424,
+              "holdout_bz_nmse": 0.37888962660209485,
+              "holdout_dz_power": 2.6566772646630347e-05,
+              "control_si_sdr_db": 4.722607867666619
+            },
+            "polar_robust": {
+              "holdout_ac_db": 7.823513748828823,
+              "holdout_bz_nmse": 0.39227693778722383,
+              "holdout_dz_power": 3.024779372378783e-05,
+              "control_si_sdr_db": 4.782121983220527
+            }
+          }
+        },
+        {
+          "seed": 20261281,
+          "methods": {
+            "theoretical": {
+              "holdout_ac_db": 9.09397019421923,
+              "holdout_bz_nmse": 0.35735069930530783,
+              "holdout_dz_power": 2.8301883197483354e-05,
+              "control_si_sdr_db": 4.969691359587398
+            },
+            "fixed_robust": {
+              "holdout_ac_db": 8.93485452564769,
+              "holdout_bz_nmse": 0.36252704870399616,
+              "holdout_dz_power": 2.8708877062613745e-05,
+              "control_si_sdr_db": 4.913606093562234
+            },
+            "polar_robust": {
+              "holdout_ac_db": 8.14307072288874,
+              "holdout_bz_nmse": 0.3789302747956113,
+              "holdout_dz_power": 3.174363861278229e-05,
+              "control_si_sdr_db": 4.840939661650099
+            }
+          }
+        }
+      ],
+      "prior_summary": {
+        "methods": {
+          "theoretical": {
+            "ac_db": 9.286702295409457,
+            "bz_nmse": 0.368117844017675,
+            "dz_power": 2.517367192828518e-05,
+            "holdout_ac_db": 8.68787560916036,
+            "holdout_bz_nmse": 0.37143881259663014,
+            "holdout_dz_power": 2.837405651574033e-05,
+            "gain_max": 0.25,
+            "active_gain_blocks": 360,
+            "loss_increases": 0,
+            "recovery_seconds": [
+              null,
+              null,
+              null
+            ],
+            "method_elapsed_seconds": [
+              0.8390989311301382,
+              0.841397351003252,
+              0.8842885739722988
+            ],
+            "matched_dz_scale": 0.9636889602582251,
+            "matched_dz_bz_nmse": 0.3815960082502893
+          },
+          "fixed_robust": {
+            "ac_db": 9.506035617110578,
+            "bz_nmse": 0.3722780243570654,
+            "dz_power": 2.3378698799774504e-05,
+            "holdout_ac_db": 8.864072409542564,
+            "holdout_bz_nmse": 0.37546314237761574,
+            "holdout_dz_power": 2.660921588665862e-05,
+            "gain_max": 0.25,
+            "active_gain_blocks": 359,
+            "loss_increases": 3,
+            "recovery_seconds": [
+              null,
+              null,
+              null
+            ],
+            "method_elapsed_seconds": [
+              0.682149536034558,
+              0.6742747570533538,
+              0.7040777710499242
+            ],
+            "matched_dz_scale": 1.0,
+            "matched_dz_bz_nmse": 0.37227802435706536
+          },
+          "polar_robust": {
+            "ac_db": 8.339685847801386,
+            "bz_nmse": 0.3855989785563196,
+            "dz_power": 2.8358163300599238e-05,
+            "holdout_ac_db": 7.93503440201637,
+            "holdout_bz_nmse": 0.38920746889972235,
+            "holdout_dz_power": 3.062260108917016e-05,
+            "gain_max": 0.25,
+            "active_gain_blocks": 360,
+            "loss_increases": 0,
+            "recovery_seconds": [
+              null,
+              null,
+              null
+            ],
+            "method_elapsed_seconds": [
+              3.636442836941569,
+              3.679882857919438,
+              3.709526041027857
+            ],
+            "matched_dz_scale": 0.907969203434859,
+            "matched_dz_bz_nmse": 0.42156255533481685
+          }
+        },
+        "matched_dz_power": 2.3378698799774504e-05
+      },
+      "new_summary": {
+        "methods": {
+          "theoretical": {
+            "ac_db": 9.420622755338206,
+            "bz_nmse": 0.3633106759603139,
+            "dz_power": 2.5977253335372003e-05,
+            "holdout_ac_db": 8.865076758912322,
+            "holdout_bz_nmse": 0.36622164896678655,
+            "holdout_dz_power": 2.9098112277056303e-05,
+            "gain_max": 0.25,
+            "active_gain_blocks": 480,
+            "loss_increases": 0,
+            "recovery_seconds": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "method_elapsed_seconds": [
+              0.6978115347155835,
+              0.7489564558200072,
+              0.7323892640124541,
+              0.8169331429817248
+            ],
+            "matched_dz_scale": 0.9747910353872943,
+            "matched_dz_bz_nmse": 0.37255933489222437
+          },
+          "fixed_robust": {
+            "ac_db": 9.52879490564885,
+            "bz_nmse": 0.36919985228906715,
+            "dz_power": 2.4684042349235544e-05,
+            "holdout_ac_db": 8.92435386004448,
+            "holdout_bz_nmse": 0.37186486225814663,
+            "holdout_dz_power": 2.7914487059058257e-05,
+            "gain_max": 0.25,
+            "active_gain_blocks": 478,
+            "loss_increases": 4,
+            "recovery_seconds": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "method_elapsed_seconds": [
+              0.5723999620240647,
+              0.5988936742360238,
+              0.6025339898187667,
+              0.6687511450145394
+            ],
+            "matched_dz_scale": 1.0,
+            "matched_dz_bz_nmse": 0.36919985228906715
+          },
+          "polar_robust": {
+            "ac_db": 8.364994097633614,
+            "bz_nmse": 0.38445265537998924,
+            "dz_power": 2.9730617217035207e-05,
+            "holdout_ac_db": 7.98757413046918,
+            "holdout_bz_nmse": 0.3872958713566865,
+            "holdout_dz_power": 3.1960758829591305e-05,
+            "gain_max": 0.25,
+            "active_gain_blocks": 480,
+            "loss_increases": 0,
+            "recovery_seconds": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "method_elapsed_seconds": [
+              3.396378490841016,
+              3.4603411170246545,
+              3.476788344065426,
+              3.675059090863215
+            ],
+            "matched_dz_scale": 0.9111841964066101,
+            "matched_dz_bz_nmse": 0.418962399145607
+          }
+        },
+        "matched_dz_power": 2.4684042349235544e-05
+      }
+    }
+  ]
+}
