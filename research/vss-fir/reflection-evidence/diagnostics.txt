@@ -1,0 +1,3 @@
+The first geometry check passed with Matplotlib/Fontconfig cache warnings because the cloud home directory is read-only. Re-running with workspace-local MPLCONFIGDIR and XDG_CACHE_HOME removed those warnings.
+A post-processing command exited 1 with KeyError: holdout_ac_db because the summary groups method metrics under methods. Reading the per-seed records and the nested method summaries succeeded. The simulation itself exited 0.
+ImageMagick preview failed because rsvg-convert was unavailable. Inkscape exported the SVG to PNG successfully and the resulting image was inspected.

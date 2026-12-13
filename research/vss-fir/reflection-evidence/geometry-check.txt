@@ -1,0 +1,7 @@
+Passed four pre/post and control/unused geometry checks.
+Gain limit 2: reproduced every archived block metric at seed 20261251.
+Gain limit 0.25: reproduced every archived block metric at seed 20261251.
+Both reflection runs reproduced identical results apart from timings.
+trial: exit 0, empty stderr, 93.259 s, 2026-12-13T21:03:39.497148+09:00 to 2026-12-13T21:05:12.756231+09:00 JST (end computed)
+verified: exit 0, empty stderr, 89.232 s, 2026-12-13T21:05:56.168033+09:00 to 2026-12-13T21:07:25.400513+09:00 JST (end computed)
+Verified final script checksum, 6-axis SVG XML and 480 theory blocks per cap.
