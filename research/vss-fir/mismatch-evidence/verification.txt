@@ -1,0 +1,18 @@
+Coefficient 0.35: numerical results reproduced exactly.
+Coefficient 0.35: 4 seeds x 2 gain limits x 3 estimator conditions.
+  2 matched: metrics [8.131497438494556, 0.19697407775987585, 5.6754096675868936e-05, 8.47242912873227], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [0.448, 0.672, 0.416, 0.544], gain 0.656916048
+  2 direct_only: metrics [8.02551379621346, 0.19824512413385648, 5.8395746106832755e-05, 8.361256619791938], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [0.448, 0.672, 0.416, 0.512], gain 0.641072026
+  2 residual_corrected: metrics [8.126004499609397, 0.19730199540747922, 5.674405262985332e-05, 8.469909545066033], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [0.448, 0.672, 0.416, 0.544], gain 0.654249743
+  0.25 matched: metrics [8.85917261479781, 0.3657669995889522, 2.9181651383503116e-05, 4.905829891223765], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [None, None, None, None], gain 0.25
+  0.25 direct_only: metrics [8.768443191447801, 0.3663141570818348, 2.9827412400267043e-05, 4.8783983081547735], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [None, None, None, None], gain 0.25
+  0.25 residual_corrected: metrics [8.852837514363275, 0.36624403231283936, 2.9194931015777885e-05, 4.8938968763301665], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [None, None, None, None], gain 0.25
+Coefficient 0.8: 4 seeds x 2 gain limits x 3 estimator conditions.
+  2 matched: metrics [8.226615033125665, 0.19547226476744783, 5.715611790140162e-05, 8.457663681394354], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [0.448, 0.48, 0.416, 0.544], gain 0.672986077
+  2 direct_only: metrics [7.7531417739740025, 0.20018228458830573, 6.657398839492087e-05, 7.825532368906977], true increases [0, 1, 0, 3], after move 4, largest 1.23092e-06, recovery [0.672, 0.672, 0.96, 0.512], gain 0.64741562
+  2 residual_corrected: metrics [8.199145420475949, 0.19619390637929257, 5.7480624318019915e-05, 8.428472233105008], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [0.448, 0.672, 0.416, 0.512], gain 0.66863057
+  0.25 matched: metrics [8.844499425946044, 0.3635333017224951, 2.9869461904231523e-05, 4.987119981286595], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [None, None, None, None], gain 0.25
+  0.25 direct_only: metrics [8.48381619092028, 0.3641522692465259, 3.31897059671693e-05, 4.803194030214716], true increases [0, 0, 0, 1], after move 1, largest 7.79825e-08, recovery [None, None, None, None], gain 0.25
+  0.25 residual_corrected: metrics [8.851021197963178, 0.3643214401398597, 2.9825685790547475e-05, 4.95561207202288], true increases [0, 0, 0, 0], after move 0, largest 0, recovery [None, None, None, None], gain 0.25
+first: exit 0, empty stderr, 65.510s, 2026-12-14T02:59:22.471351+09:00 to 2026-12-14T03:00:27.981431+09:00 (end computed)
+verified: exit 0, empty stderr, 62.161s, 2026-12-14T03:01:00.910899+09:00 to 2026-12-14T03:02:03.071422+09:00 (end computed)
+stress: exit 0, empty stderr, 61.514s, 2026-12-14T03:02:03.188032+09:00 to 2026-12-14T03:03:04.701643+09:00 (end computed)
