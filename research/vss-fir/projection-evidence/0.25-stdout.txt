@@ -1,0 +1,218 @@
+{
+  "proposal_chord_bound": 0.02,
+  "summary": {
+    "methods": {
+      "theoretical": {
+        "ac_db": 9.286702295409457,
+        "bz_nmse": 0.368117844017675,
+        "dz_power": 2.517367192828518e-05,
+        "holdout_ac_db": 8.68787560916036,
+        "holdout_bz_nmse": 0.37143881259663014,
+        "holdout_dz_power": 2.837405651574033e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 360,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          0.9364566922886297,
+          0.9638828450988512,
+          0.8709035097854212
+        ],
+        "matched_dz_scale": 0.4786789033590993,
+        "matched_dz_bz_nmse": 0.6300246765199617,
+        "mean_tail_si_sdr_db": 4.871648093774495
+      },
+      "band_cartesian": {
+        "ac_db": 9.227829016945169,
+        "bz_nmse": 0.3792008116641961,
+        "dz_power": 2.418233417451037e-05,
+        "holdout_ac_db": 8.569814588950823,
+        "holdout_bz_nmse": 0.383111019763728,
+        "holdout_dz_power": 2.7630841723699545e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 354,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          1.108498628193047,
+          1.1099556780827697,
+          1.0249380368331913
+        ],
+        "matched_dz_scale": 0.48839191089686007,
+        "matched_dz_bz_nmse": 0.6326402162904906,
+        "mean_tail_si_sdr_db": 4.794083560964016
+      },
+      "polar_radial": {
+        "ac_db": 8.069804213524593,
+        "bz_nmse": 0.4320610192540248,
+        "dz_power": 2.3487353213873816e-05,
+        "holdout_ac_db": 7.476471627851307,
+        "holdout_bz_nmse": 0.4352935978781485,
+        "holdout_dz_power": 2.6359921598540574e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 351,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          1.0909077851101756,
+          1.1036464530916419,
+          1.0004740570730064
+        ],
+        "matched_dz_scale": 0.4955648925430464,
+        "matched_dz_bz_nmse": 0.6709449089877327,
+        "mean_tail_si_sdr_db": 4.901062548303109
+      },
+      "polar_phase": {
+        "ac_db": 2.746473347704336,
+        "bz_nmse": 0.8870749019670339,
+        "dz_power": 5.7681313685076e-06,
+        "holdout_ac_db": 2.526803325575547,
+        "holdout_bz_nmse": 0.8937318969784547,
+        "holdout_dz_power": 6.0710760705535996e-06,
+        "gain_max": 0.17129402468154858,
+        "active_gain_blocks": 347,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          1.0847949811141007,
+          1.1192844488250557,
+          1.0489422799437307
+        ],
+        "matched_dz_scale": 1.0,
+        "matched_dz_bz_nmse": 0.8870749019670339,
+        "mean_tail_si_sdr_db": -3.8341034978825532
+      },
+      "polar_both": {
+        "ac_db": 9.029796488482516,
+        "bz_nmse": 0.3790143271288716,
+        "dz_power": 2.4994601850821074e-05,
+        "holdout_ac_db": 8.375225262442303,
+        "holdout_bz_nmse": 0.38295591549234936,
+        "holdout_dz_power": 2.851957381769521e-05,
+        "gain_max": 0.25,
+        "active_gain_blocks": 354,
+        "loss_increases": 0,
+        "recovery_seconds": [
+          null,
+          null,
+          null
+        ],
+        "method_elapsed_seconds": [
+          1.1035954728431534,
+          1.1034841701039113,
+          1.006295946863247
+        ],
+        "matched_dz_scale": 0.480390554729945,
+        "matched_dz_bz_nmse": 0.6383746252170818,
+        "mean_tail_si_sdr_db": 4.887949127799022
+      }
+    },
+    "matched_dz_power": 5.7681313685076e-06
+  },
+  "distortions": {
+    "band_cartesian": {
+      "proposal": {
+        "amplitude_rms": 0.006754065177205769,
+        "phase_chord_rms": 0.006720928696446734,
+        "max_chord": 0.020000000000000018,
+        "out_of_band_fraction": 0.0
+      },
+      "causal": {
+        "amplitude_rms": 0.00648419001853117,
+        "phase_chord_rms": 0.006380203014761788,
+        "max_chord": 0.02985042850692508,
+        "out_of_band_fraction": 0.017389814905669047
+      },
+      "projected": {
+        "amplitude_rms": 0.0053052711610957915,
+        "phase_chord_rms": 0.005445417137821694,
+        "max_chord": 0.028129264291850052,
+        "out_of_band_fraction": 0.03341067443846069
+      },
+      "projection_blocks": 354,
+      "backtracks": 0
+    },
+    "polar_radial": {
+      "proposal": {
+        "amplitude_rms": 0.009490430780173831,
+        "phase_chord_rms": 2.4220001046066853e-18,
+        "max_chord": 0.020000000000000042,
+        "out_of_band_fraction": 0.0
+      },
+      "causal": {
+        "amplitude_rms": 0.006031478946160164,
+        "phase_chord_rms": 0.00423021620439676,
+        "max_chord": 0.02540135634369035,
+        "out_of_band_fraction": 0.03599524637258043
+      },
+      "projected": {
+        "amplitude_rms": 0.005234963714501581,
+        "phase_chord_rms": 0.0037281106449073157,
+        "max_chord": 0.02503020480306473,
+        "out_of_band_fraction": 0.03625218221226702
+      },
+      "projection_blocks": 351,
+      "backtracks": 0
+    },
+    "polar_phase": {
+      "proposal": {
+        "amplitude_rms": 4.043065324217576e-18,
+        "phase_chord_rms": 0.007594590892663905,
+        "max_chord": 0.020000000000000018,
+        "out_of_band_fraction": 0.0
+      },
+      "causal": {
+        "amplitude_rms": 0.0034417568927582972,
+        "phase_chord_rms": 0.004493588473953685,
+        "max_chord": 0.02296047326721892,
+        "out_of_band_fraction": 0.024294834141003113
+      },
+      "projected": {
+        "amplitude_rms": 0.003351652205209243,
+        "phase_chord_rms": 0.00428256831036977,
+        "max_chord": 0.02236309078367293,
+        "out_of_band_fraction": 0.03273897098978954
+      },
+      "projection_blocks": 347,
+      "backtracks": 0
+    },
+    "polar_both": {
+      "proposal": {
+        "amplitude_rms": 0.00763412782053883,
+        "phase_chord_rms": 0.005121877307868376,
+        "max_chord": 0.020000000000000056,
+        "out_of_band_fraction": 0.0
+      },
+      "causal": {
+        "amplitude_rms": 0.006276575009523441,
+        "phase_chord_rms": 0.005422860958044187,
+        "max_chord": 0.027427005307533645,
+        "out_of_band_fraction": 0.02353744889904512
+      },
+      "projected": {
+        "amplitude_rms": 0.005254739177692109,
+        "phase_chord_rms": 0.004655014161088159,
+        "max_chord": 0.026127866690242637,
+        "out_of_band_fraction": 0.03422643900809625
+      },
+      "projection_blocks": 354,
+      "backtracks": 0
+    }
+  }
+}
