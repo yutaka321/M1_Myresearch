@@ -1,0 +1,15 @@
+All 11 imports and 2 syntax checks passed.
+500 Hz matches the archived frequency-sweep case exactly.
+reference {'acoustic_contrast_db': 3.333663027209219, 'bright_nmse': 0.0, 'dark_power': 0.16728933354426295, 'peak_gain': 1.0}
+pressure_matching {'acoustic_contrast_db': 14.49783315728929, 'bright_nmse': 0.02495009886807811, 'dark_power': 0.011639889504067611, 'peak_gain': 0.7967599316547593}
+0.80 trace JSON matches byte for byte. gzip_match=True
+SVG matches byte for byte (SHA256 bfac031355556f994b14783154dfe107ae34b1d8778945623b4757795aff4723).
+gain_cap=2 mode=matched true_increases=0/480
+gain_cap=2 mode=direct_only true_increases=4/480
+gain_cap=2 mode=residual_corrected true_increases=0/480
+gain_cap=0.25 mode=matched true_increases=0/480
+gain_cap=0.25 mode=direct_only true_increases=1/480
+gain_cap=0.25 mode=residual_corrected true_increases=0/480
+environment: exit 0, empty stderr, start 2026-12-14T15:03:54.967771+09:00, elapsed 3.527 s
+500hz: exit 0, empty stderr, start 2026-12-14T15:03:58.643017+09:00, elapsed 0.516 s
+mismatch: exit 0, empty stderr, start 2026-12-14T15:03:59.266659+09:00, elapsed 64.849 s
