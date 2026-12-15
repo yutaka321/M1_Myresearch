@@ -1,0 +1,358 @@
+[
+  {
+    "started_at_utc": "2026-12-15T21:06:43.241995+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "99d091b313626f366108d52b95bbed70b6fdca77ca19f1a812a3bb4f3f7dc8d5",
+    "elapsed_seconds": 22.69375918100195,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regD1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regD1",
+      "research/psz-20270105/regularization/dual.py",
+      "../regD1/data"
+    ],
+    "stdout": "261621 36 roots, max residual 3.2675257505524934e-15\n261622 36 roots, max residual 3.0432359150927693e-15\n261623 36 roots, max residual 3.5399334545751437e-15\n261624 36 roots, max residual 3.045544367344482e-15\nB 0.05 lambda min/median/max [0.00046824 0.00107512 0.00141765] l1 violations 0 16\nB 0.1 lambda min/median/max [0.00018915 0.00045195 0.00060681] l1 violations 0 16\nB 0.2 lambda min/median/max [6.38491188e-05 1.61535554e-04 2.33504292e-04] l1 violations 11 16\nmax {'stationarity': 3.5399334545751437e-15, 'relative_budget': 2.0816681711721685e-14, 'relative_scaling': 6.661338147750939e-16, 'delta_coeff': 2.7755575615628914e-17}\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:07:45.307423+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "99d091b313626f366108d52b95bbed70b6fdca77ca19f1a812a3bb4f3f7dc8d5",
+    "elapsed_seconds": 30.220148612999765,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regD2",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regD2",
+      "research/psz-20270105/regularization/dual.py",
+      "../regD2/data"
+    ],
+    "stdout": "261621 36 roots, max residual 3.2675257505524934e-15\n261622 36 roots, max residual 3.0432359150927693e-15\n261623 36 roots, max residual 3.5399334545751437e-15\n261624 36 roots, max residual 3.045544367344482e-15\nB 0.05 lambda min/median/max [0.00046824 0.00107512 0.00141765] l1 violations 0 16\nB 0.1 lambda min/median/max [0.00018915 0.00045195 0.00060681] l1 violations 0 16\nB 0.2 lambda min/median/max [6.38491188e-05 1.61535554e-04 2.33504292e-04] l1 violations 11 16\nmax {'stationarity': 3.5399334545751437e-15, 'relative_budget': 2.0816681711721685e-14, 'relative_scaling': 6.661338147750939e-16, 'delta_coeff': 2.7755575615628914e-17}\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:07:44.767406+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "bd71b314bdc38a28bd731e93f851436e222a2ee1dc6b43301975f59c77611396",
+    "elapsed_seconds": 57.8328037809988,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regV1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regV1",
+      "research/psz-20270105/regularization/dynamic.py",
+      "../regV1/data",
+      "../regD1/data"
+    ],
+    "stdout": "calibration 261610 0.0010816092692996454\nreference 261621 max coefficient and metric error 0.0 0.0\nreference 261622 max coefficient and metric error 0.0 0.0\nreference 261623 max coefficient and metric error 0.0 0.0\nreference 261624 max coefficient and metric error 0.0 0.0\n2.0 fixed 0.25 holdout 0.4626553 7.868846 2.65075e-05 max delta 0.2905932508583163\n2.0 fixed 1.0 holdout 0.1990422 7.968945 5.615835e-05 max delta 0.0\n2.0 fixed 4.0 holdout 0.1568922 7.773981 6.880521e-05 max delta 0.1107700999509959\n2.0 known 0.25 holdout 0.1990422 7.968945 5.615835e-05 max delta 0.0\n2.0 known 1.0 holdout 0.1990422 7.968945 5.615835e-05 max delta 0.0\n2.0 known 4.0 holdout 0.1990422 7.968945 5.615835e-05 max delta 0.0\n2.0 trace 0.25 holdout 0.2011614 7.974017 5.560799e-05 max delta 0.0\n2.0 trace 1.0 holdout 0.2011614 7.974017 5.560799e-05 max delta 0.0\n2.0 trace 4.0 holdout 0.2011614 7.974017 5.560799e-05 max delta 0.0\n0.25 fixed 0.25 holdout 0.5046653 8.071439 2.067254e-05 max delta 0.16067672760699353\n0.25 fixed 1.0 holdout 0.3710482 8.797872 2.840605e-05 max delta 0.0\n0.25 fixed 4.0 holdout 0.3687846 8.898494 2.846011e-05 max delta 0.015913751149947367\n0.25 known 0.25 holdout 0.3710482 8.797872 2.840605e-05 max delta 0.0\n0.25 known 1.0 holdout 0.3710482 8.797872 2.840605e-05 max delta 0.0\n0.25 known 4.0 holdout 0.3710482 8.797872 2.840605e-05 max delta 0.0\n0.25 trace 0.25 holdout 0.3712021 8.791681 2.84042e-05 max delta 0.0\n0.25 trace 1.0 holdout 0.3712021 8.791681 2.84042e-05 max delta 0.0\n0.25 trace 4.0 holdout 0.3712021 8.791681 2.84042e-05 max delta 0.0\nmax gap, total backtracks -3.335090274448887e-08 0\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:09:01.731135+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "bd71b314bdc38a28bd731e93f851436e222a2ee1dc6b43301975f59c77611396",
+    "elapsed_seconds": 70.30285423100213,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regV2",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regV2",
+      "research/psz-20270105/regularization/dynamic.py",
+      "../regV2/data",
+      "../regD2/data"
+    ],
+    "stdout": "calibration 261610 0.0010816092692996454\nreference 261621 max coefficient and metric error 0.0 0.0\nreference 261622 max coefficient and metric error 0.0 0.0\nreference 261623 max coefficient and metric error 0.0 0.0\nreference 261624 max coefficient and metric error 0.0 0.0\n2.0 fixed 0.25 holdout 0.4626553 7.868846 2.65075e-05 max delta 0.2905932508583163\n2.0 fixed 1.0 holdout 0.1990422 7.968945 5.615835e-05 max delta 0.0\n2.0 fixed 4.0 holdout 0.1568922 7.773981 6.880521e-05 max delta 0.1107700999509959\n2.0 known 0.25 holdout 0.1990422 7.968945 5.615835e-05 max delta 0.0\n2.0 known 1.0 holdout 0.1990422 7.968945 5.615835e-05 max delta 0.0\n2.0 known 4.0 holdout 0.1990422 7.968945 5.615835e-05 max delta 0.0\n2.0 trace 0.25 holdout 0.2011614 7.974017 5.560799e-05 max delta 0.0\n2.0 trace 1.0 holdout 0.2011614 7.974017 5.560799e-05 max delta 0.0\n2.0 trace 4.0 holdout 0.2011614 7.974017 5.560799e-05 max delta 0.0\n0.25 fixed 0.25 holdout 0.5046653 8.071439 2.067254e-05 max delta 0.16067672760699353\n0.25 fixed 1.0 holdout 0.3710482 8.797872 2.840605e-05 max delta 0.0\n0.25 fixed 4.0 holdout 0.3687846 8.898494 2.846011e-05 max delta 0.015913751149947367\n0.25 known 0.25 holdout 0.3710482 8.797872 2.840605e-05 max delta 0.0\n0.25 known 1.0 holdout 0.3710482 8.797872 2.840605e-05 max delta 0.0\n0.25 known 4.0 holdout 0.3710482 8.797872 2.840605e-05 max delta 0.0\n0.25 trace 0.25 holdout 0.3712021 8.791681 2.84042e-05 max delta 0.0\n0.25 trace 1.0 holdout 0.3712021 8.791681 2.84042e-05 max delta 0.0\n0.25 trace 4.0 holdout 0.3712021 8.791681 2.84042e-05 max delta 0.0\nmax gap, total backtracks -3.335090274448887e-08 0\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:08:53.174738+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "b49b475b18862dccddcb4e521f76101c0153a5bab4c38e541c4c0a9ec6319154",
+    "elapsed_seconds": 32.33048623799914,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regJ1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regJ1",
+      "research/psz-20270105/regularization/joint.py",
+      "../regJ1/data"
+    ],
+    "stdout": "verified 261631\nverified 261632\nverified 261633\nverified 261634\n2.0 fixed tail 0.2022219 7.83843 5.676274e-05 active 0 composition worse 0\n2.0 unregularized tail 0.1571669 7.632796 7.060633e-05 active 0 composition worse 0\n2.0 ball10 tail 0.3053996 7.95566 4.017848e-05 active 471 composition worse 0\n2.0 ball20 tail 0.2206746 7.886441 5.250225e-05 active 336 composition worse 0\n0.25 fixed tail 0.375391 8.588845 2.877547e-05 active 0 composition worse 0\n0.25 unregularized tail 0.3731309 8.684695 2.889628e-05 active 0 composition worse 0\n0.25 ball10 tail 0.373393 8.6799 2.881859e-05 active 114 composition worse 114\n0.25 ball20 tail 0.3731309 8.684695 2.889628e-05 active 0 composition worse 0\nmax stationarity_inf 1.11022e-16 complementarity 7.105e-17 gap -7.3304e-07\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:09:56.199281+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "b49b475b18862dccddcb4e521f76101c0153a5bab4c38e541c4c0a9ec6319154",
+    "elapsed_seconds": 36.49343000799854,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regJ2",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regJ2",
+      "research/psz-20270105/regularization/joint.py",
+      "../regJ2/data"
+    ],
+    "stdout": "verified 261631\nverified 261632\nverified 261633\nverified 261634\n2.0 fixed tail 0.2022219 7.83843 5.676274e-05 active 0 composition worse 0\n2.0 unregularized tail 0.1571669 7.632796 7.060633e-05 active 0 composition worse 0\n2.0 ball10 tail 0.3053996 7.95566 4.017848e-05 active 471 composition worse 0\n2.0 ball20 tail 0.2206746 7.886441 5.250225e-05 active 336 composition worse 0\n0.25 fixed tail 0.375391 8.588845 2.877547e-05 active 0 composition worse 0\n0.25 unregularized tail 0.3731309 8.684695 2.889628e-05 active 0 composition worse 0\n0.25 ball10 tail 0.373393 8.6799 2.881859e-05 active 114 composition worse 114\n0.25 ball20 tail 0.3731309 8.684695 2.889628e-05 active 0 composition worse 0\nmax stationarity_inf 1.11022e-16 complementarity 7.105e-17 gap -7.3304e-07\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:09:38.176717+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "5963a3e420ac311f86d07713a5962bb9f725f99bbc5838180d7753334a70dc42",
+    "elapsed_seconds": 29.617850793998514,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regX1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regX1",
+      "research/psz-20270105/regularization/checks.py",
+      "../regX1/data",
+      "../regV1/data"
+    ],
+    "stdout": "SLSQP max error 1.1914167874493842e-08\ndirect power 261641 max delta 1.6653345369377348e-16\ndirect power 261642 max delta 2.220446049250313e-16\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:11:11.307325+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "215452cf33439da82f9ec31209e1de2a870942790c5c70f2c35a84c5db9f7fbf",
+    "elapsed_seconds": 53.61099164600091,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regC1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regC1",
+      "research/psz-20270105/regularization/dark.py",
+      "../regC1/data",
+      "base"
+    ],
+    "stdout": "base 20261211 done\nbase 20261221 done\nbase 20261231 done\nbase 5e-05 theoretical 118 229 0 0 0 0.199745 0.202792 8.4487\nbase 5e-05 line 86 222 0 0 0 0.200736 0.203803 8.3751\nbase 5e-05 repair2 4 77 356 0 0 0.227334 0.230515 7.6190\nbase 5e-05 repair8 0 72 332 0 0 0.232832 0.235922 7.5363\nbase 3e-05 theoretical 354 360 0 0 0 0.199745 0.202792 8.4487\nbase 3e-05 line 342 358 0 0 0 0.206702 0.209646 8.3456\nbase 3e-05 repair2 35 319 353 0 0 0.242475 0.245723 7.1491\nbase 3e-05 repair8 3 318 331 0 0 0.251806 0.254985 6.9501\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:11:11.942071+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "215452cf33439da82f9ec31209e1de2a870942790c5c70f2c35a84c5db9f7fbf",
+    "elapsed_seconds": 55.18518213400239,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regC2",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regC2",
+      "research/psz-20270105/regularization/dark.py",
+      "../regC2/data",
+      "tight"
+    ],
+    "stdout": "tight 20261211 done\ntight 20261221 done\ntight 20261231 done\ntight 5e-05 theoretical 2 2 0 0 0 0.368118 0.371439 4.8716\ntight 5e-05 line 2 2 0 0 0 0.368118 0.371439 4.8717\ntight 5e-05 repair2 0 0 223 0 0 0.375920 0.379111 4.7847\ntight 5e-05 repair8 0 0 68 0 0 0.370282 0.373562 4.8686\ntight 3e-05 theoretical 104 165 0 0 0 0.368118 0.371439 4.8716\ntight 3e-05 line 81 162 0 0 0 0.368296 0.371612 4.8541\ntight 3e-05 repair2 1 94 246 0 0 0.375672 0.378876 4.7845\ntight 3e-05 repair8 0 110 111 0 0 0.371762 0.375015 4.8327\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:12:12.607665+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "215452cf33439da82f9ec31209e1de2a870942790c5c70f2c35a84c5db9f7fbf",
+    "elapsed_seconds": 32.896317704002286,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regC3",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regC3",
+      "research/psz-20270105/regularization/dark.py",
+      "../regC3/data",
+      "fresh"
+    ],
+    "stdout": "fresh 261651 done\nfresh 261652 done\nfresh 261653 done\nfresh 5e-05 theoretical 107 234 0 0 0 0.199019 0.201790 8.5077\nfresh 5e-05 line 81 224 0 0 0 0.200513 0.203303 8.4768\nfresh 5e-05 repair2 2 77 353 0 0 0.224984 0.227826 7.7444\nfresh 5e-05 repair8 0 71 331 0 0 0.230650 0.233413 7.6425\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:12:24.215881+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "215452cf33439da82f9ec31209e1de2a870942790c5c70f2c35a84c5db9f7fbf",
+    "elapsed_seconds": 34.80919979600003,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regC4",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regC4",
+      "research/psz-20270105/regularization/dark.py",
+      "../regC4/data",
+      "fresh"
+    ],
+    "stdout": "fresh 261651 done\nfresh 261652 done\nfresh 261653 done\nfresh 5e-05 theoretical 107 234 0 0 0 0.199019 0.201790 8.5077\nfresh 5e-05 line 81 224 0 0 0 0.200513 0.203303 8.4768\nfresh 5e-05 repair2 2 77 353 0 0 0.224984 0.227826 7.7444\nfresh 5e-05 repair8 0 71 331 0 0 0.230650 0.233413 7.6425\n",
+    "stderr": "",
+    "script_matches_current": true
+  },
+  {
+    "started_at_utc": "2026-12-15T21:14:55.508190+00:00",
+    "git_head": "13ccbbf1ad5b979bf8c25b01f0b4856672317a8f",
+    "git_status": "?? research/psz-20270105/regularization/",
+    "python": "3.12.14",
+    "script_sha256": "6adf9745b8577df57a27af72881c4170772eef7688cca000a8690d4269a2c746",
+    "elapsed_seconds": 2.169922636003321,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 450.0,
+    "trial": "regP1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../regP1",
+      "research/psz-20270105/regularization/figures.py",
+      "../regP1/data",
+      ".."
+    ],
+    "stdout": "Rendered dual, scale, joint and dark panels\n",
+    "stderr": "",
+    "script_matches_current": true
+  }
+]
