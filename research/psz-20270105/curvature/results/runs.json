@@ -1,0 +1,261 @@
+[
+  {
+    "started_at_utc": "2026-12-15T15:08:30.434196+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "cc00b7990184d2f9a68f9422507adfa5683058bbfca76c60e0f62194e77f3aeb",
+    "elapsed_seconds": 1.0165922589999923,
+    "status": "failure",
+    "exit_code": 1,
+    "timeout_seconds": 300.0,
+    "run": "a1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../a1",
+      "research/psz-20270105/curvature/probe.py",
+      "../a1/data"
+    ],
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/curvature/probe.py\", line 192, in <module>\n    main(Path(sys.argv[1]))\n  File \"research/psz-20270105/curvature/probe.py\", line 144, in main\n    geometry(out)\n  File \"research/psz-20270105/curvature/probe.py\", line 32, in geometry\n    defs = [v for v in ast.parse(src).body if 25 <= v.lineno <= 92 and isinstance(v, ast.Assign)]\n                       ^^^^^^^^^^^^^^\n  File \"<stdlib>/ast.py\", line 52, in parse\n    return compile(source, filename, mode, flags,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<unknown>\", line 1\n    ﻿import os\n    ^\nSyntaxError: invalid non-printable character U+FEFF\n"
+  },
+  {
+    "started_at_utc": "2026-12-15T15:08:40.769639+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "e70b3031f616e15e2953819f4dbedde29b90bf6bdca12d6f96e3243def92d928",
+    "elapsed_seconds": 46.672174323000036,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 300.0,
+    "run": "a2",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../a2",
+      "research/psz-20270105/curvature/probe.py",
+      "../a2/data"
+    ],
+    "stdout": "20261211 2.0 reference matched 120 blocks\n20261211 0.25 reference matched 120 blocks\n20261216 2.0 reference matched 120 blocks\n20261216 0.25 reference matched 120 blocks\n20261226 2.0 reference matched 120 blocks\n20261226 0.25 reference matched 120 blocks\n20261306 2.0 reference matched 120 blocks\n20261306 0.25 reference matched 120 blocks\nmax errors {'fd_2': 1.7013300490642536e-15, 'imag': 1.7889335846010823e-18, 'fd_6': 1.6735636267561568e-07, 'direct_line': 1.0842021724855044e-19, 'scan': 2.0057740190981832e-18, 'fd_4': 1.5178363340501155e-11, 'chord': 1.6263032587282567e-19}\n",
+    "stderr": ""
+  },
+  {
+    "started_at_utc": "2026-12-15T15:10:03.503048+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "e70b3031f616e15e2953819f4dbedde29b90bf6bdca12d6f96e3243def92d928",
+    "elapsed_seconds": 49.260047762,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 300.0,
+    "run": "a3",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../a3",
+      "research/psz-20270105/curvature/probe.py",
+      "../a3/data"
+    ],
+    "stdout": "20261211 2.0 reference matched 120 blocks\n20261211 0.25 reference matched 120 blocks\n20261216 2.0 reference matched 120 blocks\n20261216 0.25 reference matched 120 blocks\n20261226 2.0 reference matched 120 blocks\n20261226 0.25 reference matched 120 blocks\n20261306 2.0 reference matched 120 blocks\n20261306 0.25 reference matched 120 blocks\nmax errors {'fd_4': 1.5178363340501155e-11, 'chord': 1.6263032587282567e-19, 'scan': 2.0057740190981832e-18, 'direct_line': 1.0842021724855044e-19, 'fd_2': 1.7013300490642536e-15, 'fd_6': 1.6735636267561568e-07, 'imag': 1.7889335846010823e-18}\n",
+    "stderr": ""
+  },
+  {
+    "started_at_utc": "2026-12-15T15:10:02.794193+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "a5853db69a6c1bea998b1a54610d3568ef26eb2508479aded28c3dbd9fde5350",
+    "elapsed_seconds": 1.4282756989999825,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 300.0,
+    "run": "b1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../b1",
+      "research/psz-20270105/curvature/history.py",
+      "../a2/data",
+      "../b1/data"
+    ],
+    "stdout": "independent max abs error 1.214306433183765e-17\nposition 0 integer delay range 14 32\n0 no_history 0 of 64 mean 0.0010925391222246295 0.00010000000000000002\n0 continuous 32 of 64 mean 0.0010925391222246295 0.0010741133180004522\n0 past_x2 64 of 64 mean 0.0010925391222246295 0.003996453272001809\n0 present_x2 0 of 64 mean 0.004070156488898518 0.0010741133180004522\nposition 1 integer delay range 11 35\n1 no_history 0 of 64 mean 0.0012400032113837047 0.00010000000000000002\n1 continuous 33 of 64 mean 0.0012400032113837047 0.0012203966807629828\n1 past_x2 64 of 64 mean 0.0012400032113837047 0.004581586723051931\n1 present_x2 0 of 64 mean 0.004660012845534819 0.0012203966807629828\n",
+    "stderr": ""
+  },
+  {
+    "started_at_utc": "2026-12-15T15:11:13.036356+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "aadec2167e4912425b6a6fd4669a2f0cfb905698c9518103857a622c9b114fae",
+    "elapsed_seconds": 45.182819102999986,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 300.0,
+    "run": "c1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../c1",
+      "research/psz-20270105/curvature/extend.py",
+      "../c1/data"
+    ],
+    "stdout": "261201 0.25 15 2\n261201 2.0 0 0\n261202 0.25 20 4\n261202 2.0 0 0\n261203 0.25 21 1\n261203 2.0 0 0\n261204 0.25 19 2\n261204 2.0 0 0\n0.25 holdout_bz_nmse 0.3697525180578871 0.37026651476181316 paired delta [-0.00108949 -0.00024975  0.00105599  0.00233923]\n0.25 holdout_ac_db 8.808541247414356 8.789248139744668 paired delta [-0.0083387  -0.01607078  0.05000613 -0.10276907]\n0.25 holdout_dz_power 2.8161263792717308e-05 2.8423933927242557e-05 paired delta [2.57679282e-07 2.45584306e-07 1.15999151e-07 4.31417799e-07]\n0.25 bz_nmse 0.3663420850162119 0.3668179406540693 paired delta [-0.00110639 -0.00035842  0.00100505  0.00236319]\n0.25 ac_db 9.399516109704175 9.368596528371532 paired delta [-0.02459818 -0.02658146  0.03111616 -0.10361484]\n0.25 dz_power 2.4998831426850514e-05 2.528401549710466e-05 paired delta [3.07430760e-07 2.56304294e-07 1.95801256e-07 3.81199971e-07]\n0.25 seconds 0.8700656495000203 1.460786264000106 paired delta [0.55043555 0.58929543 0.60242356 0.62072792]\n2.0 holdout_bz_nmse 0.1984456515390735 0.1984456515390735 paired delta [0. 0. 0. 0.]\n2.0 holdout_ac_db 8.047845296972874 8.047845296972874 paired delta [0. 0. 0. 0.]\n2.0 holdout_dz_power 5.482033519719442e-05 5.482033519719442e-05 paired delta [0. 0. 0. 0.]\n2.0 bz_nmse 0.1956045505335943 0.1956045505335943 paired delta [0. 0. 0. 0.]\n2.0 ac_db 9.307713184095997 9.307713184095997 paired delta [0. 0. 0. 0.]\n2.0 dz_power 4.170634307886906e-05 4.170634307886906e-05 paired delta [0. 0. 0. 0.]\n2.0 seconds 0.7831173982499848 1.2333129004999108 paired delta [0.48152018 0.44787991 0.4484781  0.42290382]\n",
+    "stderr": ""
+  },
+  {
+    "started_at_utc": "2026-12-15T15:12:39.962049+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "aadec2167e4912425b6a6fd4669a2f0cfb905698c9518103857a622c9b114fae",
+    "elapsed_seconds": 42.82192506900003,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 300.0,
+    "run": "c2",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../c2",
+      "research/psz-20270105/curvature/extend.py",
+      "../c2/data"
+    ],
+    "stdout": "261201 0.25 15 2\n261201 2.0 0 0\n261202 0.25 20 4\n261202 2.0 0 0\n261203 0.25 21 1\n261203 2.0 0 0\n261204 0.25 19 2\n261204 2.0 0 0\n0.25 holdout_bz_nmse 0.3697525180578871 0.37026651476181316 paired delta [-0.00108949 -0.00024975  0.00105599  0.00233923]\n0.25 holdout_ac_db 8.808541247414356 8.789248139744668 paired delta [-0.0083387  -0.01607078  0.05000613 -0.10276907]\n0.25 holdout_dz_power 2.8161263792717308e-05 2.8423933927242557e-05 paired delta [2.57679282e-07 2.45584306e-07 1.15999151e-07 4.31417799e-07]\n0.25 bz_nmse 0.3663420850162119 0.3668179406540693 paired delta [-0.00110639 -0.00035842  0.00100505  0.00236319]\n0.25 ac_db 9.399516109704175 9.368596528371532 paired delta [-0.02459818 -0.02658146  0.03111616 -0.10361484]\n0.25 dz_power 2.4998831426850514e-05 2.528401549710466e-05 paired delta [3.07430760e-07 2.56304294e-07 1.95801256e-07 3.81199971e-07]\n0.25 seconds 0.8007092247500225 1.2761559932502564 paired delta [0.54390456 0.38571275 0.57220877 0.39996098]\n2.0 holdout_bz_nmse 0.1984456515390735 0.1984456515390735 paired delta [0. 0. 0. 0.]\n2.0 holdout_ac_db 8.047845296972874 8.047845296972874 paired delta [0. 0. 0. 0.]\n2.0 holdout_dz_power 5.482033519719442e-05 5.482033519719442e-05 paired delta [0. 0. 0. 0.]\n2.0 bz_nmse 0.1956045505335943 0.1956045505335943 paired delta [0. 0. 0. 0.]\n2.0 ac_db 9.307713184095997 9.307713184095997 paired delta [0. 0. 0. 0.]\n2.0 dz_power 4.170634307886906e-05 4.170634307886906e-05 paired delta [0. 0. 0. 0.]\n2.0 seconds 0.782818046000358 1.1852587102501673 paired delta [0.44884114 0.39763742 0.38982713 0.37345696]\n",
+    "stderr": ""
+  },
+  {
+    "started_at_utc": "2026-12-15T15:12:09.050914+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "6413c18956ec82f92c6ea0df1acca341048ee205e4ad9ce17cb3c94050ff9031",
+    "elapsed_seconds": 5.031659535000017,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 300.0,
+    "run": "plot1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../plot1",
+      "research/psz-20270105/curvature/figures.py",
+      "../a2/data",
+      "../b1/data",
+      "../plot1/data"
+    ],
+    "stdout": "Rendered four figures. Exported 180 coordinate sections and 128 tap means.\n",
+    "stderr": "research/psz-20270105/curvature/figures.py:34: UserWarning: Glyph 8315 (\\N{SUPERSCRIPT MINUS}) missing from font(s) Noto Sans CJK JP.\n  fig.savefig(out/name,dpi=145,facecolor=\"white\")\nresearch/psz-20270105/curvature/figures.py:34: UserWarning: Glyph 8310 (\\N{SUPERSCRIPT SIX}) missing from font(s) Noto Sans CJK JP.\n  fig.savefig(out/name,dpi=145,facecolor=\"white\")\nresearch/psz-20270105/curvature/figures.py:34: UserWarning: Glyph 8321 (\\N{SUBSCRIPT ONE}) missing from font(s) Noto Sans CJK JP.\n  fig.savefig(out/name,dpi=145,facecolor=\"white\")\n"
+  },
+  {
+    "started_at_utc": "2026-12-15T15:12:39.350069+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "9cd400093830477c15f9f6581b5a063ed7782a4f07beb945d46bdd8205816ba5",
+    "elapsed_seconds": 6.348934937999957,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 300.0,
+    "run": "plot2",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../plot2",
+      "research/psz-20270105/curvature/figures.py",
+      "../a2/data",
+      "../b1/data",
+      "../plot2/data"
+    ],
+    "stdout": "Rendered four figures. Exported 180 coordinate sections and 128 tap means.\n",
+    "stderr": ""
+  },
+  {
+    "started_at_utc": "2026-12-15T15:12:58.917895+00:00",
+    "git_head": "77866437e4c76c81b31cf8919cc855258d213f09",
+    "git_status": "?? research/psz-20270105/",
+    "python": "3.12.14",
+    "script_sha256": "2d0d40afdda63d5d727bb75fd2bbf5c79e19680e8622bc4beb9e305ac02f209b",
+    "elapsed_seconds": 6.1365845130000025,
+    "status": "success",
+    "exit_code": 0,
+    "timeout_seconds": 300.0,
+    "run": "plot3",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "300.0",
+      "../plot3",
+      "research/psz-20270105/curvature/figures.py",
+      "../a2/data",
+      "../b1/data",
+      "../plot3/data"
+    ],
+    "stdout": "Rendered six figures. Exported 180 coordinate sections and 128 tap means.\n",
+    "stderr": ""
+  }
+]

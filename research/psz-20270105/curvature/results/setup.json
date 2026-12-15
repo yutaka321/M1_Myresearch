@@ -1,0 +1,56 @@
+{
+  "room_m": [
+    10,
+    8,
+    4
+  ],
+  "center_m": [
+    5,
+    4,
+    2
+  ],
+  "radius_m": 2,
+  "zone_radius_m": 0.2,
+  "centers_m": [
+    [
+      4.6,
+      4.5,
+      2
+    ],
+    [
+      5.4,
+      4.5,
+      2
+    ]
+  ],
+  "shift_m": [
+    0,
+    0.28,
+    0
+  ],
+  "fs": 4000,
+  "speed_m_s": 343,
+  "rir": "direct, floor and ceil distance*fs/c, linear interpolation / (4*pi*r)",
+  "reference": 5,
+  "change_after_samples": 7680,
+  "blocks": 120,
+  "taps": 128,
+  "block": 128,
+  "initial_tap0": 0.1,
+  "alpha": 2.5,
+  "ridge": 0.0001,
+  "seeds": [
+    20261211,
+    20261216,
+    20261226,
+    20261306
+  ],
+  "caps": [
+    2,
+    0.25
+  ],
+  "speakers": 10,
+  "source": "Gaussian noise, causal Butterworth order 6, 100-1000 Hz, zero left history",
+  "units": "SI, sample index from 0",
+  "original": "ShoeBox max_order=0, 30 s shift, geometry only"
+}
