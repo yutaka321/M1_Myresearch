@@ -1,0 +1,506 @@
+[
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:00:01.215727+00:00",
+    "script_sha256": "885bd908e1c83cb917de28fd4a47f773cc7a152f22da75f73b84a4429bd14956",
+    "python": "3.12.14",
+    "elapsed_seconds": 58.29004423099832,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "gx1",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../gx1",
+      "research/psz-20270105/gain-ridge/factorial.py",
+      "../gx1/data",
+      "early"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "reference 261661 coefficient error 0.0 metric error 0.0\nvalidated 261661 max gap -6.040094290519367e-07 halvings 0\nvalidated 261662 max gap -7.726064182121045e-07 halvings 0\nvalidated 261663 max gap -4.2009951854657465e-07 halvings 0\nvalidated 261664 max gap -6.991252841187584e-07 halvings 0\n",
+    "artifacts": [
+      "results/gx1/blocks.csv.gz",
+      "results/gx1/probes.csv",
+      "results/gx1/timing.csv"
+    ]
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:00:01.839877+00:00",
+    "script_sha256": "885bd908e1c83cb917de28fd4a47f773cc7a152f22da75f73b84a4429bd14956",
+    "python": "3.12.14",
+    "elapsed_seconds": 57.418092236999655,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "gx2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../gx2",
+      "research/psz-20270105/gain-ridge/factorial.py",
+      "../gx2/data",
+      "later"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "reference 261665 coefficient error 0.0 metric error 0.0\nvalidated 261665 max gap -6.056802673787995e-07 halvings 0\nvalidated 261666 max gap -9.771924403573175e-07 halvings 0\nvalidated 261667 max gap -5.540689863041145e-07 halvings 0\nvalidated 261668 max gap -9.183254566925004e-07 halvings 0\n",
+    "artifacts": [
+      "results/gx2/blocks.csv.gz",
+      "results/gx2/probes.csv",
+      "results/gx2/timing.csv"
+    ]
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:00:58.192424+00:00",
+    "script_sha256": "885bd908e1c83cb917de28fd4a47f773cc7a152f22da75f73b84a4429bd14956",
+    "python": "3.12.14",
+    "elapsed_seconds": 15.36378714699822,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "gx3",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../gx3",
+      "research/psz-20270105/gain-ridge/factorial.py",
+      "../gx3/data",
+      "repeat"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "reference 261661 coefficient error 0.0 metric error 0.0\nvalidated 261661 max gap -6.040094290519367e-07 halvings 0\n",
+    "artifacts": []
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:00:59.357558+00:00",
+    "script_sha256": "55c09ff9664911eb65478012a4e0c2cd794ca023b1157471e782a5dbef93648f",
+    "python": "3.12.14",
+    "elapsed_seconds": 0.9792487270024139,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "gxI",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../gxI",
+      "research/psz-20270105/gain-ridge/identities.py",
+      "../gxI/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "",
+    "stdout": "rank one NLMS max error 2.6020852139652106e-18\n",
+    "artifacts": [
+      "results/gxI/identity.csv"
+    ],
+    "difference": "One trailing empty line removed after execution."
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:01:17.150866+00:00",
+    "script_sha256": "9e84c9f736818d6f97ed49200266db1b2b319e25061ef76c5e3ba52dbf61f604",
+    "python": "3.12.14",
+    "elapsed_seconds": 1.2678005879934062,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "gxS",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../gxS",
+      "research/psz-20270105/gain-ridge/summary.py",
+      "../gxS/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "",
+    "stdout": "G 2.0 0.0 reached 8 0 AC,SD,BZ,DZ,peak 7.7893379 0.6131067 0.1551047 6.86e-05 0.7849739 active 0\nG 2.0 0.0001 reached 8 1 AC,SD,BZ,DZ,peak 7.9847891 0.6347245 0.2004695 5.51e-05 0.7245158 active 0\nG 2.0 0.0004 reached 8 4 AC,SD,BZ,DZ,peak 8.0705637 0.6569787 0.3006178 3.96e-05 0.6412635 active 0\nG 2.0 0.0016 reached 0 0 AC,SD,BZ,DZ,peak 7.6715885 0.8818733 0.465827 2.64e-05 0.5340349 active 0\nG 1.0 0.0 reached 8 1 AC,SD,BZ,DZ,peak 7.8097393 0.6110778 0.1568077 6.76e-05 0.7283032 active 437\nG 1.0 0.0001 reached 8 1 AC,SD,BZ,DZ,peak 7.9864351 0.6342643 0.2005501 5.5e-05 0.7098287 active 38\nG 1.0 0.0004 reached 8 4 AC,SD,BZ,DZ,peak 8.0705637 0.6569787 0.3006178 3.96e-05 0.6412635 active 0\nG 1.0 0.0016 reached 0 0 AC,SD,BZ,DZ,peak 7.6715885 0.8818733 0.465827 2.64e-05 0.5340349 active 0\nG 0.5 0.0 reached 8 5 AC,SD,BZ,DZ,peak 8.1773414 0.5970166 0.2010514 5.22e-05 0.5 active 956\nG 0.5 0.0001 reached 8 7 AC,SD,BZ,DZ,peak 8.301841 0.622483 0.2390278 4.48e-05 0.4625531 active 956\nG 0.5 0.0004 reached 8 6 AC,SD,BZ,DZ,peak 8.1985594 0.6626204 0.3211645 3.58e-05 0.4176876 active 951\nG 0.5 0.0016 reached 0 0 AC,SD,BZ,DZ,peak 7.7062849 0.8831641 0.4694609 2.58e-05 0.3834511 active 606\nG 0.25 0.0 reached 0 0 AC,SD,BZ,DZ,peak 8.7894172 0.6355283 0.371782 2.83e-05 0.25 active 960\nG 0.25 0.0001 reached 0 0 AC,SD,BZ,DZ,peak 8.6817653 0.6417964 0.3739889 2.82e-05 0.25 active 960\nG 0.25 0.0004 reached 0 0 AC,SD,BZ,DZ,peak 8.3935083 0.6711641 0.401462 2.67e-05 0.25 active 960\nG 0.25 0.0016 reached 0 0 AC,SD,BZ,DZ,peak 7.8368594 0.854564 0.5093764 2.06e-05 0.2252408 active 960\nprobes 0.0004 32 0.11250080201602083 0.37427022771854135 0.6221787843364252\nprobes 0.0016 32 0.014125127219303259 0.19288534163653942 0.3805262779259935\nfirst input replicated\n",
+    "artifacts": [
+      "results/gxS/by_input.csv",
+      "results/gxS/effects.csv",
+      "results/gxS/means.csv",
+      "results/gxS/paired.csv"
+    ],
+    "difference": "One trailing empty line removed after execution."
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:02:17.576739+00:00",
+    "script_sha256": "c6f26133af2b73a285e08a9aa9a663fead307014e06445f2f43598c13f2b224a",
+    "python": "3.12.14",
+    "elapsed_seconds": 37.394230002006225,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "gxC",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../gxC",
+      "research/psz-20270105/gain-ridge/confirm.py",
+      "../gxC/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "",
+    "stdout": "seed 261671 done\nseed 261672 done\nseed 261673 done\nseed 261674 done\nseed 261675 done\nseed 261676 done\nseed 261677 done\nseed 261678 done\ncontrol 2.0 8 8 9.23997804766842 0.47615486768646137 0.19988876720070678 4.195988629694988e-05\nheld 2.0 7 3 8.030827203521783 0.5936897134785 0.2027641147419052 5.466415424691975e-05\ncontrol 0.5 8 8 9.31144001045659 0.4799236230399563 0.23686563885375475 3.637691801384134e-05\nheld 0.5 8 7 8.325461840731826 0.5679202814935169 0.23952097638670183 4.497339896734162e-05\ncontrol 0.25 0 0 9.300802936307862 0.5247599567710439 0.369103946718376 2.5361292571286723e-05\nheld 0.25 0 0 8.728984654969576 0.5641956803020574 0.37219944454456505 2.8487975998638987e-05\n",
+    "artifacts": [
+      "results/gxC/blocks.csv.gz",
+      "results/gxC/by_input.csv",
+      "results/gxC/means.csv",
+      "results/gxC/timing.csv"
+    ],
+    "difference": "One trailing empty line removed after execution."
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:03:10.039909+00:00",
+    "script_sha256": "554b57c386ad43ae51c01a238f131f766f044378b2e5bc656e89db26eb0262e7",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.079630364001787,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "gxP",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../gxP",
+      "research/psz-20270105/gain-ridge/charts.py",
+      "../gxP/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "research/psz-20270105/gain-ridge/charts.py:33: UserWarning: Glyph 8315 (\\N{SUPERSCRIPT MINUS}) missing from font(s) Noto Sans CJK JP.\n  fig.savefig(out/(name+\".png\"),dpi=145)\nresearch/psz-20270105/gain-ridge/charts.py:33: UserWarning: Glyph 8309 (\\N{SUPERSCRIPT FIVE}) missing from font(s) Noto Sans CJK JP.\n  fig.savefig(out/(name+\".png\"),dpi=145)\n",
+    "stdout": "",
+    "artifacts": []
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:03:22.309721+00:00",
+    "script_sha256": "46820a42bb8804ee8c7451112bcfbab3cebf5e6cb122c67d45a238d7ea6138d4",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.571196766999492,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "gxP2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../gxP2",
+      "research/psz-20270105/gain-ridge/charts.py",
+      "../gxP2/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "",
+    "artifacts": [
+      "results/gxP2/grid.png",
+      "results/gxP2/reach.png",
+      "results/gxP2/tracking.png"
+    ]
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:04:56.451218+00:00",
+    "script_sha256": "1492e793b1a7846f9bf0988d31c676d69d2cbdb17792c998cea00414a4180a0c",
+    "python": "3.12.14",
+    "elapsed_seconds": 192.62639167199814,
+    "timeout_seconds": 450.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "obA",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../obA",
+      "research/psz-20270105/gain-ridge/observation.py",
+      "../obA/data",
+      "archive"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/gain-ridge/observation.py\", line 168, in <module>\n    main(Path(sys.argv[1]),sys.argv[2])\n  File \"research/psz-20270105/gain-ridge/observation.py\", line 155, in main\n    pool=aggregate(cases,(\"loc\",\"cap\",\"mode\"),keys)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/psz-20270105/gain-ridge/summary.py\", line 73, in aggregate\n    q[k+\"_between_sd\"] = stdev(v) if len(v)>1 else None\n                         ^^^^^^^^\n  File \"python3.12/statistics.py\", line 974, in stdev\n    return _float_sqrt_of_frac(mss.numerator, mss.denominator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"python3.12/statistics.py\", line 428, in _float_sqrt_of_frac\n    q = (n.bit_length() - m.bit_length() - _sqrt_bit_width) // 2\n         ^^^^^^^^^^^^\nAttributeError: 'numpy.int64' object has no attribute 'bit_length'\n",
+    "stdout": "validated 20261251 archive max diff 7.105427357601002e-15\nvalidated 20261261 archive max diff 7.105427357601002e-15\nvalidated 20261271 archive max diff 7.105427357601002e-15\nvalidated 20261281 archive max diff 3.552713678800501e-15\n",
+    "artifacts": []
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:04:57.094511+00:00",
+    "script_sha256": "1492e793b1a7846f9bf0988d31c676d69d2cbdb17792c998cea00414a4180a0c",
+    "python": "3.12.14",
+    "elapsed_seconds": 190.9523732710004,
+    "timeout_seconds": 450.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "obF",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../obF",
+      "research/psz-20270105/gain-ridge/observation.py",
+      "../obF/data",
+      "fresh"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/gain-ridge/observation.py\", line 168, in <module>\n    main(Path(sys.argv[1]),sys.argv[2])\n  File \"research/psz-20270105/gain-ridge/observation.py\", line 155, in main\n    pool=aggregate(cases,(\"loc\",\"cap\",\"mode\"),keys)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/psz-20270105/gain-ridge/summary.py\", line 73, in aggregate\n    q[k+\"_between_sd\"] = stdev(v) if len(v)>1 else None\n                         ^^^^^^^^\n  File \"python3.12/statistics.py\", line 974, in stdev\n    return _float_sqrt_of_frac(mss.numerator, mss.denominator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"python3.12/statistics.py\", line 428, in _float_sqrt_of_frac\n    q = (n.bit_length() - m.bit_length() - _sqrt_bit_width) // 2\n         ^^^^^^^^^^^^\nAttributeError: 'numpy.int64' object has no attribute 'bit_length'\n",
+    "stdout": "validated 261681 archive max diff n/a\nvalidated 261682 archive max diff n/a\nvalidated 261683 archive max diff n/a\nvalidated 261684 archive max diff n/a\n",
+    "artifacts": []
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:06:20.664697+00:00",
+    "script_sha256": "1492e793b1a7846f9bf0988d31c676d69d2cbdb17792c998cea00414a4180a0c",
+    "python": "3.12.14",
+    "elapsed_seconds": 78.70173013099702,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "obR",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../obR",
+      "research/psz-20270105/gain-ridge/observation.py",
+      "../obR/data",
+      "repeat"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "",
+    "stdout": "validated 261681 archive max diff n/a\n2.0 matched 0 1 8.467865 0.196538 5.67429 8.3168\n2.0 direct_only 0 0 7.999659 0.200187 6.71038 7.6102\n2.0 residual_corrected 0 1 8.477496 0.197455 5.65463 8.2749\n2.0 current20 0 0 8.348053 0.198607 5.7581 8.3051\n2.0 current0 59 0 5.528967 0.247868 11.47575 5.9178\n2.0 lag 8 0 7.769503 0.205815 6.75624 7.6976\n2.0 fit 0 1 8.467892 0.196543 5.67411 8.3168\n2.0 fit20 0 1 8.467752 0.196549 5.67378 8.3174\n0.25 matched 0 0 9.042404 0.357577 3.10384 4.906\n0.25 direct_only 0 0 8.690448 0.356018 3.47396 4.7207\n0.25 residual_corrected 0 0 9.046555 0.358252 3.08882 4.9042\n0.25 current20 0 0 8.888741 0.360882 3.14641 4.9119\n0.25 current0 53 0 5.336304 0.401904 5.6612 4.924\n0.25 lag 0 0 8.547848 0.35801 3.56804 4.7116\n0.25 fit 0 0 9.042362 0.357575 3.1039 4.906\n0.25 fit20 0 0 9.043215 0.357577 3.10324 4.9063\n",
+    "artifacts": []
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:08:31.962904+00:00",
+    "script_sha256": "ec69d948102f2abc5ba92c27a6ea8eafbcc699e61794bc7914ed9c2c72d0a08a",
+    "python": "3.12.14",
+    "elapsed_seconds": 153.69714559600106,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "obA2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../obA2",
+      "research/psz-20270105/gain-ridge/observation.py",
+      "../obA2/data",
+      "archive"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "validated 20261251 archive max diff 7.105427357601002e-15\nvalidated 20261261 archive max diff 7.105427357601002e-15\nvalidated 20261271 archive max diff 7.105427357601002e-15\nvalidated 20261281 archive max diff 3.552713678800501e-15\n2.0 matched 0 4 8.226615 0.195472 5.71561 8.4577\n2.0 direct_only 4 0 7.753142 0.200182 6.6574 7.8255\n2.0 residual_corrected 0 4 8.199145 0.196194 5.74806 8.4285\n2.0 current20 0 3 8.13007 0.197009 5.79071 8.4646\n2.0 current0 212 0 5.434854 0.24323 11.20648 6.1935\n2.0 lag 18 0 7.422065 0.207717 7.01104 7.6305\n2.0 fit 0 4 8.226794 0.195456 5.71594 8.4576\n2.0 fit20 0 4 8.226709 0.195453 5.716 8.4577\n0.25 matched 0 0 8.844499 0.363533 2.98695 4.9871\n0.25 direct_only 1 0 8.483816 0.364152 3.31897 4.8032\n0.25 residual_corrected 0 0 8.851021 0.364321 2.98257 4.9556\n0.25 current20 0 0 8.745628 0.36559 3.0394 4.9465\n0.25 current0 193 0 5.346154 0.407278 5.40343 4.8138\n0.25 lag 6 0 8.251517 0.366812 3.46954 4.757\n0.25 fit 0 0 8.844485 0.363532 2.98697 4.9871\n0.25 fit20 0 0 8.844648 0.363525 2.98699 4.987\n",
+    "artifacts": [
+      "results/obA2/blocks.csv.gz",
+      "results/obA2/by_input.csv",
+      "results/obA2/means.csv",
+      "results/obA2/timing.csv"
+    ]
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:08:32.589539+00:00",
+    "script_sha256": "ec69d948102f2abc5ba92c27a6ea8eafbcc699e61794bc7914ed9c2c72d0a08a",
+    "python": "3.12.14",
+    "elapsed_seconds": 151.75935314899834,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "obF2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../obF2",
+      "research/psz-20270105/gain-ridge/observation.py",
+      "../obF2/data",
+      "fresh"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "validated 261681 archive max diff n/a\nvalidated 261682 archive max diff n/a\nvalidated 261683 archive max diff n/a\nvalidated 261684 archive max diff n/a\n2.0 matched 0 2 8.287976 0.198238 5.62896 8.3062\n2.0 direct_only 2 0 7.828619 0.200708 6.61628 7.7019\n2.0 residual_corrected 0 2 8.275666 0.198411 5.6422 8.3061\n2.0 current20 0 2 8.187755 0.199333 5.71294 8.3043\n2.0 current0 225 0 5.470022 0.244294 11.31778 5.9963\n2.0 lag 22 0 7.581206 0.20636 6.75776 7.7004\n2.0 fit 0 2 8.289463 0.198205 5.62938 8.3049\n2.0 fit20 0 2 8.288007 0.198262 5.62642 8.3088\n0.25 matched 0 0 8.883904 0.362146 3.00849 4.9202\n0.25 direct_only 1 0 8.568505 0.360623 3.34101 4.7447\n0.25 residual_corrected 0 0 8.865167 0.36246 3.01228 4.9255\n0.25 current20 0 0 8.757984 0.363938 3.0618 4.917\n0.25 current0 202 0 5.265337 0.403861 5.50469 4.8668\n0.25 lag 2 0 8.362986 0.36239 3.46274 4.759\n0.25 fit 0 0 8.883872 0.362146 3.00851 4.9202\n0.25 fit20 0 0 8.88412 0.362141 3.00834 4.9204\n",
+    "artifacts": [
+      "results/obF2/blocks.csv.gz",
+      "results/obF2/by_input.csv",
+      "results/obF2/means.csv",
+      "results/obF2/timing.csv"
+    ]
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:11:13.754043+00:00",
+    "script_sha256": "0be3baf41ce3d9f8bfafa86d9d15f872f2427e9e51e42685e0b6c27ae8fe3f79",
+    "python": "3.12.14",
+    "elapsed_seconds": 1.1676020869999775,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "obV",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../obV",
+      "research/psz-20270105/gain-ridge/audit_ob.py",
+      "../obV/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "independent repeat verified\nobA2 2.0 fit20 last 0.7961223941382085 0.8012426302789517\nobA2 0.25 fit20 last 0.7924436280352153 0.8040874977139291\nobA2 2.0 lag 4.5 0.20771711576797589 7.011041422783662e-05\nobA2 2.0 fit 0.0 0.19545648823553735 5.715943581611494e-05\nobA2 2.0 fit20 0.0 0.19545346352959156 5.7159968912429536e-05\nobA2 0.25 lag 1.5 0.3668115919103163 3.4695386145316215e-05\nobA2 0.25 fit 0.0 0.36353226693245694 2.9869655883487653e-05\nobA2 0.25 fit20 0.0 0.36352454584912913 2.9869886399726803e-05\nobF2 2.0 fit20 last 0.7979602597845272 0.8017748058252633\nobF2 0.25 fit20 last 0.79593583524697 0.8043383200169032\nobF2 2.0 lag 5.5 0.206359827791231 6.757760644340383e-05\nobF2 2.0 fit 0.0 0.1982048764000008 5.629379239506735e-05\nobF2 2.0 fit20 0.0 0.1982621920150449 5.626420487981488e-05\nobF2 0.25 lag 0.5 0.3623902389988921 3.4627401022276956e-05\nobF2 0.25 fit 0.0 0.3621455975868468 3.008512418879248e-05\nobF2 0.25 fit20 0.0 0.3621409831576379 3.0083407081597736e-05\n",
+    "artifacts": [
+      "results/obV/paired.csv"
+    ]
+  },
+  {
+    "git_head": "0106fb3e8be1c3d4de0e138e5d729db6fbce733b",
+    "git_status": "?? research/psz-20270105/gain-ridge/",
+    "started_at_utc": "2026-12-16T03:11:15.156916+00:00",
+    "script_sha256": "3eb52bae885fc867d74aa090fe5283005c58a40efe093eb2bcf79bcb9cb1b90d",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.169944248998945,
+    "timeout_seconds": 450.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "obP",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "450",
+      "../obP",
+      "research/psz-20270105/gain-ridge/ob_chart.py",
+      "../obP/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "",
+    "artifacts": [
+      "results/obP/observation.png"
+    ]
+  }
+]
