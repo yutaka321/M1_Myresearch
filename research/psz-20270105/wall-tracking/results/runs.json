@@ -1,0 +1,1038 @@
+[
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:04:35.227847+00:00",
+    "script_sha256": "d7ecce0dbacc94acf964e81fba9773a29952af2592f57134854f5b5024e91525",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.8212147500016727,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twCheck",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twCheck",
+      "research/psz-20270105/wall-tracking/check.py",
+      "../twCheck/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "adjoint maximum 1.5543122344752192e-15\nmatched 480 blocks with maximum errors {'ac_db': 1.0658141036401503e-14, 'bz_nmse': 3.3306690738754696e-16, 'dz_power': 8.131516293641283e-20, 'holdout_ac_db': 8.881784197001252e-15, 'holdout_bz_nmse': 3.3306690738754696e-16, 'holdout_dz_power': 8.131516293641283e-20, 'true_before': 1.3552527156068805e-19, 'true_after': 1.0842021724855044e-19, 'model_before': 1.0842021724855044e-19, 'model_after': 1.0842021724855044e-19, 'peak': 6.661338147750939e-16, 'max_l1': 1.1102230246251565e-15, 'norm2': 1.942890293094024e-16, 'estimate': 5.551115123125783e-16}\n",
+    "artifacts": [
+      "results/twCheck/checks.csv"
+    ],
+    "raw_hashes": {
+      "checks.csv": "6b83be0483a5cc451d6843350e1173106f0107276af1e933b46caeb236b4a088"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:04:49.118004+00:00",
+    "script_sha256": "ee02d565094570791c0941994a3d9ade20699f773b7415baf95169fdf2afa95b",
+    "python": "3.12.14",
+    "elapsed_seconds": 12.314464374998352,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twA",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twA",
+      "research/psz-20270105/wall-tracking/trial.py",
+      "../twA/data",
+      "A"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "complete 261691 blocks 3600 max gap -8.575504406126252e-07 halvings 0\ncomplete 261692 blocks 3600 max gap -7.21340177605913e-07 halvings 0\ncomplete 261693 blocks 3600 max gap -5.840303690330962e-07 halvings 0\n",
+    "artifacts": [
+      "results/twA/timing.csv"
+    ],
+    "raw_hashes": {
+      "seed_261691.csv": "8d9a9078496f95fd66ec3e1ecc47b297d645e2e70da3a54a23519bec06d00d76",
+      "seed_261692.csv": "fe0d5c6201e126fbbb9da77fa9b907306bfc24a2581313fbacf0f7f15bb11c68",
+      "seed_261693.csv": "c2847897fe4019788f7c0104a102a2733209cbed004417db07ca42ce0c4df1ae",
+      "timing.csv": "18d12bf3ecbc233e46c7181cdc0a03e56c84ebcf2c84c7e6e864146e5b159c47"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:04:49.818103+00:00",
+    "script_sha256": "ee02d565094570791c0941994a3d9ade20699f773b7415baf95169fdf2afa95b",
+    "python": "3.12.14",
+    "elapsed_seconds": 12.103880865004612,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twB",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twB",
+      "research/psz-20270105/wall-tracking/trial.py",
+      "../twB/data",
+      "B"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "complete 261694 blocks 3600 max gap -1.1007351346904183e-06 halvings 0\ncomplete 261695 blocks 3600 max gap -8.522740802113495e-07 halvings 0\ncomplete 261696 blocks 3600 max gap -1.005347694945699e-06 halvings 0\n",
+    "artifacts": [
+      "results/twB/timing.csv"
+    ],
+    "raw_hashes": {
+      "seed_261694.csv": "87def72ac23df882e0c84548be1cbce90e4589e6ff4f1b68b8f02f1568c93348",
+      "seed_261695.csv": "837e0875722c8ee4464bb853c12aff69a6a9b420d33058b69b562c8510be1c75",
+      "seed_261696.csv": "6a87fdf9026af4005b96b75a0663bb6c2afbee62f7eece708431962248b43b08",
+      "timing.csv": "1d418335478a464847c16e809b30f390000c1aa149dd3c78330e430ff1444f55"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:05:25.918949+00:00",
+    "script_sha256": "ee02d565094570791c0941994a3d9ade20699f773b7415baf95169fdf2afa95b",
+    "python": "3.12.14",
+    "elapsed_seconds": 5.732710625998152,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twR",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twR",
+      "research/psz-20270105/wall-tracking/trial.py",
+      "../twR/data",
+      "repeat"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "complete 261691 blocks 3600 max gap -8.575504406126252e-07 halvings 0\n",
+    "artifacts": [],
+    "raw_hashes": {
+      "seed_261691.csv": "8d9a9078496f95fd66ec3e1ecc47b297d645e2e70da3a54a23519bec06d00d76",
+      "timing.csv": "ce464e923f5af5391be753b9c946a25e2b97c203a1684b15a1de1b44c65fe892"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:05:26.627596+00:00",
+    "script_sha256": "a3d798b1e69bb51489621ebe58f08c41ed96b230f8348a5aaf2561ffac797de4",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.8712468900048407,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twS",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twS",
+      "research/psz-20270105/wall-tracking/score.py",
+      "../twS/data",
+      "../twA/data",
+      "../twB/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "steady 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.245444 7.267251 rise 0 audio hits 1\nsteady 2.0 all beta hits 6 time 96 move MAE, NMSE, DZ 0.001105 0.245453 7.268921 rise 0 audio hits 1\nsteady 2.0 f95 beta hits 6 time 96 move MAE, NMSE, DZ 0.002754 0.245447 7.26892 rise 0 audio hits 1\nsteady 2.0 f80 beta hits 6 time 96 move MAE, NMSE, DZ 0.004632 0.245436 7.267758 rise 0 audio hits 1\nsteady 2.0 last4 beta hits 6 time 96 move MAE, NMSE, DZ 0.006325 0.245393 7.265921 rise 0 audio hits 1\nfall 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.247795 7.223742 rise 0 audio hits 0\nfall 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.415548 0.248866 7.308136 rise 0 audio hits 0\nfall 2.0 f95 beta hits 6 time 1488 move MAE, NMSE, DZ 0.362826 0.248638 7.287943 rise 0 audio hits 0\nfall 2.0 f80 beta hits 6 time 458.6666666666667 move MAE, NMSE, DZ 0.21769 0.248106 7.248412 rise 0 audio hits 0\nfall 2.0 last4 beta hits 6 time 224 move MAE, NMSE, DZ 0.122394 0.247729 7.228923 rise 0 audio hits 0\nrise 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.244872 7.272357 rise 0 audio hits 1\nrise 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.416552 0.2445 7.457657 rise 0 audio hits 0\nrise 2.0 f95 beta hits 6 time 1552 move MAE, NMSE, DZ 0.36572 0.244565 7.427887 rise 0 audio hits 2\nrise 2.0 f80 beta hits 6 time 469.3333333333333 move MAE, NMSE, DZ 0.220884 0.244848 7.358458 rise 0 audio hits 2\nrise 2.0 last4 beta hits 6 time 224 move MAE, NMSE, DZ 0.123831 0.245179 7.336635 rise 0 audio hits 2\n",
+    "artifacts": [
+      "results/twS/by_input.csv",
+      "results/twS/means.csv",
+      "results/twS/vs_all.csv"
+    ],
+    "raw_hashes": {
+      "by_input.csv": "3eb014d0675b47b543f25c5b1ca7fbe5bcab4d57680e8d4fbe431c64e07c71c4",
+      "means.csv": "0dd54cabb94d176331022725d20898ddcc4c497db79a71c344ec432bbdcfc2a8",
+      "vs_all.csv": "6c0e434948127ea817bccc8d62cd8a223164c62e30ca49bb5bb90c156075e11c"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:07:07.656858+00:00",
+    "script_sha256": "c73234611ad20a0facef01bd61982f43d49fed4da6d5f2dd84c7e1fe4f85b054",
+    "python": "3.12.14",
+    "elapsed_seconds": 15.076165441001649,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twXA",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twXA",
+      "research/psz-20270105/wall-tracking/stress.py",
+      "../twXA/data",
+      "A"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "validated 261701 3840 max gap -1.2756936590487566e-07\nvalidated 261702 3840 max gap -1.9544112202056257e-07\nvalidated 261703 3840 max gap -1.531667184963077e-07\n",
+    "artifacts": [
+      "results/twXA/events.csv",
+      "results/twXA/timing.csv"
+    ],
+    "raw_hashes": {
+      "events.csv": "c979db4f0ab2edb78bfac7d670af6bbb85ef3292343c636721f8e58025358e76",
+      "seed_261701.csv": "c60ef03e44811a333cc9e11c37bfd3cc7c897e2f38c1765401c23df77f623d21",
+      "seed_261702.csv": "4895285d1bfe1c4ebd6d2ff1ca3bb9dd6136d8dce6f05f7aa40a2f2fb41a90ed",
+      "seed_261703.csv": "bc2c17e01fec05482819b167b02b279425bafac2259c1f78828e8b314a2c697a",
+      "timing.csv": "eedbea6737314716c49f083631b4f10b4ee6192f6909db00a975458fb2fde5eb"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:07:08.336287+00:00",
+    "script_sha256": "c73234611ad20a0facef01bd61982f43d49fed4da6d5f2dd84c7e1fe4f85b054",
+    "python": "3.12.14",
+    "elapsed_seconds": 14.754164300000411,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twXB",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twXB",
+      "research/psz-20270105/wall-tracking/stress.py",
+      "../twXB/data",
+      "B"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "validated 261704 3840 max gap -1.5221000849881563e-07\nvalidated 261705 3840 max gap -1.8493270211513786e-07\nvalidated 261706 3840 max gap -1.824364710778787e-07\n",
+    "artifacts": [
+      "results/twXB/events.csv",
+      "results/twXB/timing.csv"
+    ],
+    "raw_hashes": {
+      "events.csv": "90ae700cbaf93bf5e4aa2637b27852d6de40a56a3b9e5617d68af9737e1c0988",
+      "seed_261704.csv": "84b962577b3cef9d7ac27b05b7f42da61c2c7b6544d93c68cef0f76f9e2cbdd2",
+      "seed_261705.csv": "bf150ce2e954c3d66a9f4b1c00289a7432e15b0ea0f47a31315f04c114c8b4db",
+      "seed_261706.csv": "9df2eb29cfaeb573f871b279f2eeabde84fb21bd7721fe176c2390f40fdd626a",
+      "timing.csv": "2688b2893429174923917afb689c80f70227e888ab1edbb05d85bf312c2569b6"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:07:31.054183+00:00",
+    "script_sha256": "c73234611ad20a0facef01bd61982f43d49fed4da6d5f2dd84c7e1fe4f85b054",
+    "python": "3.12.14",
+    "elapsed_seconds": 6.53921350499877,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twXR",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twXR",
+      "research/psz-20270105/wall-tracking/stress.py",
+      "../twXR/data",
+      "repeat"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "validated 261701 3840 max gap -1.2756936590487566e-07\n",
+    "artifacts": [],
+    "raw_hashes": {
+      "events.csv": "70ec1f5040cedf62d3e731cb7009aeab76949ae14a4959de2aa33e33dd1f04d4",
+      "seed_261701.csv": "c60ef03e44811a333cc9e11c37bfd3cc7c897e2f38c1765401c23df77f623d21",
+      "timing.csv": "4e9b2542f7ceddc4dd2ce13729b8fa11ccbaa1df1a1ac069c28e9e47814a64ae"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:07:31.770556+00:00",
+    "script_sha256": "a3d798b1e69bb51489621ebe58f08c41ed96b230f8348a5aaf2561ffac797de4",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.0730327810015297,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twXS",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twXS",
+      "research/psz-20270105/wall-tracking/score.py",
+      "../twXS/data",
+      "../twXA/data",
+      "../twXB/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "steady 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.252283 7.360625 rise 0 audio hits 4\nsteady 2.0 all beta hits 6 time 96 move MAE, NMSE, DZ 0.001386 0.252326 7.354453 rise 0 audio hits 4\nsteady 2.0 last4 beta hits 6 time 96 move MAE, NMSE, DZ 0.00647 0.252268 7.349471 rise 0 audio hits 4\nsteady 2.0 switch beta hits 6 time 96 move MAE, NMSE, DZ 0.001386 0.252326 7.354453 rise 0 audio hits 4\nfall 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.255414 7.328264 rise 0 audio hits 1\nfall 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.413496 0.255884 7.397093 rise 0 audio hits 1\nfall 2.0 last4 beta hits 6 time 224 move MAE, NMSE, DZ 0.119265 0.255337 7.321879 rise 0 audio hits 1\nfall 2.0 switch beta hits 6 time 128 move MAE, NMSE, DZ 0.049931 0.255999 7.339796 rise 0 audio hits 1\nrise 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.252143 7.40914 rise 0 audio hits 4\nrise 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.414618 0.251732 7.588987 rise 0 audio hits 5\nrise 2.0 last4 beta hits 6 time 224 move MAE, NMSE, DZ 0.120863 0.251894 7.471622 rise 0 audio hits 4\nrise 2.0 switch beta hits 6 time 128 move MAE, NMSE, DZ 0.050392 0.25193 7.438278 rise 0 audio hits 4\nloud_noise 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.255414 7.328264 rise 0 audio hits 1\nloud_noise 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.409428 0.256009 7.386728 rise 0 audio hits 1\nloud_noise 2.0 last4 beta hits 6 time 554.6666666666666 move MAE, NMSE, DZ 0.149729 0.254308 7.292247 rise 0 audio hits 3\nloud_noise 2.0 switch beta hits 0 time None move MAE, NMSE, DZ 0.409428 0.256009 7.386728 rise 0 audio hits 1\nquiet 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.370482 0.662845 rise 0 audio hits 0\nquiet 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.440161 0.372165 0.661932 rise 0 audio hits 0\nquiet 2.0 last4 beta hits 6 time 224 move MAE, NMSE, DZ 0.139822 0.371259 0.659362 rise 0 audio hits 0\nquiet 2.0 switch beta hits 6 time 128 move MAE, NMSE, DZ 0.047446 0.369939 0.663962 rise 0 audio hits 0\noffset 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.255414 7.328264 rise 0 audio hits 1\noffset 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.286112 0.255203 7.396052 rise 0 audio hits 2\noffset 2.0 last4 beta hits 4 time 904 move MAE, NMSE, DZ 0.110447 0.254955 7.363873 rise 0 audio hits 1\noffset 2.0 switch beta hits 2 time 368 move MAE, NMSE, DZ 0.088157 0.255436 7.375102 rise 0 audio hits 2\nsecond 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.254934 7.451946 rise 0 audio hits 4\nsecond 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.39804 0.255073 7.737977 rise 2 audio hits 1\nsecond 2.0 last4 beta hits 6 time 266.6666666666667 move MAE, NMSE, DZ 0.131744 0.254488 7.692651 rise 2 audio hits 1\nsecond 2.0 switch beta hits 6 time 128 move MAE, NMSE, DZ 0.065855 0.255076 7.707556 rise 2 audio hits 1\nthird 2.0 truth beta hits 6 time 96 move MAE, NMSE, DZ 0.0 0.255203 7.424018 rise 0 audio hits 4\nthird 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.405249 0.255214 7.751526 rise 3 audio hits 1\nthird 2.0 last4 beta hits 6 time 224 move MAE, NMSE, DZ 0.134988 0.254698 7.709633 rise 3 audio hits 2\nthird 2.0 switch beta hits 6 time 128 move MAE, NMSE, DZ 0.070088 0.255275 7.729004 rise 3 audio hits 2\n",
+    "artifacts": [
+      "results/twXS/by_input.csv",
+      "results/twXS/means.csv",
+      "results/twXS/vs_all.csv"
+    ],
+    "raw_hashes": {
+      "by_input.csv": "78b44a5158f0b7f131a4dca572c28765cccd4b501fc5c94b047275d34e6394dc",
+      "means.csv": "c99e314ab438a44397a887e8a5ba0b3a6879dec1ef4bf7103ea045e473fa6681",
+      "vs_all.csv": "a2d29d3a367360aef9d06bf6f3e2ee9e82a9cb8567b0140f7c9adb273b9ffcde"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:09:40.352453+00:00",
+    "script_sha256": "05b7628fc531bd2776d3df6d4d4744d22aff9a38036a890614a684c82d7ed194",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.4210784749957384,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twZ0",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twZ0",
+      "research/psz-20270105/wall-tracking/online.py",
+      "../twZ0/data",
+      "test"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "h_err 7.382983113757291e-13\nsymmetry 0.0\ninverse_residual 4.95831986723569e-12\nmin denominator 0.021188662204760164 gradient 1.1368683772161603e-13\n",
+    "artifacts": [
+      "results/twZ0/unit.csv"
+    ],
+    "raw_hashes": {
+      "unit.csv": "e4ae92671bb940f6047eb5655da43c6651157b75f6d219d1bb50a6cdce9d2e01"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:09:46.674626+00:00",
+    "script_sha256": "05b7628fc531bd2776d3df6d4d4744d22aff9a38036a890614a684c82d7ed194",
+    "python": "3.12.14",
+    "elapsed_seconds": 12.18787345400051,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twZ1",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twZ1",
+      "research/psz-20270105/wall-tracking/online.py",
+      "../twZ1/data",
+      "261711"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261711 ideal_5 seconds 1.05 held tail 1.083922 0.7033385 6.24e-05 move None\n261711 stale_5 seconds 1.23 held tail 0.8323068 0.7838549 7.52e-05 move None\n261711 opm_5 seconds 6.21 held tail 0.3826137 0.8988559 0.000169 move None\n261711 vss seconds 0.11 held tail 8.1520502 0.1957043 5e-05 move None\n",
+    "artifacts": [
+      "results/twZ1/ideal_5.csv",
+      "results/twZ1/opm_5.csv",
+      "results/twZ1/stale_5.csv",
+      "results/twZ1/summary.csv",
+      "results/twZ1/vss.csv"
+    ],
+    "raw_hashes": {
+      "ideal_5.csv": "a7c6b6b11bd99f82b02e4c9c0379b71e5f18b0047bd468dc6260ab1e9bb13e15",
+      "opm_5.csv": "23b9d1d669a7d00582c81e5925060bcdf82f7d8bfecb9ddc0b53a3cffd64eb04",
+      "stale_5.csv": "5cca884c6c8873501980b56133d635b4a8e6a769b4407f0f5f9cd7165c5ea810",
+      "summary.csv": "ae160e39bb959729eab5a9301a4b81f1d001d32d77431f39cb2c5198789795ef",
+      "vss.csv": "c6979d1d53ba9611c7bd0de7c880edfd901b58b36f1a245ce590af29ca704458"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:10:10.968025+00:00",
+    "script_sha256": "05b7628fc531bd2776d3df6d4d4744d22aff9a38036a890614a684c82d7ed194",
+    "python": "3.12.14",
+    "elapsed_seconds": 10.501808098000765,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twZ2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twZ2",
+      "research/psz-20270105/wall-tracking/online.py",
+      "../twZ2/data",
+      "261712"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261712 ideal_5 seconds 1.08 held tail 1.0120505 0.7169667 6.26e-05 move None\n261712 stale_5 seconds 1.04 held tail 0.8316327 0.7962411 7.61e-05 move None\n261712 opm_5 seconds 5.59 held tail -0.2344083 0.9430921 0.0001153 move None\n261712 vss seconds 0.1 held tail 7.9887567 0.1968585 5.37e-05 move None\n",
+    "artifacts": [
+      "results/twZ2/ideal_5.csv",
+      "results/twZ2/opm_5.csv",
+      "results/twZ2/stale_5.csv",
+      "results/twZ2/summary.csv",
+      "results/twZ2/vss.csv"
+    ],
+    "raw_hashes": {
+      "ideal_5.csv": "17d5f2c8739390fca3d0ab50e6adb8336fa90aedf6ca147d2fdbf4465cca03c5",
+      "opm_5.csv": "41159dd1b833c6740f4a8900311bc78e65f6b8665eec6715e778e0cd27071e3c",
+      "stale_5.csv": "fc6084ba67b80cc4177761c2e2620f96c1088d06ee43800fe9ebbc7acccdfe4f",
+      "summary.csv": "73e246de95c2bfe973ff545aae8da3bbe2e4eb9d3fda9735ae550383854b6ea2",
+      "vss.csv": "ae7cbfa1855958b13d10c8adfdcbbccc6bebc32393fd8906c087b8505f60727e"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:10:26.661217+00:00",
+    "script_sha256": "05b7628fc531bd2776d3df6d4d4744d22aff9a38036a890614a684c82d7ed194",
+    "python": "3.12.14",
+    "elapsed_seconds": 10.193077461997746,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twZ3",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twZ3",
+      "research/psz-20270105/wall-tracking/online.py",
+      "../twZ3/data",
+      "261713"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261713 ideal_5 seconds 0.96 held tail 1.0165555 0.7169546 6.46e-05 move None\n261713 stale_5 seconds 0.99 held tail 0.8534368 0.7957765 7.79e-05 move None\n261713 opm_5 seconds 5.48 held tail 1.0876548 0.848594 0.0001579 move None\n261713 vss seconds 0.11 held tail 7.97515 0.2029312 5.44e-05 move None\n",
+    "artifacts": [
+      "results/twZ3/ideal_5.csv",
+      "results/twZ3/opm_5.csv",
+      "results/twZ3/stale_5.csv",
+      "results/twZ3/summary.csv",
+      "results/twZ3/vss.csv"
+    ],
+    "raw_hashes": {
+      "ideal_5.csv": "a8f3dc53f295f1c4c0eb7373558d575d3bb2b0130e252eea23ff6cdd4051c138",
+      "opm_5.csv": "268871250e32e1c91699d92b756b3de0835058f0d24a1f7d88c4286bb39b6789",
+      "stale_5.csv": "79ae21340b95694c980dad2582705b648154d368c2afcef22d6c2b8d8f3fa410",
+      "summary.csv": "1bd0c540f3b53d9d90f8b4469b7a8d7ba35e7a207b2771a346305a0ec761331c",
+      "vss.csv": "7fc0fdd11f8ff5f94aebfa6d677a126213efcd0280de24f09750c69dfa5d5528"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:09:47.313443+00:00",
+    "script_sha256": "05b7628fc531bd2776d3df6d4d4744d22aff9a38036a890614a684c82d7ed194",
+    "python": "3.12.14",
+    "elapsed_seconds": 23.301820758999384,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twZP",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twZP",
+      "research/psz-20270105/wall-tracking/online.py",
+      "../twZP/data",
+      "paper"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261711 opm_2 seconds 6.08 held tail 0.8772982 23203.8451746 13.3574166 move None\n261711 opm_5 seconds 6.95 held tail 2.0995657 21471.2481568 9.2784481 move None\n261711 opm_8 seconds 5.48 held tail 0.1983376 202945.6807071 137.5586781 move None\n",
+    "artifacts": [
+      "results/twZP/opm_2.csv",
+      "results/twZP/opm_5.csv",
+      "results/twZP/opm_8.csv",
+      "results/twZP/summary.csv"
+    ],
+    "raw_hashes": {
+      "opm_2.csv": "2d7195ba6601fe14cf345ed59e1124d56f0f6adbd41d0a8ba6e4c5528c69ab1e",
+      "opm_5.csv": "2a46d672557f40ad769892ab8121f08c1df9e3f6a4104d2c299d0cd96120b3df",
+      "opm_8.csv": "aab146910d82332d23b61e7bcf8127b2be2019a0b0f3381afadd8665f3bd05d5",
+      "summary.csv": "cdf823fccc369de09ebc30ff979c225dc9f5c52c813bc95f262f0df34e971714"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:11:35.169133+00:00",
+    "script_sha256": "246e2a666b7022d7346c2b29a68a131da09fa5b3af3d454a0725acd76221758a",
+    "python": "3.12.14",
+    "elapsed_seconds": 41.14088733099925,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twM1",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twM1",
+      "research/psz-20270105/wall-tracking/mixing.py",
+      "../twM1/data",
+      "261711",
+      "../twZP/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "batch check 7680 cond 11346483164.937475 relative error 2.3511592378585766e-06\nbatch check 7808 cond 11501580597.615911 relative error 1.1390292193819274e-06\nmaximum replay difference 0.0\n261711 base tail BZ 21471.248156793205 peak 316.631358584376\n261711 stationary tail BZ 5.321606618477211 peak 1.0007994776508589\n261711 reset tail BZ 7.26347791165971 peak 1.0007994776508589\n261711 delta tail BZ 9.278737516308807 peak 2.3171511301592185\n",
+    "artifacts": [
+      "results/twM1/base.csv",
+      "results/twM1/checks.csv",
+      "results/twM1/delta.csv",
+      "results/twM1/reset.csv",
+      "results/twM1/stationary.csv",
+      "results/twM1/summary.csv"
+    ],
+    "raw_hashes": {
+      "base.csv": "2a46d672557f40ad769892ab8121f08c1df9e3f6a4104d2c299d0cd96120b3df",
+      "checks.csv": "a1151a39d7d41838014624c9d36293b28cb1889d14fe9f7585cb89aa642fb25c",
+      "delta.csv": "6716de46231543e5dfd7b942a37ac2f615d1389bb604e223d6c32a6af2617a09",
+      "reset.csv": "1818cdeae4407e4315a8bb8b0c85110d622c1ed110b31d113cc8b3d3a1217ae1",
+      "stationary.csv": "90a707ddb1e099d52f2a7512bedec1cd948c82f3a169985e116b2292b51d516f",
+      "summary.csv": "6142c7531c5d09dc8884fd24351a780f43671d2f93fdabbcaa0eeb749af89f52"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:11:35.895671+00:00",
+    "script_sha256": "246e2a666b7022d7346c2b29a68a131da09fa5b3af3d454a0725acd76221758a",
+    "python": "3.12.14",
+    "elapsed_seconds": 37.8471366570011,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twM2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twM2",
+      "research/psz-20270105/wall-tracking/mixing.py",
+      "../twM2/data",
+      "261714",
+      "../twZP/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261714 base tail BZ 42271.912028902436 peak 525.5484783015598\n261714 stationary tail BZ 5.35279474032855 peak 1.000051744661336\n261714 reset tail BZ 7.269279190307705 peak 1.000051744661336\n261714 delta tail BZ 8.968985700637798 peak 2.5984506019363\n",
+    "artifacts": [
+      "results/twM2/base.csv",
+      "results/twM2/delta.csv",
+      "results/twM2/reset.csv",
+      "results/twM2/stationary.csv",
+      "results/twM2/summary.csv"
+    ],
+    "raw_hashes": {
+      "base.csv": "94c38ae294360880f34f42e769252695ba1eb667339cabe393598d1562aba16a",
+      "delta.csv": "6afef867647c8b0b4173fcb7625a7ed65c283b4d4194c5b2dbfd5c617ea5814a",
+      "reset.csv": "84ddc65759ef8856c0bd2a02926bc224e1f4ecc7f80c0227bf2a8a85bd32f2ab",
+      "stationary.csv": "93b9bdb7628f7346c65b0d6ae8692add4ae1f5a443aad4aab5946ec909d4a867",
+      "summary.csv": "924524fc2ea858ea19797f0153aafa6407609f3fca151b713c0809717db67c0a"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:13:58.207099+00:00",
+    "script_sha256": "d8ab7be79693f6dc51080c977175b91825e9eb27c1a0faf00b80d7540f7d01d6",
+    "python": "3.12.14",
+    "elapsed_seconds": 13.40439685399906,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twD",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twD",
+      "research/psz-20270105/wall-tracking/dual_window.py",
+      "../twD/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "validated 261721 1920\nvalidated 261722 1920\nvalidated 261723 1920\nvalidated 261724 1920\nvalidated 261725 1920\nvalidated 261726 1920\n",
+    "artifacts": [
+      "results/twD/events.csv",
+      "results/twD/timing.csv"
+    ],
+    "raw_hashes": {
+      "events.csv": "feaaa4927532e6b137d953961749b919b3487695af5b8647843ef7c0b75e5ea4",
+      "seed_261721.csv": "9bda8b2fae1dc44c7ac8e891435ed779aa527b221ab1371b1b98dfb16a16c9b4",
+      "seed_261722.csv": "ecf526873b4d2d130529399ce11ff159f5666e2b63ee5e76cf8cff9778206fde",
+      "seed_261723.csv": "8315618dff68cc2e9e44ec045d0895bf4dbc4486fdbabb1634b8712ece3a03d8",
+      "seed_261724.csv": "0c11f1a9740b5b0a9b2a35ce5e3efb588216138953e9923843100058d48e08b0",
+      "seed_261725.csv": "63fabb5aafa3d9c102a37950e297fc29adc5a9d4d2b0f5307846f0f154c6bea0",
+      "seed_261726.csv": "12354b5557e1e79643ede7374517a42befebbb2e87c2346ef870e97d622b81f3",
+      "timing.csv": "2e261a43f9e39476fd1fad192c38fbac625ff020acb1fb9fcfa3b4ab53bdfb42"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:14:11.921635+00:00",
+    "script_sha256": "a3d798b1e69bb51489621ebe58f08c41ed96b230f8348a5aaf2561ffac797de4",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.120114379002189,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twDS",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twDS",
+      "research/psz-20270105/wall-tracking/score.py",
+      "../twDS/data",
+      "../twD/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "steady0 2.0 all beta hits 6 time 96 move MAE, NMSE, DZ 0.016603 0.247743 7.727288 rise 0 audio hits 4\nsteady0 2.0 last4 beta hits 6 time 389.3333333333333 move MAE, NMSE, DZ 0.068047 0.24835 7.745056 rise 0 audio hits 2\nsteady0 2.0 switch beta hits 6 time 96 move MAE, NMSE, DZ 0.016603 0.247743 7.727288 rise 0 audio hits 4\nsteady0 2.0 dual beta hits 6 time 96 move MAE, NMSE, DZ 0.016603 0.247743 7.727288 rise 0 audio hits 4\nsteady20 2.0 all beta hits 6 time 96 move MAE, NMSE, DZ 0.001649 0.247666 7.728075 rise 0 audio hits 4\nsteady20 2.0 last4 beta hits 6 time 96 move MAE, NMSE, DZ 0.006828 0.247699 7.727495 rise 0 audio hits 4\nsteady20 2.0 switch beta hits 6 time 96 move MAE, NMSE, DZ 0.001649 0.247666 7.728075 rise 0 audio hits 4\nsteady20 2.0 dual beta hits 6 time 96 move MAE, NMSE, DZ 0.001649 0.247666 7.728075 rise 0 audio hits 4\nfall0 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.417649 0.252329 7.769098 rise 0 audio hits 2\nfall0 2.0 last4 beta hits 6 time 432 move MAE, NMSE, DZ 0.168584 0.252168 7.725496 rise 0 audio hits 2\nfall0 2.0 switch beta hits 0 time None move MAE, NMSE, DZ 0.417649 0.252329 7.769098 rise 0 audio hits 2\nfall0 2.0 dual beta hits 6 time 394.6666666666667 move MAE, NMSE, DZ 0.330272 0.252317 7.747512 rise 0 audio hits 1\nfall20 2.0 all beta hits 0 time None move MAE, NMSE, DZ 0.415602 0.252258 7.769116 rise 0 audio hits 1\nfall20 2.0 last4 beta hits 6 time 224 move MAE, NMSE, DZ 0.123235 0.251599 7.697129 rise 0 audio hits 3\nfall20 2.0 switch beta hits 6 time 128 move MAE, NMSE, DZ 0.049336 0.251486 7.701288 rise 0 audio hits 2\nfall20 2.0 dual beta hits 6 time 128 move MAE, NMSE, DZ 0.049336 0.251486 7.701288 rise 0 audio hits 2\n",
+    "artifacts": [
+      "results/twDS/by_input.csv",
+      "results/twDS/means.csv",
+      "results/twDS/vs_all.csv"
+    ],
+    "raw_hashes": {
+      "by_input.csv": "a3de8c7c356545a7111e628ab2bdce72c03e90d09527a054aa7aeeac0aa67cbe",
+      "means.csv": "a5dd2f7608132e0960db583a69455b4462d7b8887de9691fec7fbc077b7ea24c",
+      "vs_all.csv": "94362d08f69c6e8dc7d54e6a8b7708deba4f634fe54eeb6e1d412061aaf64b64"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:15:29.698842+00:00",
+    "script_sha256": "6651ac7815a545b740aeac9be4d0dc0279d330531c485fe4a9546b91bad7f3b1",
+    "python": "3.12.14",
+    "elapsed_seconds": 5.535967812997114,
+    "timeout_seconds": 420.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "twG1",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twG1",
+      "research/psz-20270105/wall-tracking/blind.py",
+      "../twG1/data",
+      "261715"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/wall-tracking/blind.py\", line 57, in <module>\n    main(Path(sys.argv[1]),int(sys.argv[2]))\n  File \"research/psz-20270105/wall-tracking/blind.py\", line 46, in main\n    tr,perf,events=run(seed,arm)\n                   ^^^^^^^^^^^^^\n  File \"research/psz-20270105/wall-tracking/blind.py\", line 37, in run\n    tr,perf=z.fxlms(seed,\"opm\",.5,1.)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/psz-20270105/wall-tracking/online.py\", line 128, in fxlms\n    raise ArithmeticError((seed,kappa,init,mode,n,\"unstable\"))\nArithmeticError: (261715, 0.5, 1.0, 'opm', 8548, 'unstable')\n",
+    "stdout": "",
+    "artifacts": [],
+    "raw_hashes": {}
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:15:30.273257+00:00",
+    "script_sha256": "6651ac7815a545b740aeac9be4d0dc0279d330531c485fe4a9546b91bad7f3b1",
+    "python": "3.12.14",
+    "elapsed_seconds": 5.634982628995203,
+    "timeout_seconds": 420.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "twG2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twG2",
+      "research/psz-20270105/wall-tracking/blind.py",
+      "../twG2/data",
+      "261716"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/wall-tracking/blind.py\", line 57, in <module>\n    main(Path(sys.argv[1]),int(sys.argv[2]))\n  File \"research/psz-20270105/wall-tracking/blind.py\", line 46, in main\n    tr,perf,events=run(seed,arm)\n                   ^^^^^^^^^^^^^\n  File \"research/psz-20270105/wall-tracking/blind.py\", line 37, in run\n    tr,perf=z.fxlms(seed,\"opm\",.5,1.)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/psz-20270105/wall-tracking/online.py\", line 128, in fxlms\n    raise ArithmeticError((seed,kappa,init,mode,n,\"unstable\"))\nArithmeticError: (261716, 0.5, 1.0, 'opm', 8579, 'unstable')\n",
+    "stdout": "",
+    "artifacts": [],
+    "raw_hashes": {}
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:15:53.708709+00:00",
+    "script_sha256": "cded849e485a8037f2b4f71e0c01cc05354b4a8a454a635cb14472d38dfd4b41",
+    "python": "3.12.14",
+    "elapsed_seconds": 16.572910440998385,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twH1",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twH1",
+      "research/psz-20270105/wall-tracking/resume.py",
+      "../twH1/data",
+      "261715"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261715 blind 7.371149045268521 0.99998548508633 1 [(7680, 2.091862353899386)]\n261715 stationary 5.333091087408102 0.99998548508633 0 []\n",
+    "artifacts": [
+      "results/twH1/blind.csv",
+      "results/twH1/stationary.csv",
+      "results/twH1/summary.csv"
+    ],
+    "raw_hashes": {
+      "blind.csv": "c6adc166f5598189fbb263defa9a084e645a7863c33db0fa27c4d70b78fcb226",
+      "stationary.csv": "1f62b1736888aadf0b90bb500aa300cf836edeb8efd284479546bf5ae57d4e2f",
+      "summary.csv": "8528849bf50dd987d3e2a40f6030f0a357d8b0bf7ce1e494660d9fb5042a44e6"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:15:54.308847+00:00",
+    "script_sha256": "cded849e485a8037f2b4f71e0c01cc05354b4a8a454a635cb14472d38dfd4b41",
+    "python": "3.12.14",
+    "elapsed_seconds": 16.12311797300208,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twH2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twH2",
+      "research/psz-20270105/wall-tracking/resume.py",
+      "../twH2/data",
+      "261716"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261716 blind 7.127869710678804 1.0012340742000596 1 [(7680, 1.9423613025053523)]\n261716 stationary 5.345926908550579 1.0012340742000596 0 []\n",
+    "artifacts": [
+      "results/twH2/blind.csv",
+      "results/twH2/stationary.csv",
+      "results/twH2/summary.csv"
+    ],
+    "raw_hashes": {
+      "blind.csv": "83c1155be26cc7bc6b2a1c05ed5b95dd46dec6aafdd8d23b59df5bd2bbef291a",
+      "stationary.csv": "3d66f7df94c35afaf6030e4ea05c21df78b07db8dc9c394d0d8c8928266a625e",
+      "summary.csv": "eec43be0ce9f51b8d7b1f2063a08d4c9f39add1604cedb01b877b17551e6b3bd"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:17:07.059892+00:00",
+    "script_sha256": "05644e152b20b3e801cbb46fea86adf85c8bc8f4bb935d2fcbb99c35183d7de3",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.270117168998695,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twY",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twY",
+      "research/psz-20270105/wall-tracking/symmetry.py",
+      "../twY/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "mirror 0.0 0 4.440892098500626e-16 0.9228325380067283\nmirror 0.0 1 4.579669976578771e-16 0.9238855009732706\nmirror 0.28 0 4.0766001685454967e-16 0.9302240658872271\nmirror 0.28 1 4.0939474033052647e-16 0.9260539953003335\ntwH1 blind 122 2.98941514631518e-14\ntwH1 stationary 122 3.182280639625836e-14\ntwH2 blind 122 9.161110932256236e-15\ntwH2 stationary 122 1.0607602132086145e-14\ncriteria True\n",
+    "artifacts": [
+      "results/twY/empirical.csv",
+      "results/twY/mirror.csv"
+    ],
+    "raw_hashes": {
+      "empirical.csv": "277b6ef5254f3ec727629d1261418956b29a1e570f36fa55fc60ff141dd0294e",
+      "mirror.csv": "b423034ea97a6c88bde479cbe8175e7b41722cdf7add182b464844474d2cf0e3"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:17:47.940972+00:00",
+    "script_sha256": "34e1c6c01f52eec9dac5f13bd8b0c01a497387312ef63ce2b10d592de32111cf",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.123680358999991,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twP",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twP",
+      "research/psz-20270105/wall-tracking/charts.py",
+      "../twP/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "",
+    "stdout": "",
+    "artifacts": [],
+    "difference": "The final plot caption clarifies the observed counts. Rerendered as twP2.",
+    "raw_hashes": {
+      "contrast.png": "9b4e6224ae54ce15bf56fe923e1a11fe2c8d77d886590b25e6fd73f10523927e",
+      "gain.png": "a10cdf981b3a1d9456041ff64b31bfe61a96349ed8f8c116f00ddbc6dcf5c2bc",
+      "outcomes.png": "45cad557220ed469dd984bfe165feded950d4df1621161d66fe79bae552a6790",
+      "tracking.csv": "c37971d66929e3eb07f8e195fa190dd06ceb615b08a06248f9370c070921f9ed",
+      "tracking.png": "2ac518aa07b24c1f2f54f5956df3682e98edc625eb791a0c08402af3a47778cb"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:18:11.476696+00:00",
+    "script_sha256": "ccccb5bf27eea7bd9007641b49f659360b53a0b5143afc357e539f57cf1aa82c",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.0229341029917123,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twP2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twP2",
+      "research/psz-20270105/wall-tracking/charts.py",
+      "../twP2/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "",
+    "artifacts": [
+      "results/twP2/contrast.png",
+      "results/twP2/gain.png",
+      "results/twP2/outcomes.png",
+      "results/twP2/tracking.csv",
+      "results/twP2/tracking.png"
+    ],
+    "raw_hashes": {
+      "contrast.png": "9b4e6224ae54ce15bf56fe923e1a11fe2c8d77d886590b25e6fd73f10523927e",
+      "gain.png": "a10cdf981b3a1d9456041ff64b31bfe61a96349ed8f8c116f00ddbc6dcf5c2bc",
+      "outcomes.png": "6ed6bbb371ea20ae54697b90a35809e454ffc09c7a23c8675da369f1ef8f060f",
+      "tracking.csv": "c37971d66929e3eb07f8e195fa190dd06ceb615b08a06248f9370c070921f9ed",
+      "tracking.png": "2ac518aa07b24c1f2f54f5956df3682e98edc625eb791a0c08402af3a47778cb"
+    }
+  },
+  {
+    "git_head": "5b466c5e40d33e2064add01c6f27bd3385f505b3",
+    "git_status": "?? research/psz-20270105/wall-tracking/",
+    "started_at_utc": "2026-12-16T09:18:41.520268+00:00",
+    "script_sha256": "b0509a0c78a8b0f55cd96e85bbce0b6dea1a335a769821f4ca72fa14a0f2f6ac",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.4205955889920006,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "twV",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../twV",
+      "research/psz-20270105/wall-tracking/validate.py",
+      "../twV/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "identical 261691 3600\nidentical 261701 3840\ntwS 21600 max L1 excess 9.992007221626409e-16 true rises 0\ntwXS 23040 max L1 excess -0.8938341006216497 true rises 15\ntwDS 11520 max L1 excess -0.914617657180157 true rises 0\nsteady0 dual 0 0 []\nsteady0 switch 0 0 []\nsteady20 dual 0 0 []\nsteady20 switch 0 0 []\nfall0 dual 6 6 [67, 67, 67, 66, 67, 65]\nfall0 switch 0 0 []\nfall20 dual 6 6 [60, 60, 60, 60, 60, 60]\nfall20 switch 6 6 [60, 60, 60, 60, 60, 60]\n",
+    "artifacts": [
+      "results/twV/direct.csv",
+      "results/twV/safety.csv"
+    ],
+    "raw_hashes": {
+      "direct.csv": "919c58474926bb217c02ea69ddd19639029da04ac8345ccbf1a376957826037f",
+      "safety.csv": "4688a443f0ee7db06fbf7b34e1447269b6758756530e79a0c6d02e1ed0a08b5b"
+    }
+  }
+]
