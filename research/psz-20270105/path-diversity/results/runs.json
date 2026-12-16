@@ -1,0 +1,838 @@
+[
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:00:05.422387+00:00",
+    "script_sha256": "afc6b6f13ab79e36c098c004bb5e1f516096bc0421e8b341b3352d866c63e79a",
+    "python": "3.12.14",
+    "elapsed_seconds": 37.30751473800001,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pd1",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pd1",
+      "research/psz-20270105/path-diversity/probes.py",
+      "../pd1/data",
+      "261731"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261731 equal 0.925735 0.93205 0.0 0.919507 0.104497 9.695214 None\n261731 shaped 0.929093 0.897599 0.137186 0.912993 0.141421 8.2222 None\n261731 rotate 0.085483 0.0263 0.066653 0.824665 0.316228 6.514593 None\n261731 opm 0.925736 28.602262 -1.150138 1.072465 0.674717 7.143204 None\n261731 ideal 0.0 0.0 0.938528 0.707579 0.186448 1.213925 None\n",
+    "artifacts": [
+      "results/pd1/equal.csv",
+      "results/pd1/ideal.csv",
+      "results/pd1/opm.csv",
+      "results/pd1/rotate.csv",
+      "results/pd1/shaped.csv",
+      "results/pd1/summary.csv"
+    ],
+    "raw_hashes": {
+      "equal.csv": "745fb8aaa2c9b6c82e7086303c676262fa4160f237b08ad978742ec8e82458bd",
+      "ideal.csv": "ac74daa7a231a722b0af6743ecf19d1ff051002d086fb4696b1f0d9b937de6f1",
+      "opm.csv": "cd7694f7efbe80c30ccfc1e9fe061e72c0c2ab693b4aee80c3c675363fce89e2",
+      "rotate.csv": "18a15f0c05be0cf1eb3893e08aae297cc3ae76db3d52e28ca07ca5f80bda7084",
+      "shaped.csv": "782447e79b600b19740f1f854f3187a8f9beb19e662a0c19baac771831ce28ed",
+      "summary.csv": "1e72cd6dcf12cfb16fcb2e6efb96d9df181d6d6499572a6dc06130ce03b3b2a1"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:00:06.030778+00:00",
+    "script_sha256": "afc6b6f13ab79e36c098c004bb5e1f516096bc0421e8b341b3352d866c63e79a",
+    "python": "3.12.14",
+    "elapsed_seconds": 36.91454355100001,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pd2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pd2",
+      "research/psz-20270105/path-diversity/probes.py",
+      "../pd2/data",
+      "261732"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261732 equal 0.925782 0.933705 0.0 0.933286 0.104833 8.920163 None\n261732 shaped 0.929139 0.892944 0.158406 0.925816 0.141421 8.73044 None\n261732 rotate 0.089448 0.00493 0.177701 0.825549 0.316228 6.65402 None\n261732 opm 0.925783 32.318419 0.655471 0.962057 0.346175 7.384199 None\n261732 ideal 0.0 0.0 1.049625 0.713278 0.182669 1.211606 None\n",
+    "artifacts": [
+      "results/pd2/equal.csv",
+      "results/pd2/ideal.csv",
+      "results/pd2/opm.csv",
+      "results/pd2/rotate.csv",
+      "results/pd2/shaped.csv",
+      "results/pd2/summary.csv"
+    ],
+    "raw_hashes": {
+      "equal.csv": "f04dcb72b35eb66ca4aa5ea3cf2bb1bc6ea6767f43be53f5472c970a40f4da3e",
+      "ideal.csv": "09c410916401519dca73ec88148bc5a24436d75a7f368f9dec9c8abd76d38d3a",
+      "opm.csv": "6ca7fd870e4e4a569152f88ad651c1842491b52dcde0fdfebb290122ae0f1d95",
+      "rotate.csv": "70d187a880dac3a5ba9f9df71273ad2400cc6874ee1b01e5a8e46472b9d29179",
+      "shaped.csv": "c4bb0beaf833a1dbd4066b3ed9fcca95f27647d20fcd4b0d32a66ba19a06f01c",
+      "summary.csv": "5c81b3e4db3d61887736e7d81afb8024d24992ea35938ac6673409855707a69a"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:01:12.246153+00:00",
+    "script_sha256": "afc6b6f13ab79e36c098c004bb5e1f516096bc0421e8b341b3352d866c63e79a",
+    "python": "3.12.14",
+    "elapsed_seconds": 31.088765235999972,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pd3",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pd3",
+      "research/psz-20270105/path-diversity/probes.py",
+      "../pd3/data",
+      "261733"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261733 equal 0.92575 0.931087 0.0 0.953885 0.104627 7.010548 None\n261733 shaped 0.929108 0.898047 0.125591 0.945666 0.141421 6.49626 None\n261733 rotate 0.092161 0.013497 0.000892 0.833568 0.316228 7.031134 None\n261733 opm 0.925751 31.406156 -0.981167 0.978475 0.507437 6.187285 None\n261733 ideal 0.0 0.0 1.046132 0.709383 0.189712 1.083393 None\n",
+    "artifacts": [
+      "results/pd3/equal.csv",
+      "results/pd3/ideal.csv",
+      "results/pd3/opm.csv",
+      "results/pd3/rotate.csv",
+      "results/pd3/shaped.csv",
+      "results/pd3/summary.csv"
+    ],
+    "raw_hashes": {
+      "equal.csv": "1fe0ce3739078716fae2e9d1502209a211ce832e39bcb7f78804ca79fe5c31f7",
+      "ideal.csv": "e9d3103cd983993b2af5c2f75ce31d18d431c365356e8f1518df6b3ddbb75bad",
+      "opm.csv": "c1cdaafdba9c372992cb8e918472003f8014529d72fe4bdda867a180f88749e5",
+      "rotate.csv": "af22dfc823158181d9d013f16483d1eb06381ee2492e3ef7be38e9691a210e30",
+      "shaped.csv": "9684d124b79d5f27a7393f0579dbc1928ee3f69accf919fda0bd43a869bb09ac",
+      "summary.csv": "cfa43458b1a148d9858c0a27cbe531e6de5a873b60ca5fe9abc20cf72d5eb2cf"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:01:12.840042+00:00",
+    "script_sha256": "d2708c2560c3924c45684009e321f92eef2b145a8bc8cdd987a92cbd8ce1597a",
+    "python": "3.12.14",
+    "elapsed_seconds": 12.52261034199995,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdL1",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdL1",
+      "research/psz-20270105/path-diversity/late.py",
+      "../pdL1/data",
+      "a"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261741 off ignore 0 0.20102936785618414 2.498001805406602e-16\n261741 -20 ignore 0 0.2019392533258466 2.498001805406602e-16\n261741 -20 lag1 0 0.20383812038367885 2.498001805406602e-16\n261741 -20 lag2 0 0.20274724572171676 2.498001805406602e-16\n261741 -20 truth 0 0.20402191088615407 2.498001805406602e-16\n261741 -10 ignore 0 0.2192367678924374 2.498001805406602e-16\n261741 -10 lag1 0 0.22403001467750094 2.498001805406602e-16\n261741 -10 lag2 0 0.22350012647267925 2.498001805406602e-16\n261741 -10 truth 0 0.222533431688371 2.498001805406602e-16\n261742 off ignore 0 0.20239468702364616 1.942890293094024e-16\n261742 -20 ignore 0 0.20149382670923713 1.942890293094024e-16\n261742 -20 lag1 0 0.20468228573223626 1.942890293094024e-16\n261742 -20 lag2 0 0.20571667222887866 1.942890293094024e-16\n261742 -20 truth 0 0.20129817118978433 1.942890293094024e-16\n261742 -10 ignore 0 0.21675503653488915 1.942890293094024e-16\n261742 -10 lag1 0 0.22093226796135781 1.942890293094024e-16\n261742 -10 lag2 1 0.22248785589859557 1.942890293094024e-16\n261742 -10 truth 0 0.21381240167603116 1.942890293094024e-16\n261743 off ignore 0 0.2035412048172788 2.220446049250313e-16\n261743 -20 ignore 0 0.20705532680187316 2.220446049250313e-16\n261743 -20 lag1 0 0.20983284451227116 2.220446049250313e-16\n261743 -20 lag2 0 0.20664528005123928 2.220446049250313e-16\n261743 -20 truth 0 0.20685049462595084 2.220446049250313e-16\n261743 -10 ignore 0 0.22424014501675377 2.220446049250313e-16\n261743 -10 lag1 0 0.22968394855959678 2.220446049250313e-16\n261743 -10 lag2 0 0.22733794586651485 2.220446049250313e-16\n261743 -10 truth 0 0.22360913948917852 2.220446049250313e-16\n",
+    "artifacts": [
+      "results/pdL1/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks_261741.csv": "b33fb0867e807619cbc0347a3d8d61f1265cfc2ff7ad1b3077834503378c380f",
+      "blocks_261742.csv": "779663fe610775b3518c541b85f35759e383ea11beb42712da11e5552be8ef23",
+      "blocks_261743.csv": "15c2a495a63e3b2e68145a005549ba1f588a2681049f21ac755c2fccc54f6ab8",
+      "summary.csv": "c127ca7deccc00346d6f259789ef5f13350a45530d2572856034d1ac5aee9609"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:01:29.193597+00:00",
+    "script_sha256": "d2708c2560c3924c45684009e321f92eef2b145a8bc8cdd987a92cbd8ce1597a",
+    "python": "3.12.14",
+    "elapsed_seconds": 10.75815922999999,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdL2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdL2",
+      "research/psz-20270105/path-diversity/late.py",
+      "../pdL2/data",
+      "b"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261744 off ignore 0 0.1961163309611384 2.220446049250313e-16\n261744 -20 ignore 0 0.1987104592631596 2.220446049250313e-16\n261744 -20 lag1 0 0.2000313330411228 2.220446049250313e-16\n261744 -20 lag2 0 0.19926182698837042 2.220446049250313e-16\n261744 -20 truth 0 0.19814382110078008 2.220446049250313e-16\n261744 -10 ignore 0 0.21463890959562076 2.220446049250313e-16\n261744 -10 lag1 0 0.22000061396733755 2.220446049250313e-16\n261744 -10 lag2 0 0.22125909540180788 2.220446049250313e-16\n261744 -10 truth 0 0.21527791197597218 2.220446049250313e-16\n261745 off ignore 0 0.2000412788537936 2.220446049250313e-16\n261745 -20 ignore 0 0.20060113385197303 2.220446049250313e-16\n261745 -20 lag1 0 0.20093508539909624 2.220446049250313e-16\n261745 -20 lag2 0 0.20203092141045703 2.220446049250313e-16\n261745 -20 truth 0 0.200553077072919 2.220446049250313e-16\n261745 -10 ignore 0 0.21386957851765315 2.220446049250313e-16\n261745 -10 lag1 0 0.21755613006949032 2.220446049250313e-16\n261745 -10 lag2 0 0.21923201844311677 2.220446049250313e-16\n261745 -10 truth 0 0.21627493719203886 2.220446049250313e-16\n261746 off ignore 0 0.20113405783226157 2.220446049250313e-16\n261746 -20 ignore 0 0.2009138238068268 2.220446049250313e-16\n261746 -20 lag1 0 0.2014983955552007 2.220446049250313e-16\n261746 -20 lag2 0 0.20359042180829778 2.220446049250313e-16\n261746 -20 truth 0 0.2049020135473787 2.220446049250313e-16\n261746 -10 ignore 0 0.21616378167057787 2.220446049250313e-16\n261746 -10 lag1 0 0.22274654762216647 2.220446049250313e-16\n261746 -10 lag2 0 0.22442375150874186 2.220446049250313e-16\n261746 -10 truth 0 0.22349747780061385 2.220446049250313e-16\n",
+    "artifacts": [
+      "results/pdL2/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks_261744.csv": "96378594884434905fa5a9b29b03196141de7414fe09c61aabdf3ab9e4dc9e40",
+      "blocks_261745.csv": "5f20c285ecf397d794e84ea11446a2cf956a911f842e5664203817fb1534f20b",
+      "blocks_261746.csv": "738fd9250e912fd925aed6effb7c50681859dc9b484bc8dc918454ed3f1498ce",
+      "summary.csv": "fccdb1a930bbae6acf88e0302c03a5219722921f1c5ddf3341d2a50b4a62724f"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:01:52.367027+00:00",
+    "script_sha256": "d2708c2560c3924c45684009e321f92eef2b145a8bc8cdd987a92cbd8ce1597a",
+    "python": "3.12.14",
+    "elapsed_seconds": 4.730037319000019,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdLR",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdLR",
+      "research/psz-20270105/path-diversity/late.py",
+      "../pdLR/data",
+      "repeat"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261741 off ignore 0 0.20102936785618414 2.498001805406602e-16\n261741 -20 ignore 0 0.2019392533258466 2.498001805406602e-16\n261741 -20 lag1 0 0.20383812038367885 2.498001805406602e-16\n261741 -20 lag2 0 0.20274724572171676 2.498001805406602e-16\n261741 -20 truth 0 0.20402191088615407 2.498001805406602e-16\n261741 -10 ignore 0 0.2192367678924374 2.498001805406602e-16\n261741 -10 lag1 0 0.22403001467750094 2.498001805406602e-16\n261741 -10 lag2 0 0.22350012647267925 2.498001805406602e-16\n261741 -10 truth 0 0.222533431688371 2.498001805406602e-16\n",
+    "artifacts": [],
+    "raw_hashes": {
+      "blocks_261741.csv": "b33fb0867e807619cbc0347a3d8d61f1265cfc2ff7ad1b3077834503378c380f",
+      "summary.csv": "d78fdd317f471b91b75bbc5df420d910f6831164a0c67b3ac2c09d2b651c8bfc"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:01:52.919379+00:00",
+    "script_sha256": "afc6b6f13ab79e36c098c004bb5e1f516096bc0421e8b341b3352d866c63e79a",
+    "python": "3.12.14",
+    "elapsed_seconds": 8.805725058000007,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdR",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdR",
+      "research/psz-20270105/path-diversity/probes.py",
+      "../pdR/data",
+      "261731",
+      "rotate"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261731 rotate 0.085483 0.0263 0.066653 0.824665 0.316228 6.194436 None\n",
+    "artifacts": [],
+    "raw_hashes": {
+      "rotate.csv": "18a15f0c05be0cf1eb3893e08aae297cc3ae76db3d52e28ca07ca5f80bda7084",
+      "summary.csv": "074f2d6b530d306095ba1e498c4ec06ad2f22554d0305999d4c8cd22fe44178a"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:03:18.708401+00:00",
+    "script_sha256": "70b029bc952bfa2408f62fcc85485f4c9fc29d30178e895c194cd03c2b7242d8",
+    "python": "3.12.14",
+    "elapsed_seconds": 11.65464943500001,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdF0",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdF0",
+      "research/psz-20270105/path-diversity/fitted.py",
+      "../pdF0/data",
+      "0",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261731 2.0 equal 0.925735 0.930225 0.0 0.879541 0 None\n261731 2.0 rotate 0.085483 0.032891 7.881573 0.236163 0 None\n261731 2.0 truth 0.0 0.0 7.881551 0.236163 0 None\n261731 0.5 equal 0.925735 0.930225 0.0 0.879541 0 None\n261731 0.5 rotate 0.085483 0.032456 8.126576 0.269469 0 1888\n261731 0.5 truth 0.0 0.0 8.126544 0.269469 0 1888\n261732 2.0 equal 0.925782 0.930224 -1e-06 0.893939 0 None\n261732 2.0 rotate 0.089448 0.008946 7.897697 0.248478 0 None\n261732 2.0 truth 0.0 0.0 7.897732 0.248476 0 None\n261732 0.5 equal 0.925782 0.930224 -1e-06 0.893939 0 None\n261732 0.5 rotate 0.089448 0.010077 8.173763 0.277043 0 None\n261732 0.5 truth 0.0 0.0 8.173774 0.277042 0 None\n261733 2.0 equal 0.92575 0.930224 0.0 0.871247 0 None\n261733 2.0 rotate 0.092161 0.062007 8.175243 0.246558 0 None\n261733 2.0 truth 0.0 0.0 8.175234 0.246557 0 None\n261733 0.5 equal 0.92575 0.930224 0.0 0.871247 0 None\n261733 0.5 rotate 0.092161 0.072674 8.364982 0.272747 0 None\n261733 0.5 truth 0.0 0.0 8.36498 0.272746 0 None\n",
+    "artifacts": [
+      "results/pdF0/summary.csv"
+    ],
+    "raw_hashes": {
+      "261731_0.5_equal.csv": "4a5fed0f910a8478a6ab2c8259fd264b5919655123110986daf0a716739433f1",
+      "261731_0.5_rotate.csv": "e32677303175a9f45a2fb0394e86be4afd4286b41c955889d3f190ac1a49f200",
+      "261731_0.5_truth.csv": "97a9886bd312b773a8f0bf31102abd27d9037ce3e4635ad67f4704ebe211f496",
+      "261731_2.0_equal.csv": "844616f8bc74fb65ef16e90744530600e7b1c7684950b32ac29109e7fbd47037",
+      "261731_2.0_rotate.csv": "465c3c3f0e8b87d24f5ef419f656392ecfb6caa359e0bccf2cbf8064ee66d95e",
+      "261731_2.0_truth.csv": "40e05b3c5e47377b8417dc969a1ef0c6932add3c36936d27093551bd1a4bc6fe",
+      "261732_0.5_equal.csv": "e49021b1f5266d5f48d6205496ac97b136085bd386644aa4ae1af5e5fe185734",
+      "261732_0.5_rotate.csv": "8178b4e149d93f7da7bd3c2eb6cb4d248f20be07afbce3f06bddfb2a871f465c",
+      "261732_0.5_truth.csv": "8436d6cb1728d3764e6e0f00bc5ed169b466484af3567ee40d081f051aca41dc",
+      "261732_2.0_equal.csv": "bee57f884fe4eb2da362bb0f3f446b3db31c1c1c94115d4bd36e03f1a04b1149",
+      "261732_2.0_rotate.csv": "2483039567e0f445317f5d3dc8a17c5ae832fd1b513dab044522f7ee17585666",
+      "261732_2.0_truth.csv": "f0930a02220b9fe001966c73ad7d4afa6bcae2eecfac3959906d63bba43ed868",
+      "261733_0.5_equal.csv": "598fca6a602a834b613d17f2861fa065673ea9663ad8c589cb944359de3e7b1d",
+      "261733_0.5_rotate.csv": "e5c42030d0c01a0aa46293d7fa93c8f810e601ac7e8d91d85c43e85fe64669c4",
+      "261733_0.5_truth.csv": "273946e8036fd461ec84526766ff86c4cdfe47fcb79a8626dfbe10bfbb55a6ae",
+      "261733_2.0_equal.csv": "3583e1f00ba8583605fc164ac167d6ce1d18ab43d1b05a5822045b5db1b1d6a1",
+      "261733_2.0_rotate.csv": "ec14b15f7a9c1686ba475820935b1e1d6b76ff889ff049b00542682245b86656",
+      "261733_2.0_truth.csv": "613b93a4e325b6ef3840953930e7d3918d7633488a0157125ddfa5e66d22b069",
+      "summary.csv": "1f1b930b9b77d5030ba66c64f36ed25c023b3c6b673e05cbf65d9509fbd63e7a"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:03:19.327741+00:00",
+    "script_sha256": "70b029bc952bfa2408f62fcc85485f4c9fc29d30178e895c194cd03c2b7242d8",
+    "python": "3.12.14",
+    "elapsed_seconds": 11.370799257999977,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdF1",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdF1",
+      "research/psz-20270105/path-diversity/fitted.py",
+      "../pdF1/data",
+      "1",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "261734 2.0 equal 0.925774 0.930224 0.0 0.895484 0 None\n261734 2.0 rotate 0.084896 0.088097 7.633733 0.253372 0 None\n261734 2.0 truth 0.0 0.0 7.633745 0.253373 0 None\n261734 0.5 equal 0.925774 0.930224 0.0 0.895484 0 None\n261734 0.5 rotate 0.084896 0.087295 7.814973 0.282893 0 None\n261734 0.5 truth 0.0 0.0 7.814988 0.282893 0 None\n261735 2.0 equal 0.925742 0.930224 -0.0 0.888499 0 None\n261735 2.0 rotate 0.089763 0.019628 8.068154 0.250094 0 1824\n261735 2.0 truth 0.0 0.0 8.068171 0.250094 0 1824\n261735 0.5 equal 0.925742 0.930224 -0.0 0.888499 0 None\n261735 0.5 rotate 0.089763 0.020815 8.252783 0.27424 0 1824\n261735 0.5 truth 0.0 0.0 8.252806 0.27424 0 1824\n261736 2.0 equal 0.925763 0.930224 0.0 0.884469 0 None\n261736 2.0 rotate 0.084698 0.081906 8.155222 0.242251 0 None\n261736 2.0 truth 0.0 0.0 8.155113 0.242258 0 None\n261736 0.5 equal 0.925763 0.930224 0.0 0.884469 0 None\n261736 0.5 rotate 0.084698 0.086825 8.391548 0.271375 0 1888\n261736 0.5 truth 0.0 0.0 8.391451 0.271382 0 1888\n",
+    "artifacts": [
+      "results/pdF1/summary.csv"
+    ],
+    "raw_hashes": {
+      "261734_0.5_equal.csv": "ec0e49c6e80920f6426a12780be7704e0185cd7cfd702243b6eccdbfa3b739be",
+      "261734_0.5_rotate.csv": "40fd78256738e8d7803d5f9468639715221a77d4dce66391c31bc0bfffd7a07e",
+      "261734_0.5_truth.csv": "d74e04bfed0786c05d7a337e1c6dac5c54472a13bd5b6f52e35db7950740cf95",
+      "261734_2.0_equal.csv": "7359bdd5358d01201c5f9a9c3a6290f71eadb4c176fe96b8f2eb578d3a9d7ddc",
+      "261734_2.0_rotate.csv": "e93f202567c0227265b28b1ac17aaf9c227dd384e1799a7727c1a0c27df076db",
+      "261734_2.0_truth.csv": "d8228f8d43f267ce10fc506f48353acac4f64ee29bd092149dd291a7c496e0a8",
+      "261735_0.5_equal.csv": "5eb14f4f60fb0f7da95326ab9f4c8be2ba2dcd7d3b17de49589a2d9517db534b",
+      "261735_0.5_rotate.csv": "998f77b717b2240c9edd1169896ecf66054e82a6df41f6881fb979674e234061",
+      "261735_0.5_truth.csv": "653c372c2a419b7c18766a242a3625d48810fdee5c4da4c5e5dee4c861187d69",
+      "261735_2.0_equal.csv": "8f2798edfc2ac326fb1e6f9a5b3f628c16d0e502abb60a5c611df5099cc980b6",
+      "261735_2.0_rotate.csv": "0c6bbc26f7b6c1fc46c21733da2f0e170a68d969bbe291f9ce8d512d9ffdb436",
+      "261735_2.0_truth.csv": "f5c7e83872ff71fb6843b70eb26c7520a083abd7e98787a84e63cde53d8825ba",
+      "261736_0.5_equal.csv": "00cfabd6498c5e1bbab374b24830f6e01f1f0288cb8cf3f6108e5a16f7cdc0ae",
+      "261736_0.5_rotate.csv": "cb3d494c89ae5cbf8a783d6f2177458d41ddee32b6b65cdf302ff37d532ebbfc",
+      "261736_0.5_truth.csv": "6867f276ddb7e7b589d219590ecb092eb4ea8b01471f825f52a60b81fd8965b0",
+      "261736_2.0_equal.csv": "cb135ce137d2a555b37d4c0954f0e62c4bb967548a12e56eff4305058b725dbf",
+      "261736_2.0_rotate.csv": "9a4b5c7ba9b1c9640e69518ca7b6302c9b6b89790785d6c929b923c2c691c32e",
+      "261736_2.0_truth.csv": "cec3311426b7a6e7d0210d96f6433616f439197a0e8f03376fb2c802289f0a42",
+      "summary.csv": "1f2706f97eec34ecd486c5a67ace0de32aa556c877234381956010bdd0e2ac76"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:05:37.737854+00:00",
+    "script_sha256": "600921a73a91457323139298d924fdfabd5fedfcb84d4050d556afd10d3e5b32",
+    "python": "3.12.14",
+    "elapsed_seconds": 11.14834624699995,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdS",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdS",
+      "research/psz-20270105/path-diversity/speech.py",
+      "../pdS/data",
+      "../speech-fsdd",
+      "dev"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "speech_sha256": "600921a73a91457323139298d924fdfabd5fedfcb84d4050d556afd10d3e5b32",
+    "script_matches_final": false,
+    "stderr": "",
+    "stdout": "0 0 fixed 2.4097661077976227 8.34485761649503 3.1784584699911136 8.41047371021043\n0 0 power 2.9264460802078247 8.879138298790656 3.6313732772899447 8.990040079996065\n0 1 fixed 2.3696494698524475 7.328902505948548 2.6080083567538463 8.274472791689066\n0 1 power 2.863186538219452 7.591106463096419 2.839943148064828 8.554920118174277\n1 0 fixed 2.3785444796085358 6.893178975505236 2.776454915886994 8.58155619093824\n1 0 power 2.8317127525806427 7.402456036595893 3.166826679359845 8.707964100650587\n1 1 fixed 2.5766844153404236 7.271756080833525 3.391690578352755 8.224935392353496\n1 1 power 3.0924859941005707 7.896050364504539 3.5590817529861596 8.456064061723396\n",
+    "artifacts": [
+      "results/pdS/blocks.csv.gz",
+      "results/pdS/points.csv",
+      "results/pdS/sources.csv",
+      "results/pdS/summary.csv"
+    ],
+    "difference": "Added new coefficient options later. Original options unchanged.",
+    "raw_hashes": {
+      "blocks.csv": "f129e515542af54bea85aab6d00d9465300a7e38c24ede1d214de47d8607f033",
+      "points.csv": "4bb86d869a2769039d56df467393a0f1cc8ca238bbebd3a402ba600ae4db7de3",
+      "sources.csv": "6627f0d89bdeae7f58dc49b59cff0a7f1dc596179cf987b0cdb1646b017d4947",
+      "summary.csv": "f5a5b311572721bfd2fd5abb4efaaaf20a1f20820b7d45f390b5a2597b2ba215"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:06:31.490411+00:00",
+    "script_sha256": "35f56ba5058073502ff29c28b1800ac9bddc841693233b77a544ab122188f5a6",
+    "python": "3.12.14",
+    "elapsed_seconds": 12.314732288999949,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdE",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdE",
+      "research/psz-20270105/path-diversity/extension.py",
+      "../pdE/data",
+      "../speech-fsdd",
+      "dev"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "speech_sha256": "823a96005e3957bdd3abcc7761f2bfe0dd0ead5b87a7998c501ce195c004b7be",
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 0 low 2.6148650348186493 8.431496379696188 3.2810389638552593 8.687207318440338\n0 0 plus 2.6142108142375946 8.424254005455861 3.275494124048114 8.674841668903198\n0 1 low 2.666593372821808 7.374657578525088 2.6517726670432675 8.525294612735602\n0 1 plus 2.6407675445079803 7.368177170460088 2.6557580197551744 8.537744255083474\n1 0 low 2.525072693824768 7.022241348808681 2.9604024883870896 8.729100179237966\n1 0 plus 2.5165477097034454 7.017729675089819 2.958382596876207 8.724027116613499\n1 1 low 2.766734004020691 7.818951784784948 3.6775516575615814 8.691512996970873\n1 1 plus 2.7618871331214905 7.79148175160025 3.681865752140069 8.68135213891058\n",
+    "artifacts": [
+      "results/pdE/blocks.csv.gz",
+      "results/pdE/points.csv",
+      "results/pdE/sources.csv",
+      "results/pdE/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "a7c00814867c1e04df84204cd84b3a387520889277606dbe0488599f74990fb0",
+      "points.csv": "629bd998a48a5e44ef2ea29ccad89556e9666a9d2804eaf74aee1bf261152217",
+      "sources.csv": "6627f0d89bdeae7f58dc49b59cff0a7f1dc596179cf987b0cdb1646b017d4947",
+      "summary.csv": "8b8cc85c23b3b2a79989b41339e1f5327515291f2ac5c18391025af04d7a25a6"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:06:32.027865+00:00",
+    "script_sha256": "35f56ba5058073502ff29c28b1800ac9bddc841693233b77a544ab122188f5a6",
+    "python": "3.12.14",
+    "elapsed_seconds": 7.986517229000015,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdSR",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdSR",
+      "research/psz-20270105/path-diversity/extension.py",
+      "../pdSR/data",
+      "../speech-fsdd",
+      "repeat"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "speech_sha256": "823a96005e3957bdd3abcc7761f2bfe0dd0ead5b87a7998c501ce195c004b7be",
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 0 fixed 2.4097661077976227 8.34485761649503 3.1784584699911136 8.41047371021043\n0 0 power 2.9264460802078247 8.879138298790656 3.6313732772899447 8.990040079996065\n0 0 low 2.6148650348186493 8.431496379696188 3.2810389638552593 8.687207318440338\n0 0 plus 2.6142108142375946 8.424254005455861 3.275494124048114 8.674841668903198\n",
+    "artifacts": [],
+    "raw_hashes": {
+      "blocks.csv": "0e73eb1fad6d7ca9a5ffbbb44fd9af2c0f605f7602b00f979b703a68bdbb374d",
+      "points.csv": "f4d8e98ec0153f14d7a7365ace382ac6b3c2b80f99aca7c05352857f04a66eaf",
+      "sources.csv": "990eb5d675622e4291f01622af74ff2f42a2cf115d3c6469a65aed66c6af7c57",
+      "summary.csv": "57cc38eaa518a8893f2bdcf233990a772c2569f73c23ca50d2179b47ada31b71"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:07:02.045616+00:00",
+    "script_sha256": "35f56ba5058073502ff29c28b1800ac9bddc841693233b77a544ab122188f5a6",
+    "python": "3.12.14",
+    "elapsed_seconds": 19.535273136,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdV",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdV",
+      "research/psz-20270105/path-diversity/extension.py",
+      "../pdV/data",
+      "../speech-fsdd",
+      "valid"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "speech_sha256": "823a96005e3957bdd3abcc7761f2bfe0dd0ead5b87a7998c501ce195c004b7be",
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "2 0 fixed 2.2221760749816895 5.147639543595351 0.60313054537047 7.006840250383571\n2 0 power 2.889262080192566 6.170533153158723 1.2089067922053203 7.296696064830114\n2 0 low 2.4792500436306 5.504283228524185 0.7459227489395241 7.186716193654751\n2 0 plus 2.4581412374973297 5.486991636675197 0.7368312267751956 7.183942302102254\n2 1 fixed 2.2545275688171387 5.196132757319265 0.6465140718866319 7.362851881047785\n2 1 power 2.7352441549301147 5.893380088169053 0.9811388695005231 7.903384591871659\n2 1 low 2.4578411877155304 5.762593543127533 0.8197955511186797 7.707925446792015\n2 1 plus 2.437646359205246 5.749678648059669 0.8135716707355596 7.697254284471921\n3 0 fixed 2.003743976354599 5.546480104314314 1.5202960900374194 6.637125404344365\n3 0 power 2.7431366443634033 6.825154783212231 2.42146715986234 7.1177539300722925\n3 0 low 2.2581583857536316 5.890731109017872 1.73994232570611 6.764674124402373\n3 0 plus 2.2469371259212494 5.87873507248656 1.7277315260145478 6.761406689283415\n3 1 fixed 2.0272030234336853 4.507477901030099 0.9429282039429552 6.929053655066689\n3 1 power 3.35784375667572 7.571105491705593 3.372830887891713 7.925748917987319\n3 1 low 2.437454432249069 5.08842671673282 1.3320716332202083 7.1241376039328\n3 1 plus 2.361601948738098 4.941944007045262 1.2177103283390207 7.07368348827146\n",
+    "artifacts": [
+      "results/pdV/blocks.csv.gz",
+      "results/pdV/points.csv",
+      "results/pdV/sources.csv",
+      "results/pdV/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "d8264537ce5b4de2a6b4fa29eae63178e26c3e450adb7674bc85124653a0115f",
+      "points.csv": "072f19feec235308f00a25cad7345486d0e91374e1691a8feafb23fd4e169fca",
+      "sources.csv": "e4ca50cf30285f6428e8a1ca7251def0b85fcf8deb48e3fc7e432842fbb3b75a",
+      "summary.csv": "df3ce95bc438f6aaffcd7cc9c907a45a73337021e4b5fb18fca4f15922ec2c7c"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:07:10.576865+00:00",
+    "script_sha256": "3b093bcf939550b7e94bcee93e6a02de45036189ad7ef9f6a7428a8002626485",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.671092309999949,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdCheck",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdCheck",
+      "research/psz-20270105/path-diversity/verify.py",
+      "../pdCheck/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "speech_sha256": "823a96005e3957bdd3abcc7761f2bfe0dd0ead5b87a7998c501ce195c004b7be",
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "rotate 120 True\nblocks_261741 1080 True\nblocks 480 True\npoints 64 True\nsources 8 True\nsummary 8 True\n0.0 0.0 2.245426067304379e-14 1.7763568394002505e-15\n0.0 0.39269908169872414 1.9068080447937064e-14 1.7763568394002505e-15\n0.28 0.0 1.784683512084939e-14 7.105427357601002e-15\n0.28 0.39269908169872414 1.772887392448297e-14 1.3322676295501878e-15\n",
+    "artifacts": [
+      "results/pdCheck/checks.csv"
+    ],
+    "raw_hashes": {
+      "checks.csv": "a54df80f9099042b384f2b7d835a3a874b3e3f73b368a74ff9dd850933755b2d"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:08:24.814697+00:00",
+    "script_sha256": "9935f5db6c6362b018c63cca2596b23b6810970ac1a76abdb00a2a618c9e1d39",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.774540487000081,
+    "timeout_seconds": 420.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "pdA",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdA",
+      "research/psz-20270105/path-diversity/level.py",
+      "../pdA/data",
+      "../speech-fsdd"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "speech_sha256": "b54a8d4ccef2e059bde5511b1adc5952615bfb97db305ec456d31896263eccfd",
+    "script_matches_final": false,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/path-diversity/level.py\", line 37, in <module>\n    main(*map(Path,sys.argv[1:]))\n  File \"research/psz-20270105/path-diversity/level.py\", line 21, in main\n    p,r,b=analyze(x*mult,meta,ridge,2.5,1)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/psz-20270105/path-diversity/speech.py\", line 224, in analyze\n    return points,means,[dict(**meta,**t) for t in table]\n                         ^^^^^^^^^^^^^^^^\nTypeError: dict() got multiple values for keyword argument 'lam'\n",
+    "stdout": "",
+    "artifacts": [],
+    "difference": "Later renamed the metadata field lam to ridge.",
+    "raw_hashes": {}
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:08:38.142470+00:00",
+    "script_sha256": "4aab1eb562ab15b3dc02438aeb0fa398c0a53fd1e96507c8ed0e268f0ac632b1",
+    "python": "3.12.14",
+    "elapsed_seconds": 30.255843545999937,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdA2",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdA2",
+      "research/psz-20270105/path-diversity/level.py",
+      "../pdA2/data",
+      "../speech-fsdd"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "speech_sha256": "b54a8d4ccef2e059bde5511b1adc5952615bfb97db305ec456d31896263eccfd",
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 10 fixed 0.0 0.0\n0 10 low 0.0 0.0\n0 11 fixed 0.0 0.0\n0 11 low 0.0 0.0\n1 10 fixed 0.0 0.0\n1 10 low 0.0 0.0\n1 11 fixed 0.0 0.0\n1 11 low 0.0 0.0\ncriteria True\n",
+    "artifacts": [
+      "results/pdA2/checks.csv",
+      "results/pdA2/points.csv",
+      "results/pdA2/sources.csv",
+      "results/pdA2/summary.csv"
+    ],
+    "raw_hashes": {
+      "checks.csv": "904aa4dc471695d2702bfe6b840cb52bbd9b77e1bfc62181f6742c2a977d6a5c",
+      "points.csv": "8e17c93176b3022112d2ac23a55b235d8f0b19b770bc2334a2533a053f1b73c1",
+      "sources.csv": "2747a19fa4da6c5ba0727b8bce0c044b836e80c12bd2d0f77e1b693236fbffe4",
+      "summary.csv": "6c66e2166d5f174f0510be7803bd11d967e4bd12e63861a0ed20c15c14097c05"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:09:12.293003+00:00",
+    "script_sha256": "24b94c3ed43ff599a7bf9aefbfede827155c166f2d42e417656294518a88ab91",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.220172348999995,
+    "timeout_seconds": 420.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "pdT",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdT",
+      "research/psz-20270105/path-diversity/analysis.py",
+      "../pdT/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": false,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/path-diversity/analysis.py\", line 103, in <module>\n    main(*map(Path,sys.argv[1:]))\n  File \"research/psz-20270105/path-diversity/analysis.py\", line 48, in main\n    assert len(rr)==3 and len({r[\"cal_energy\"] for r in rr})==1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "stdout": "",
+    "artifacts": [],
+    "difference": "Replaced exact equality on total calibration energies with a 1e-12 tolerance.",
+    "raw_hashes": {
+      "probes.csv": "981927e6456e8380440b2fb76715d3545eaddb3901ac8a965446fbc89a04fcbf"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:09:25.207621+00:00",
+    "script_sha256": "2c4441abce92c7a82a202644d1f940cc3c5a90da90c0956d4dd8dacab9214d60",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.471425175000036,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdT2",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdT2",
+      "research/psz-20270105/path-diversity/analysis.py",
+      "../pdT2/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "unique source files 97 point scores 896\ndev nominal 0 0.27299 0.06982 1.06005 1.13765 1\ndev nominal 1 0.1618 0.33641 1.05108 1.18197 1\nvalid nominal 2 0.22439 0.45847 1.09429 1.1789 1\nvalid nominal 3 0.34504 0.46318 1.12181 1.23549 1\nlevel nominal 0 0.22245 0.14057 1.1433 1.20103 1\nlevel half 0 0.22324 0.64948 1.27149 1.37382 0\nlevel scaled 0 0.22245 0.14057 1.1433 1.20103 1\nlevel nominal 1 0.16996 0.14392 1.08298 1.12181 1\nlevel half 1 0.2204 0.34912 1.18426 1.28642 0\nlevel scaled 1 0.16996 0.14392 1.08298 1.12181 1\nmeans dev nominal 2.655456952750683 7.643734346878537\nmeans valid nominal 2.4120093658566475 5.531940414458732\nmeans level nominal 2.5477195531129837 7.574053399360948\nmeans level half 2.3832596465945244 7.462835601165523\nmeans level scaled 2.5477195531129837 7.574053399360948\n",
+    "artifacts": [
+      "results/pdT2/fitted.csv",
+      "results/pdT2/means.csv",
+      "results/pdT2/paired.csv",
+      "results/pdT2/probes.csv",
+      "results/pdT2/reverb.csv",
+      "results/pdT2/speakers.csv"
+    ],
+    "raw_hashes": {
+      "fitted.csv": "4144ebb7d41514c7faef78f3aef26cea324053ed8d18778d3e865a99b64d6ffb",
+      "means.csv": "5f3508570eb1156b9c0cfff6e56ed281d6ed7780a984ff78eaf29b89bccdacc6",
+      "paired.csv": "233710a7d16ca6e8401732b8e2a92d805fb3a924cce180cf00e13b60a2a15344",
+      "probes.csv": "981927e6456e8380440b2fb76715d3545eaddb3901ac8a965446fbc89a04fcbf",
+      "reverb.csv": "fcb3707152f52e96eaa7702ccdb9ecb3bf4f12d503225a988def8b8326626e1d",
+      "speakers.csv": "82f06868b18077f3b994fdd1e6763c326c0db5704d6acbcfb3e3f13efd7c60bb"
+    }
+  },
+  {
+    "git_head": "71b1f096fab2acec1f1aeebb6751560fe5c64807",
+    "git_status": "?? research/psz-20270105/path-diversity/",
+    "started_at_utc": "2026-12-16T15:10:29.144046+00:00",
+    "script_sha256": "c310c946e3179086de7dda5ee659a5b46f8f548d23c86a48eeb38396926b58fe",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.1721342810000124,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "pdP",
+    "command": [
+      "python3",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../pdP",
+      "research/psz-20270105/path-diversity/charts.py",
+      "../pdP/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "",
+    "artifacts": [
+      "results/pdP/budget.png",
+      "results/pdP/level.png",
+      "results/pdP/paths.png",
+      "results/pdP/quality.png",
+      "results/pdP/reverb.png"
+    ],
+    "raw_hashes": {
+      "budget.png": "f88049d694722f1d4b51ee57d28fefa84f46549ec4cadab76ff230dc8fe82d5e",
+      "level.png": "f01dafd35d00a134e5d277754cafcfde0aa6401a15ecf32d92a750dd3e14da67",
+      "paths.png": "9a47d6456e3e829a7e86f7a0ae4932fe61156470184981a54f2e832743827682",
+      "quality.png": "e6f93a8e29f3ab4c3e385421eca79518cfacbc936f7a011d1b9354199927c7ac",
+      "reverb.png": "b33dc5e4efaef8121d5999e2480aa979b94d56e68ccc64273af74b8fbb599732"
+    }
+  }
+]
