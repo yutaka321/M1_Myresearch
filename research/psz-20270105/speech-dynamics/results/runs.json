@@ -1,0 +1,792 @@
+[
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:03:12.686428+00:00",
+    "script_sha256": "836b8084a4ab78fc6e4928eb453af8231e4976e14dea00f3768e40838a54db92",
+    "python": "3.12.14",
+    "elapsed_seconds": 16.022873000998516,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdD",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdD",
+      "research/psz-20270105/speech-dynamics/vss.py",
+      "../sdD/data",
+      "../speech-fsdd",
+      "main"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down base complete\n0 20 down low complete\n0 20 down memory complete\n0 21 down base complete\n0 21 down low complete\n0 21 down memory complete\n1 20 down base complete\n1 20 down low complete\n1 20 down memory complete\n1 21 down base complete\n1 21 down low complete\n1 21 down memory complete\n",
+    "artifacts": [
+      "results/sdD/blocks.csv.gz",
+      "results/sdD/points.csv",
+      "results/sdD/sources.csv",
+      "results/sdD/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "fd78ffa36f55f9450df12c392f3e67976adede32298884cd593d24582f3073da",
+      "points.csv": "ec221f4d695284bbd7500edf829fe5eed716fbe8a842f160597a17a86e7b53a7",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "6bf24ea9d362d7de1e3d8a8ee19e960dc093333a2f7e2198dd0b323d0c446be7"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:03:34.698945+00:00",
+    "script_sha256": "836b8084a4ab78fc6e4928eb453af8231e4976e14dea00f3768e40838a54db92",
+    "python": "3.12.14",
+    "elapsed_seconds": 46.777019712000765,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdO",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdO",
+      "research/psz-20270105/speech-dynamics/vss.py",
+      "../sdO/data",
+      "../speech-fsdd",
+      "other"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "archived baseline 0.0 0.0\n0 20 steady base complete\n0 20 steady low complete\n0 20 steady memory complete\n0 20 up base complete\n0 20 up low complete\n0 20 up memory complete\n0 20 late base complete\n0 20 late low complete\n0 20 late memory complete\n0 21 steady base complete\n0 21 steady low complete\n0 21 steady memory complete\n0 21 up base complete\n0 21 up low complete\n0 21 up memory complete\n0 21 late base complete\n0 21 late low complete\n0 21 late memory complete\n1 20 steady base complete\n1 20 steady low complete\n1 20 steady memory complete\n1 20 up base complete\n1 20 up low complete\n1 20 up memory complete\n1 20 late base complete\n1 20 late low complete\n1 20 late memory complete\n1 21 steady base complete\n1 21 steady low complete\n1 21 steady memory complete\n1 21 up base complete\n1 21 up low complete\n1 21 up memory complete\n1 21 late base complete\n1 21 late low complete\n1 21 late memory complete\n",
+    "artifacts": [
+      "results/sdO/blocks.csv.gz",
+      "results/sdO/points.csv",
+      "results/sdO/sources.csv",
+      "results/sdO/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "bc1af112e5b4eaee16171faf68e8f98a7ce061de1545331e582272510ff2f536",
+      "points.csv": "3c9d0cb1b449beebd3e7c78c5ba5eb25c6d8c304a465c7a97bc73f74dbfaaf9b",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "0212dc3b883eef7b54686094374465cae149eff9caf634d4f608707f25aef43c"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:02:44.201372+00:00",
+    "script_sha256": "d4827d3cdbf0a3b9babb04f6ba32888b38bb3c17e7d169add25fdc8c1620fb39",
+    "python": "3.12.14",
+    "elapsed_seconds": 7.4341603210014,
+    "timeout_seconds": 420.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "sdZ20",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdZ20",
+      "research/psz-20270105/speech-dynamics/reference.py",
+      "../sdZ20/data",
+      "../speech-fsdd",
+      "2",
+      "20"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": false,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/speech-dynamics/reference.py\", line 116, in <module>\n    main(Path(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]))\n  File \"research/psz-20270105/speech-dynamics/reference.py\", line 103, in main\n    p,r,b=summarize(x,meta,*run(x,mode))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/psz-20270105/speech-dynamics/common.py\", line 54, in summarize\n    valid=[t[loc+\"_target\"]>row[\"all_target\"]*1e-4 and t[loc+\"_ac\"] is not None\n           ~^^^^^^^^^^^^^^^\nKeyError: 'control_target'\n",
+    "stdout": "ideal 19 seconds 0.74\nideal 59 seconds 2.26\nideal 79 seconds 2.97\nideal 119 seconds 4.53\n",
+    "artifacts": [],
+    "difference": "Missing control_target and related block metrics. Fixed for sdZ2a.",
+    "raw_hashes": {
+      "sources.csv": "61516c0fcc8ce69c4076fa28702c2944224d6f84c6ffce28fd4e13a9fb34ba20"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:03:20.566834+00:00",
+    "script_sha256": "a8e75b89893edef429fd9d4a0d7797a7c6b0df3ca3133ee03519b9679e20cda8",
+    "python": "3.12.14",
+    "elapsed_seconds": 106.85524555900338,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdZ2a",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdZ2a",
+      "research/psz-20270105/speech-dynamics/reference.py",
+      "../sdZ2a/data",
+      "../speech-fsdd",
+      "2",
+      "20"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "ideal 19 seconds 0.77\nideal 59 seconds 2.47\nideal 79 seconds 3.34\nideal 119 seconds 4.98\nrls 19 seconds 14.47\nrls 59 seconds 44.98\nrls 79 seconds 59.68\nrls 119 seconds 96.99\n",
+    "artifacts": [
+      "results/sdZ2a/blocks.csv.gz",
+      "results/sdZ2a/points.csv",
+      "results/sdZ2a/sources.csv",
+      "results/sdZ2a/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "d0e5f4b854a25839410c5e371ece2affacbcca38af1022213e47a96810b76f8a",
+      "points.csv": "e2cf0d26c653b776c841167c2ceba89d8ce133e61e8553607907b02eda46f12a",
+      "sources.csv": "61516c0fcc8ce69c4076fa28702c2944224d6f84c6ffce28fd4e13a9fb34ba20",
+      "summary.csv": "e2b370bdbec08594efa88131b5eae74424db93e1e5014b45c3efb9aeb361345e"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:04:22.098119+00:00",
+    "script_sha256": "a8e75b89893edef429fd9d4a0d7797a7c6b0df3ca3133ee03519b9679e20cda8",
+    "python": "3.12.14",
+    "elapsed_seconds": 102.72581520600215,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdZ2b",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdZ2b",
+      "research/psz-20270105/speech-dynamics/reference.py",
+      "../sdZ2b/data",
+      "../speech-fsdd",
+      "2",
+      "21"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "ideal 19 seconds 0.81\nideal 59 seconds 2.52\nideal 79 seconds 3.3\nideal 119 seconds 5.21\nrls 19 seconds 18.72\nrls 59 seconds 51.62\nrls 79 seconds 66.18\nrls 119 seconds 93.22\n",
+    "artifacts": [
+      "results/sdZ2b/blocks.csv.gz",
+      "results/sdZ2b/points.csv",
+      "results/sdZ2b/sources.csv",
+      "results/sdZ2b/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "62114a5da51af1a403023cb5fae35c4cbe7a4ed47915da078d80227b585bd8df",
+      "points.csv": "3c8990170ffc5ff5060ae1aaf484a65aecd1094a9ae0d04102b5cae14a0db1f2",
+      "sources.csv": "6a92412bcc5e6a2593d5a298dc4f9cb2bbd77529472ecd5f150bc78c7e1b272d",
+      "summary.csv": "6d2f5eeb3ff3227076f9a707b1992837b94085334456e4a6c060c2ff8e3fe9f6"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:06:04.977597+00:00",
+    "script_sha256": "a8e75b89893edef429fd9d4a0d7797a7c6b0df3ca3133ee03519b9679e20cda8",
+    "python": "3.12.14",
+    "elapsed_seconds": 105.97610229000202,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdZ3a",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdZ3a",
+      "research/psz-20270105/speech-dynamics/reference.py",
+      "../sdZ3a/data",
+      "../speech-fsdd",
+      "3",
+      "20"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "ideal 19 seconds 0.74\nideal 59 seconds 2.22\nideal 79 seconds 2.96\nideal 119 seconds 4.45\nrls 19 seconds 14.65\nrls 59 seconds 45.88\nrls 79 seconds 61.45\nrls 119 seconds 96.48\n",
+    "artifacts": [
+      "results/sdZ3a/blocks.csv.gz",
+      "results/sdZ3a/points.csv",
+      "results/sdZ3a/sources.csv",
+      "results/sdZ3a/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "1939b97e732a813282cf1b04499eba5d8b9fbbf1244322fad59e00065c612dbb",
+      "points.csv": "1e28c8aa82c07ea67ada9d4e645d7eff43d00365a302f1af337ec361102f2018",
+      "sources.csv": "b43843065d3aa0b053d4576eeaa492bd77041f32dd5e67ca3b139122a233c11a",
+      "summary.csv": "2afeb7bbd607a42bf9542e7b30bf407488feda0f61b84244a7d00b1d6830cc0b"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:07:51.115660+00:00",
+    "script_sha256": "a8e75b89893edef429fd9d4a0d7797a7c6b0df3ca3133ee03519b9679e20cda8",
+    "python": "3.12.14",
+    "elapsed_seconds": 96.20117207699877,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdZ3b",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdZ3b",
+      "research/psz-20270105/speech-dynamics/reference.py",
+      "../sdZ3b/data",
+      "../speech-fsdd",
+      "3",
+      "21"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "ideal 19 seconds 1.29\nideal 59 seconds 3.92\nideal 79 seconds 5.08\nideal 119 seconds 7.53\nrls 19 seconds 14.35\nrls 59 seconds 41.96\nrls 79 seconds 56.15\nrls 119 seconds 83.12\n",
+    "artifacts": [
+      "results/sdZ3b/blocks.csv.gz",
+      "results/sdZ3b/points.csv",
+      "results/sdZ3b/sources.csv",
+      "results/sdZ3b/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "8387491ebb911d43d2b6b015bc9513a70b294b25ef6967c0a041b13bb75aeb52",
+      "points.csv": "d90d7f3f2a18b5b8707284864ed08acedb880ac7a4cc13f208d1151783543ea7",
+      "sources.csv": "0a7639230807c7e176bbd86fc6d9b4be99483008b83d11075f437f81a0690767",
+      "summary.csv": "37e29e16085ba061555d69f1c6f0b719fc7809490fd9ef8cfc1b4516cba8caa5"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:06:50.934696+00:00",
+    "script_sha256": "2f5a30e62721a41d92ff5f1cd9ec9f67b51d2eca5b69ae393c2a162056fa4dfd",
+    "python": "3.12.14",
+    "elapsed_seconds": 18.91815134299759,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdE",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdE",
+      "research/psz-20270105/speech-dynamics/augmented.py",
+      "../sdE/data",
+      "../speech-fsdd",
+      "main"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down energy complete\n0 20 down hold complete\n0 20 down both complete\n0 21 down energy complete\n0 21 down hold complete\n0 21 down both complete\n1 20 down energy complete\n1 20 down hold complete\n1 20 down both complete\n1 21 down energy complete\n1 21 down hold complete\n1 21 down both complete\n",
+    "artifacts": [
+      "results/sdE/blocks.csv.gz",
+      "results/sdE/points.csv",
+      "results/sdE/sources.csv",
+      "results/sdE/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "403237c772038dcfcf70c0d46d6f4a31ec7b16f7f32a55389ac57dfd11b9a9a3",
+      "points.csv": "93c35ff402c19fff0bf66784f3787a600772bf311339386d9349dd4e90f9875f",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "9b56834edeb759a0566b7f4e03d4b9c7ff3b9541a26acb0556bf0acb4f42e901"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:07:33.426847+00:00",
+    "script_sha256": "2f5a30e62721a41d92ff5f1cd9ec9f67b51d2eca5b69ae393c2a162056fa4dfd",
+    "python": "3.12.14",
+    "elapsed_seconds": 29.136720194997906,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdOther",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdOther",
+      "research/psz-20270105/speech-dynamics/augmented.py",
+      "../sdOther/data",
+      "../speech-fsdd",
+      "other",
+      "both"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 steady both complete\n0 20 up both complete\n0 20 late both complete\n0 21 steady both complete\n0 21 up both complete\n0 21 late both complete\n1 20 steady both complete\n1 20 up both complete\n1 20 late both complete\n1 21 steady both complete\n1 21 up both complete\n1 21 late both complete\n",
+    "artifacts": [
+      "results/sdOther/blocks.csv.gz",
+      "results/sdOther/points.csv",
+      "results/sdOther/sources.csv",
+      "results/sdOther/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "2d661316b35dbac42a63052cf70a85c1fd445cbc087edc80385841f08e4ef67d",
+      "points.csv": "b397df7032da16ebe1089cb04823a72158cdb92e78990b2259da5a0249dd5820",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "024cd3b1e639dd4bec46e983e9e9c22ccaf6544766350d30dd8ee99f57164edb"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:07:32.782355+00:00",
+    "script_sha256": "2f5a30e62721a41d92ff5f1cd9ec9f67b51d2eca5b69ae393c2a162056fa4dfd",
+    "python": "3.12.14",
+    "elapsed_seconds": 12.718336122001347,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdEV",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdEV",
+      "research/psz-20270105/speech-dynamics/augmented.py",
+      "../sdEV/data",
+      "../speech-fsdd",
+      "valid",
+      "both"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "2 20 down both complete\n2 21 down both complete\n3 20 down both complete\n3 21 down both complete\n",
+    "artifacts": [
+      "results/sdEV/blocks.csv.gz",
+      "results/sdEV/points.csv",
+      "results/sdEV/sources.csv",
+      "results/sdEV/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "dc2807a0b7f80e0de9ee8b2716a782ba985d4962ef94ce4f4765551aa360d286",
+      "points.csv": "bfd4f77b58f07829220d66e6bd4dacaff5a6915535a934584e09279044ffbc95",
+      "sources.csv": "bd90805e7d3d93db29ba0a9f4be40ea801ecdf2f4646e698495862a5e36e9457",
+      "summary.csv": "c1deb180dc0456448db1cea7b79163ebe8d5fdaba8562815018d8fdef70271c2"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:07:45.733253+00:00",
+    "script_sha256": "836b8084a4ab78fc6e4928eb453af8231e4976e14dea00f3768e40838a54db92",
+    "python": "3.12.14",
+    "elapsed_seconds": 22.186196978000225,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdV",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdV",
+      "research/psz-20270105/speech-dynamics/vss.py",
+      "../sdV/data",
+      "../speech-fsdd",
+      "valid"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "2 20 down base complete\n2 20 down low complete\n2 20 down memory complete\n2 21 down base complete\n2 21 down low complete\n2 21 down memory complete\n3 20 down base complete\n3 20 down low complete\n3 20 down memory complete\n3 21 down base complete\n3 21 down low complete\n3 21 down memory complete\n",
+    "artifacts": [
+      "results/sdV/blocks.csv.gz",
+      "results/sdV/points.csv",
+      "results/sdV/sources.csv",
+      "results/sdV/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "4d954eee450249b7995fc05bfc692a75721979023f50cc364dd134858f0bde3e",
+      "points.csv": "e60388cd1e722eaeb669235d17db0719bb46b76375287493116e688dcd19dac2",
+      "sources.csv": "bd90805e7d3d93db29ba0a9f4be40ea801ecdf2f4646e698495862a5e36e9457",
+      "summary.csv": "3711bbf1be7a056458d62a5b58a5c071fd123858fc4cbe6eb27a0aada821a5fd"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:08:08.175933+00:00",
+    "script_sha256": "836b8084a4ab78fc6e4928eb453af8231e4976e14dea00f3768e40838a54db92",
+    "python": "3.12.14",
+    "elapsed_seconds": 6.482615181001165,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdR",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdR",
+      "research/psz-20270105/speech-dynamics/vss.py",
+      "../sdR/data",
+      "../speech-fsdd",
+      "repeat"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down base complete\n0 20 down low complete\n0 20 down memory complete\n",
+    "artifacts": [],
+    "raw_hashes": {
+      "blocks.csv": "f80c88b55cdda047c177897d3d4873c2ab67317db12447c8c9afda34238f5069",
+      "points.csv": "8012124d821d4749ccbd04872c3ae4d1da0632b5c4dd295d771d3e35f10a9e73",
+      "sources.csv": "10ebcf7c325ff69e92578fdf0232d2b32c568a22b1ebf09d53d3fd19f2b26c1d",
+      "summary.csv": "b94b05e7951567f9cbf32e9dff35774c6dad905236244090beceeb05619b1fea"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:08:14.930805+00:00",
+    "script_sha256": "2f5a30e62721a41d92ff5f1cd9ec9f67b51d2eca5b69ae393c2a162056fa4dfd",
+    "python": "3.12.14",
+    "elapsed_seconds": 4.126941672002431,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdER",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdER",
+      "research/psz-20270105/speech-dynamics/augmented.py",
+      "../sdER/data",
+      "../speech-fsdd",
+      "repeat",
+      "both"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down both complete\n",
+    "artifacts": [],
+    "raw_hashes": {
+      "blocks.csv": "0ccb667c4ebeb55e5c5d5f1cb08dcc9c6e80dc5a02dda9825e14f3056962eec3",
+      "points.csv": "4de7bddee359b8163dda53b1c2493ba914ffd282c499c328f9a3273594e5d80a",
+      "sources.csv": "10ebcf7c325ff69e92578fdf0232d2b32c568a22b1ebf09d53d3fd19f2b26c1d",
+      "summary.csv": "b0c0ce97bf3ccdd43b41a26179982819fbdaecbd40ef77336aebd9071509c49e"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:08:35.357854+00:00",
+    "script_sha256": "44298f74a4179492932f228edc90185214751343380a8ba8cfa16a4f2b69582b",
+    "python": "3.12.14",
+    "elapsed_seconds": 16.822898793001514,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdF",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdF",
+      "research/psz-20270105/speech-dynamics/diagnosis.py",
+      "../sdF/data",
+      "../speech-fsdd"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "2 20 frozen complete\n2 20 base complete\n2 20 both complete\n2 21 frozen complete\n2 21 base complete\n2 21 both complete\n3 20 frozen complete\n3 20 base complete\n3 20 both complete\n3 21 frozen complete\n3 21 base complete\n3 21 both complete\n",
+    "artifacts": [
+      "results/sdF/bands.csv",
+      "results/sdF/blocks.csv.gz",
+      "results/sdF/points.csv",
+      "results/sdF/sources.csv",
+      "results/sdF/summary.csv"
+    ],
+    "raw_hashes": {
+      "bands.csv": "f8b3b8a1cf5d06cd585245e3a4896dcba597fd1ebbd767edec387d42b7257530",
+      "blocks.csv": "8958a1ac5a54953145083513abc5ca072d109db6b32a0e8745198fafc7314729",
+      "points.csv": "230b4f69558e185e99eef2c10cd3391ec827321508bcee1d9b127a8bc81e72b0",
+      "sources.csv": "bd90805e7d3d93db29ba0a9f4be40ea801ecdf2f4646e698495862a5e36e9457",
+      "summary.csv": "25d2f744e80414baedd9207f2aabf6ec49ce4b5bba2a4d5c0bc39f840f7b4627"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:09:35.107917+00:00",
+    "script_sha256": "ea7d377c796a0eaf4f3f751d452dbfa02fabdf4e7149767594223f60e236035b",
+    "python": "3.12.14",
+    "elapsed_seconds": 19.683313767000072,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdB",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdB",
+      "research/psz-20270105/speech-dynamics/budget.py",
+      "../sdB/data",
+      "../speech-fsdd"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down budget complete\n0 20 quiet base complete\n0 20 quiet both complete\n0 20 quiet budget complete\n0 21 down budget complete\n0 21 quiet base complete\n0 21 quiet both complete\n0 21 quiet budget complete\n1 20 down budget complete\n1 20 quiet base complete\n1 20 quiet both complete\n1 20 quiet budget complete\n1 21 down budget complete\n1 21 quiet base complete\n1 21 quiet both complete\n1 21 quiet budget complete\n",
+    "artifacts": [
+      "results/sdB/blocks.csv.gz",
+      "results/sdB/points.csv",
+      "results/sdB/sources.csv",
+      "results/sdB/summary.csv"
+    ],
+    "raw_hashes": {
+      "blocks.csv": "7a3faedf991888eab9420f94caf2c8aa603abf02256b034c12fa8b2c8df77851",
+      "points.csv": "b8faea500ecf03a5f4c5be11c6506d8cf97675b87e4ef1392f6675a2c89f4818",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "ac0177c114f2dac2ee3d87a15e65be87aebef11f7c68f3b82ce465397d7bc726"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:10:27.787115+00:00",
+    "script_sha256": "efeeaceba1cbe02b76e98048e9e0d4046b629b898ecc3ac1a50c2404721b55b7",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.7223571550021006,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdT",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdT",
+      "research/psz-20270105/speech-dynamics/summary_metrics.py",
+      "../sdT/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "unique raw recordings 71 intersection with archived trials 0\nidentical except timing points 64\nidentical except timing summary 8\nidentical except timing blocks 480\npoint assessments 1856 clip count 0\nd1 160 9.486769009248164e-20\nd2 160 2.168404344971009e-17\ngap 12480 -8.82583502163019e-18\ncheck 960 3.469446951953614e-18\nmax_emit 13920 0.15275616504225079\nl1 13920 0.8973050941613333\npeak 13920 0.5749582958177065\nminimum denominator 0.4659981308050254\nrelative path errors at end [17.22461007490047, 1.6130332116380441, 24.506131640671242, 13.68337626665983]\nboth 2880 legacy increases 5 new increases 0\nbudget 960 legacy increases 35 new increases 41\nmin balance -5.421010862427522e-20 limited 139\nquiet limited 127 increases 41\ndown limited 12 increases 0\n",
+    "artifacts": [
+      "results/sdT/bands.csv",
+      "results/sdT/means.csv",
+      "results/sdT/paired_vs_base.csv",
+      "results/sdT/speakers.csv"
+    ],
+    "raw_hashes": {
+      "bands.csv": "78a0e5833cfbfd67777c40144a70c60557c92ddf2d7df9c700f6f5c285152fea",
+      "means.csv": "9e4b52f00b9f18c5a947d6b30887b1765e21853160eec2d115f445bcc76a601a",
+      "paired_vs_base.csv": "db102d195a04efbca664ac7da0547eef65ee98bb2c3fa284592941de03d60ee8",
+      "speakers.csv": "d9be1353894d576c0b8dfde5d10907e6c4d122074c3a93bd62c8e3894d447230"
+    }
+  },
+  {
+    "git_head": "83a8f77e0b0caeecbc1b33e5b61cb14423d4247b",
+    "git_status": "?? research/psz-20270105/speech-dynamics/",
+    "started_at_utc": "2026-12-16T21:11:35.504988+00:00",
+    "script_sha256": "9dc313fcb3d6b4deed49f2b1c6e88dcfbe6cafd9e29af436d2ad7e3e17e33c52",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.224979892002011,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "sdP",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../sdP",
+      "research/psz-20270105/speech-dynamics/charts.py",
+      "../sdP/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "",
+    "artifacts": [
+      "results/sdP/budget.png",
+      "results/sdP/contrast.png",
+      "results/sdP/limits.png",
+      "results/sdP/paired.png",
+      "results/sdP/transients.png"
+    ],
+    "raw_hashes": {
+      "budget.png": "ddfa0649b2db2908300217047234371c44231015602447dfd79a094e355a6648",
+      "contrast.png": "01e0ab44839db7ce3409c4c2c29d5646f40c390db87ef960b9fca407b58f4a16",
+      "limits.png": "56ec13dc3bea5b2619c0c0f03985864397dceb451a1e2b44a5c8a8cad2ae906d",
+      "paired.png": "d81a689f65d58eb68a76c499296188f9c1f0f6fcc721bbfc7e3c0a7bd3a55613",
+      "transients.png": "72808e0b23445e0885ceb379eb1f0394f9c533aa3a62a36ea2a45a886f8a5ab5"
+    }
+  }
+]
