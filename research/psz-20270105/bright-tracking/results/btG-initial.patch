@@ -1,0 +1,6 @@
+--- guarded.py
++++ guarded.py
+@@ -1,0 +2 @@
++from bright import np,sys,Path,B,N,G,upper
+@@ -3 +3,0 @@
+-from bright import np,sys,Path,B,N,G,upper

@@ -1,0 +1,683 @@
+[
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:06:16.120912+00:00",
+    "script_sha256": "06e47f35db0d87daeecf847dbae497abbf5056ef163148321f390a6293c113e1",
+    "python": "3.12.14",
+    "elapsed_seconds": 5.732669709999755,
+    "timeout_seconds": 420.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "btD",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btD",
+      "research/psz-20270105/bright-tracking/experiment.py",
+      "../btD/data",
+      "../speech-fsdd",
+      "dev"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/bright-tracking/experiment.py\", line 53, in <module>\n    run(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3],sys.argv[4:] or [\"radial\",\"tap\"])\n  File \"research/psz-20270105/bright-tracking/experiment.py\", line 27, in run\n    rec,b,sec=simulate(x,m,None if m==\"base\" else shadow,correction)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/psz-20270105/bright-tracking/bright.py\", line 157, in simulate\n    v=decompose(y[:,idx],s[:,idx])\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/psz-20270105/bright-tracking/bright.py\", line 68, in decompose\n    assert ident<1.e-8\n           ^^^^^^^^^^^\nAssertionError\n",
+    "stdout": "0 20 down base ok\n0 20 down double ok\n0 20 down radial ok\n",
+    "artifacts": [],
+    "bright_sha256": "f37b66b25ad77369a11baaaa65abae6e5b1d3498bf46afbbb45f07ad8f957c64",
+    "raw_hashes": {}
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:06:55.370262+00:00",
+    "script_sha256": "06e47f35db0d87daeecf847dbae497abbf5056ef163148321f390a6293c113e1",
+    "python": "3.12.14",
+    "elapsed_seconds": 20.374371295001765,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btD2",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btD2",
+      "research/psz-20270105/bright-tracking/experiment.py",
+      "../btD2/data",
+      "../speech-fsdd",
+      "dev"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down base ok\n0 20 down double ok\n0 20 down radial ok\nratio audit tap held 13 1.3058797478176167e-16 5.684100153093626e-10 5.960464477539063e-08 1.6977546536581632e-16\n0 20 down tap ok\n0 21 down base ok\n0 21 down double ok\n0 21 down radial ok\n0 21 down tap ok\n1 20 down base ok\n1 20 down double ok\n1 20 down radial ok\n1 20 down tap ok\n1 21 down base ok\n1 21 down double ok\n1 21 down radial ok\n1 21 down tap ok\narchived max error 3.552713678800501e-15\n",
+    "artifacts": [
+      "results/btD2/blocks.csv.gz",
+      "results/btD2/points.csv",
+      "results/btD2/sources.csv",
+      "results/btD2/summary.csv"
+    ],
+    "bright_sha256": "0c0013dd813a30118c2965eb8639b47796840f502bdc94fb6a4f8348909953c4",
+    "raw_hashes": {
+      "blocks.csv": "f2a233d93d8f61a62bcc89dfbf9ae84e52f02a019f927ed35314b19552822221",
+      "points.csv": "c6e766fdcde7f4f2a959e02bd1d3c93c33029f6b7e697d25c022589f0211b0d1",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "9d03fdb1132ecdc85c3270b1189b00a70515aeb5b9603814561fe7d10c9204e4"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:10:28.792142+00:00",
+    "script_sha256": "80c3fba1d2c0e85ec18f6f13e5b181d2ecbbdbe1f96cd662afa9e93c06e8fd58",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.6223809369985247,
+    "timeout_seconds": 420.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "btG",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btG",
+      "research/psz-20270105/bright-tracking/guarded.py",
+      "../btG/data",
+      "../speech-fsdd",
+      "dev"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": false,
+    "stderr": "Traceback (most recent call last):\n  File \"research/psz-20270105/bright-tracking/guarded.py\", line 3, in <module>\n    from experiment import run\nImportError: cannot import name 'run' from 'experiment' (research/psz-20270105/power-step/experiment.py)\n",
+    "stdout": "",
+    "artifacts": [],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {}
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:10:47.133954+00:00",
+    "script_sha256": "222be2c590b313f11dd893de16a6fbf0d941df7a211d5ec19c8b9dc4ad6a7ce4",
+    "python": "3.12.14",
+    "elapsed_seconds": 27.601265650999267,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btG2",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btG2",
+      "research/psz-20270105/bright-tracking/guarded.py",
+      "../btG2/data",
+      "../speech-fsdd",
+      "dev"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down base ok\n0 20 down double ok\n0 20 down scale ok\n0 20 down source ok\n0 20 down pair ok\n0 21 down base ok\n0 21 down double ok\n0 21 down scale ok\n0 21 down source ok\n0 21 down pair ok\n1 20 down base ok\n1 20 down double ok\n1 20 down scale ok\n1 20 down source ok\n1 20 down pair ok\n1 21 down base ok\n1 21 down double ok\n1 21 down scale ok\n1 21 down source ok\n1 21 down pair ok\narchived max error 3.552713678800501e-15\n",
+    "artifacts": [
+      "results/btG2/blocks.csv.gz",
+      "results/btG2/points.csv",
+      "results/btG2/sources.csv",
+      "results/btG2/summary.csv"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "blocks.csv": "bfb8bce15e4099577a2c55b347c60ebca8fa71d8e6a1d2dec37129ae06693517",
+      "points.csv": "e4b94804cfe3170a78be463c41cb2b7bbeb1cf2f22de1f4304b00dae32954cc4",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "5b0a10126c260deb299e56851253e2d05f1595b8e7424660d5ca56a71f50ca03"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:11:47.212282+00:00",
+    "script_sha256": "222be2c590b313f11dd893de16a6fbf0d941df7a211d5ec19c8b9dc4ad6a7ce4",
+    "python": "3.12.14",
+    "elapsed_seconds": 8.74245245399652,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btR",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btR",
+      "research/psz-20270105/bright-tracking/guarded.py",
+      "../btR/data",
+      "../speech-fsdd",
+      "repeat"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down base ok\n0 20 down double ok\n0 20 down scale ok\n0 20 down source ok\n0 20 down pair ok\narchived max error 3.552713678800501e-15\n",
+    "artifacts": [],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "blocks.csv": "a5ac2dc2f36cfb79d20e83828881b3b1a0e0d9efb91bb5f5b95c1d97a52ab2f9",
+      "points.csv": "7d1cea29ae074467c35369a336462a42fa77521d7e839b65bd3e95481ed4ffed",
+      "sources.csv": "10ebcf7c325ff69e92578fdf0232d2b32c568a22b1ebf09d53d3fd19f2b26c1d",
+      "summary.csv": "d9414bb277ad0336c4fadb77e156411367da0ff19fdd7d953ff62a002b35069e"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:11:56.219836+00:00",
+    "script_sha256": "222be2c590b313f11dd893de16a6fbf0d941df7a211d5ec19c8b9dc4ad6a7ce4",
+    "python": "3.12.14",
+    "elapsed_seconds": 16.21517636999488,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btQ",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btQ",
+      "research/psz-20270105/bright-tracking/guarded.py",
+      "../btQ/data",
+      "../speech-fsdd",
+      "quiet",
+      "source"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 quiet base ok\n0 20 quiet double ok\n0 20 quiet source ok\n0 21 quiet base ok\n0 21 quiet double ok\n0 21 quiet source ok\n1 20 quiet base ok\n1 20 quiet double ok\n1 20 quiet source ok\n1 21 quiet base ok\n1 21 quiet double ok\n1 21 quiet source ok\narchived max error 3.552713678800501e-15\n",
+    "artifacts": [
+      "results/btQ/blocks.csv.gz",
+      "results/btQ/points.csv",
+      "results/btQ/sources.csv",
+      "results/btQ/summary.csv"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "blocks.csv": "5122a57f3171adc3ba769bb426c9456fe63d5c49102266eb2805aecd128e429c",
+      "points.csv": "10ca11498d94350515779aef3019f687beea7e4a84852fb11e146acba2167381",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "e27040ce9a0ba47f653f8a770859707ed2c19eadaa6adf98ae912deea5a2e409"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:12:12.586052+00:00",
+    "script_sha256": "222be2c590b313f11dd893de16a6fbf0d941df7a211d5ec19c8b9dc4ad6a7ce4",
+    "python": "3.12.14",
+    "elapsed_seconds": 15.112679407990072,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btV",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btV",
+      "research/psz-20270105/bright-tracking/guarded.py",
+      "../btV/data",
+      "../speech-fsdd",
+      "valid",
+      "source"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "2 20 down base ok\n2 20 down double ok\n2 20 down source ok\n2 21 down base ok\n2 21 down double ok\n2 21 down source ok\nratio audit base held 91 2.2088531772955864e-18 5.768973157695287e-10 1.4901161193847656e-08 1.4933581323055232e-16\n3 20 down base ok\nratio audit double held 91 2.2088531772955864e-18 5.768973157695287e-10 2.9802322387695312e-08 1.2906282920831436e-16\n3 20 down double ok\nratio audit source held 91 2.2088531772955864e-18 5.768973157695287e-10 2.9802322387695312e-08 2.356625836887454e-16\n3 20 down source ok\n3 21 down base ok\n3 21 down double ok\n3 21 down source ok\narchived max error 5.329070518200751e-15\n",
+    "artifacts": [
+      "results/btV/blocks.csv.gz",
+      "results/btV/points.csv",
+      "results/btV/sources.csv",
+      "results/btV/summary.csv"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "blocks.csv": "e71e12c01c7675a8035ed70b3541252a4cd61be8c35824e02b4fb3d9996c6d08",
+      "points.csv": "10cebd477ca951a17b8a2d1df2bed7e7f314fc83c9fd4a1eb79f23d56fe4b023",
+      "sources.csv": "bd90805e7d3d93db29ba0a9f4be40ea801ecdf2f4646e698495862a5e36e9457",
+      "summary.csv": "676ce09f1efdb4c54e7d407cff265fc05ed8f2034b3a63eea8d74cdccee53e58"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:12:27.834638+00:00",
+    "script_sha256": "222be2c590b313f11dd893de16a6fbf0d941df7a211d5ec19c8b9dc4ad6a7ce4",
+    "python": "3.12.14",
+    "elapsed_seconds": 28.401119140005903,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btI",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btI",
+      "research/psz-20270105/bright-tracking/guarded.py",
+      "../btI/data",
+      "../speech-fsdd",
+      "fresh",
+      "source"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "2 26 down base ok\n2 26 down double ok\n2 26 down source ok\n2 26 quiet base ok\n2 26 quiet double ok\n2 26 quiet source ok\n2 27 down base ok\n2 27 down double ok\n2 27 down source ok\n2 27 quiet base ok\n2 27 quiet double ok\n2 27 quiet source ok\n3 26 down base ok\n3 26 down double ok\n3 26 down source ok\n3 26 quiet base ok\n3 26 quiet double ok\n3 26 quiet source ok\n3 27 down base ok\n3 27 down double ok\n3 27 down source ok\n3 27 quiet base ok\n3 27 quiet double ok\n3 27 quiet source ok\narchived max error 3.552713678800501e-15\n",
+    "artifacts": [
+      "results/btI/blocks.csv.gz",
+      "results/btI/points.csv",
+      "results/btI/sources.csv",
+      "results/btI/summary.csv"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "blocks.csv": "8d81dd5cc06f11c349d0e0a3cc27ffc026739c1629604b23d7a95fa8b5fc62a0",
+      "points.csv": "abb58a0e3603858a6314e9d56b287d3265fcbf0416579d6f5d7fb3e277f3cacb",
+      "sources.csv": "d743d04cd1a1cbbf8e6963d443ed8f36cde311373bab721b7777c59ed13cfc7b",
+      "summary.csv": "47782304604bdac16a20bde132492b311a86b6396b952b320d287aa087ac814c"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:12:56.379793+00:00",
+    "script_sha256": "316bf29485e8ad17697c48ef6d874299609856c3a5345f4e0d4c77363be53205",
+    "python": "3.12.14",
+    "elapsed_seconds": 45.56332796999777,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btTime",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btTime",
+      "research/psz-20270105/bright-tracking/timing.py",
+      "../btTime/data",
+      "../speech-fsdd",
+      "source"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "btG2 0 20 down done\nbtG2 0 21 down done\nbtG2 1 20 down done\nbtG2 1 21 down done\nbtQ 0 20 quiet done\nbtQ 0 21 quiet done\nbtQ 1 20 quiet done\nbtQ 1 21 quiet done\nbtV 2 20 down done\nbtV 2 21 down done\nbtV 3 20 down done\nbtV 3 21 down done\nbtI 2 26 down done\nbtI 2 26 quiet done\nbtI 2 27 down done\nbtI 2 27 quiet done\nbtI 3 26 down done\nbtI 3 26 quiet done\nbtI 3 27 down done\nbtI 3 27 quiet done\n",
+    "artifacts": [
+      "results/btTime/summary.csv",
+      "results/btTime/timing.csv"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "summary.csv": "616b110f36eb68fd80234d09e800ddfbc093beb3d7642eb6c671abf041d13cf9",
+      "timing.csv": "a578987bc7580af5d0a505d43b09cf0a6351426c78f93fecc3aa7752f6d84441"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:13:46.314828+00:00",
+    "script_sha256": "9f06730d14a5237800b8c36e0d8b2ffb744e477dfddaa682c5626feccf2cb463",
+    "python": "3.12.14",
+    "elapsed_seconds": 20.222520138006075,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btEarly",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btEarly",
+      "research/psz-20270105/bright-tracking/ablate.py",
+      "../btEarly/data",
+      "../speech-fsdd",
+      "dev"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down base ok\n0 20 down double ok\n0 20 down early ok\n0 20 down late ok\n0 21 down base ok\n0 21 down double ok\n0 21 down early ok\n0 21 down late ok\n1 20 down base ok\n1 20 down double ok\n1 20 down early ok\n1 20 down late ok\n1 21 down base ok\n1 21 down double ok\n1 21 down early ok\n1 21 down late ok\narchived max error 3.552713678800501e-15\n",
+    "artifacts": [
+      "results/btEarly/blocks.csv.gz",
+      "results/btEarly/points.csv",
+      "results/btEarly/sources.csv",
+      "results/btEarly/summary.csv"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "blocks.csv": "5a643806f0f5524acbf53fd9fe9dc32454935241afe830710695ee6ecd67d39a",
+      "points.csv": "5dba095f758cadb1d725b1116b3ee0130152e05fd9ae9ef576cb1c2ca3e14bdd",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "f73debd0bbba85f17f5428bab41a8bb6872fa11ebcb1eaf885e36fd243b1bfdb"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:14:06.687004+00:00",
+    "script_sha256": "9f06730d14a5237800b8c36e0d8b2ffb744e477dfddaa682c5626feccf2cb463",
+    "python": "3.12.14",
+    "elapsed_seconds": 20.071642310998868,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btQuiet",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btQuiet",
+      "research/psz-20270105/bright-tracking/ablate.py",
+      "../btQuiet/data",
+      "../speech-fsdd",
+      "quiet"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 quiet base ok\n0 20 quiet double ok\n0 20 quiet early ok\n0 20 quiet late ok\n0 21 quiet base ok\n0 21 quiet double ok\n0 21 quiet early ok\n0 21 quiet late ok\n1 20 quiet base ok\n1 20 quiet double ok\n1 20 quiet early ok\n1 20 quiet late ok\n1 21 quiet base ok\n1 21 quiet double ok\n1 21 quiet early ok\n1 21 quiet late ok\narchived max error 3.552713678800501e-15\n",
+    "artifacts": [
+      "results/btQuiet/blocks.csv.gz",
+      "results/btQuiet/points.csv",
+      "results/btQuiet/sources.csv",
+      "results/btQuiet/summary.csv"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "blocks.csv": "985b18213428a75167e52201eb0f41ea87d17d9b6c0d654821ce702e542560ed",
+      "points.csv": "0375f326b35d4ff2f35eff5b3bd38cfdd4d8088805a0ef005c18158bb83216e8",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "9cde9f58a7d598ba5e0ef32a385341f17ffd9879847d9a2a556f05549645b4d2"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:14:26.896353+00:00",
+    "script_sha256": "231e9ab7a2c0fee4fdcc051befbaf38049d4524e0915668397ee59125ffba8ef",
+    "python": "3.12.14",
+    "elapsed_seconds": 0.03208661000826396,
+    "timeout_seconds": 420.0,
+    "exit_code": 1,
+    "status": "failure",
+    "id": "btT",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btT",
+      "research/psz-20270105/bright-tracking/report.py",
+      "../btT/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": false,
+    "stderr": "  File \"research/psz-20270105/bright-tracking/report.py\", line 169\n    and v for r,v in zip(after,ok)))))\n                                     ^\nSyntaxError: unmatched ')'\n",
+    "stdout": "",
+    "artifacts": [],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {}
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:14:54.511790+00:00",
+    "script_sha256": "03f4e37f03f7ff6907a26afbf4343d472a6ba54b040c765640a98d85f7521701",
+    "python": "3.12.14",
+    "elapsed_seconds": 4.226950172000215,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btT2",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btT2",
+      "research/psz-20270105/bright-tracking/report.py",
+      "../btT2/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "points 1472 blocks 11040 clips 0\nmax audit diff 3.885780586188048e-16\nmax gain, l1, emit 1.967907486837903 2.0 0.2273527536760486\nmin balance -1.0299920638612292e-18\nindependent sources 34\nrepeated summary 10\nrepeated blocks 600\nrepeated points 80\n",
+    "artifacts": [
+      "results/btT2/detail.csv",
+      "results/btT2/loss.csv",
+      "results/btT2/means.csv",
+      "results/btT2/paired.csv",
+      "results/btT2/speakers.csv",
+      "results/btT2/times.csv",
+      "results/btT2/tracking.csv"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "detail.csv": "70547a4c5681d70b5b264ab3c98219231754fe0e847ee22bbb472871b89e9c95",
+      "loss.csv": "0e2e95709a14370282ee239642f75f0802c620c7f0587c1acf26ed3ae43f9dd7",
+      "means.csv": "859cfb7b965f29047a284c6a39c8a16670188686f28d850881abc3c566e58efe",
+      "paired.csv": "550696d69356f09be9bc563ec9d94368e21981a19d4d7c954ca69a9a982c038f",
+      "speakers.csv": "b57e6d23a42d14bdce54008586a24423174708f9c34068641c0a909f946a7ccb",
+      "times.csv": "7b7522c55955c1c929624be17d6a44e285a0245f913a98d9e27348f2d401c953",
+      "tracking.csv": "f99b86650914e9935b0b82555ce0bdd276108e2c2a1ff18f0cac4ee694e9f735"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:15:25.671981+00:00",
+    "script_sha256": "8889862f907cfb1a12474faf57ef503bcf75bbd9de1708ccde763fa6f8096eb3",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.4261324899998726,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btP",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btP",
+      "research/psz-20270105/bright-tracking/charts.py",
+      "../btP/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": false,
+    "stderr": "research/psz-20270105/bright-tracking/charts.py:33: UserWarning: Glyph 8311 (\\N{SUPERSCRIPT SEVEN}) missing from font(s) Noto Sans CJK JP.\n  fig.savefig(out/(name+\".png\"),dpi=145)\n",
+    "stdout": "",
+    "artifacts": [],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "error.png": "be6a7aba6b41f65673542caaaa0911393a2ebf761a0083b3b9bbddc622c6ac8c",
+      "onset.png": "3f7c67f7d7fbb724fff11b4adc9c9a9355b841fb136cab01b234695929f3511d",
+      "quality.png": "577771df4f1476746a6abf62daec67a01c3021faca0a4a0e06aba8b4996632ac",
+      "tracking.png": "3717c3ea86ff0e64c4f6406b44adc7372433388cc7914c4f90a7f120c335b21e"
+    }
+  },
+  {
+    "git_head": "c911df14e31acd94b4d5bce4190df98b1984ec96",
+    "git_status": "?? research/psz-20270105/bright-tracking/",
+    "started_at_utc": "2026-12-17T09:15:42.748701+00:00",
+    "script_sha256": "f10ac26b663751a837be0fa5c53d14c0e571885dfb65f3d9a8f8e1107cf1b2a2",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.533407986004022,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "btP2",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../btP2",
+      "research/psz-20270105/bright-tracking/charts.py",
+      "../btP2/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "",
+    "artifacts": [
+      "results/btP2/error.png",
+      "results/btP2/onset.png",
+      "results/btP2/quality.png",
+      "results/btP2/tracking.png"
+    ],
+    "bright_sha256": "18b7a569c4c449eba0625b48f4f5c5746b98a68f871d5b4aac25d4d0bd4ce495",
+    "raw_hashes": {
+      "error.png": "be6a7aba6b41f65673542caaaa0911393a2ebf761a0083b3b9bbddc622c6ac8c",
+      "onset.png": "3f7c67f7d7fbb724fff11b4adc9c9a9355b841fb136cab01b234695929f3511d",
+      "quality.png": "b3fd1a26c251f51f17c0a3d336d4b2154b4c5f427aa764b93846c1502d3e6af8",
+      "tracking.png": "3717c3ea86ff0e64c4f6406b44adc7372433388cc7914c4f90a7f120c335b21e"
+    }
+  }
+]

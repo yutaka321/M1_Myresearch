@@ -1,0 +1,8 @@
+--- bright.py
++++ bright.py
+@@ -25 +25 @@
+-def correct(mode,w,u,a,offset,frame,direct,cap,dark,target=None):
++def correct(mode,w,u,a,offset,frame,direct,cap,dark):
+@@ -124 +124 @@
+-            wn,un,t,which,pred,d0=correction(mode,pre,u,a,off,x[idx],direct,cap,dark,target)
++            wn,un,t,which,pred,d0=correction(mode,pre,u,a,off,x[idx],direct,cap,dark)

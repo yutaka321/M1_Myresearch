@@ -1,0 +1,5 @@
+--- report.py
++++ report.py
+@@ -169 +169 @@
+-                                           and v for r,v in zip(after,ok))))
++                                           and v for r,v in zip(after,ok)))))

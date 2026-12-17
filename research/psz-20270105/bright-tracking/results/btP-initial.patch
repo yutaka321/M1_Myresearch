@@ -1,0 +1,5 @@
+--- charts.py
++++ charts.py
+@@ -98 +98 @@
+-    ax.set_ylabel("AC（dB）" if mult==1 else "暗側の平均二乗（1,000 万倍で表示）")
++    ax.set_ylabel("AC（dB）" if mult==1 else "暗側の平均二乗 × 10⁷")
