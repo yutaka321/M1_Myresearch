@@ -1,0 +1,44 @@
+--- controller.py
++++ controller.py
+@@ -150,10 +150,7 @@
+     table=[]
+     record={key:(np.empty((2*M,T)),np.empty((M,T))) for key in ("control","held")}
+     st=perf_counter()
+-    variant=mode
+-    if variant in ("start","double","joint"):
+-        mode="line"
+-    eta=0. if mode=="base" else (.001 if variant in ("double","joint") else .0005)
++    eta=0. if mode=="base" else .0005
+     lams=parameters(x,"base" if mode=="base" else "memory")
+     balance=0.
+     elapsed=perf_counter()-st
+@@ -173,9 +170,6 @@
+         start=perf_counter()
+         lam=lams[i]
+         r=min(1.,np.mean(window**2)/(.01*P0)) if eta else 1.
+-        default_r=r
+-        if i==0 and variant in ("start","joint"):
+-            r=1.
+         off=b@past-target
+         if shadow is not None:
+             balance+=1.25*shadow[i]["output_power"]
+@@ -194,10 +188,6 @@
+         before=objective(w)
+         free=objective(w+d)
+         after=objective(wn)
+-        common=after-before
+-        if variant!=mode:
+-            common+=.5*(.0005-eta)*(power-u@u/N)
+-            common+=lam*(default_r-r)*np.sum((wn-w)*w)
+         exact=(wn@window.T).ravel()
+         err=max(abs(un-exact).max(),abs(power-exact@exact/N))
+         if pred is not None:
+@@ -215,7 +205,7 @@
+                  cap=cap if shadow is not None else None,balance=balance if shadow is not None else None,
+                  input_power=np.mean(x[idx]**2),norm2=np.sum(wn*wn),peak=peak,l1=l1,
+                  output_power=power,max_emit=abs(un).max(),before=before,free=free,after=after,
+-                 gap=gap,check=err,common=common,eta=eta)
++                 gap=gap,check=err)
+         for key,data,reference in (("control",out,goal),("held",held,held_goal)):
+             y,s=record[key]
+             y[:,idx]=data.reshape(2*M,N)

@@ -1,0 +1,8 @@
+test,attempts,no_intersection,max_violation
+cross,250,0,2.7755575615628914e-17
+outside,250,250,0.0
+constant,250,250,0.0
+grazing,250,0,1.448122892312989e-17
+ellipse,256,0,7.156941705943609e-12
+projected_line,48,,2.7755575615628914e-17
+projected_plane,48,,4.5102810375396984e-17

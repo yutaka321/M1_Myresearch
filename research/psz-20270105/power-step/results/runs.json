@@ -1,0 +1,618 @@
+[
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:06:40.768768+00:00",
+    "script_sha256": "f3f7239725e04faa7b2f444423d92c5dccf121a0a546280d719bb5f3368bbfd8",
+    "python": "3.12.14",
+    "elapsed_seconds": 24.243540718998702,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbD",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbD",
+      "research/psz-20270105/power-step/experiment.py",
+      "../cbD/data",
+      "../speech-fsdd",
+      "dev"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 quiet base complete\n0 20 quiet both complete\n0 20 quiet post complete\n0 20 quiet line complete\n0 20 quiet plane complete\n0 21 quiet base complete\n0 21 quiet both complete\n0 21 quiet post complete\n0 21 quiet line complete\n0 21 quiet plane complete\n1 20 quiet base complete\n1 20 quiet both complete\n1 20 quiet post complete\n1 20 quiet line complete\n1 20 quiet plane complete\n1 21 quiet base complete\n1 21 quiet both complete\n1 21 quiet post complete\n1 21 quiet line complete\n1 21 quiet plane complete\n",
+    "artifacts": [
+      "results/cbD/blocks.csv.gz",
+      "results/cbD/points.csv",
+      "results/cbD/sources.csv",
+      "results/cbD/summary.csv"
+    ],
+    "controller_sha256": "25410a81beb1c7f40abe1aab6f081d075f754e17709f0eba2addd7b2ffd6222e",
+    "difference": "Before optional modes, common objective and eta columns. See first-controller.patch.",
+    "raw_hashes": {
+      "blocks.csv": "1e6d87632a783600b834b607ddb98bb0b61a4ff414b42f8b46084d8e7409d8cf",
+      "points.csv": "a62dd034906d987788184ca7aff15520c29268b747c33a3032244b2eb865794d",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "e3eb0e4eee83c9063718a2228fb0458e5f6f49124044a2ad028a032a3a60cf67"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:07:17.632185+00:00",
+    "script_sha256": "f3f7239725e04faa7b2f444423d92c5dccf121a0a546280d719bb5f3368bbfd8",
+    "python": "3.12.14",
+    "elapsed_seconds": 23.941339625002,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbN",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbN",
+      "research/psz-20270105/power-step/experiment.py",
+      "../cbN/data",
+      "../speech-fsdd",
+      "normal"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down base complete\n0 20 down both complete\n0 20 down post complete\n0 20 down line complete\n0 20 down plane complete\n0 21 down base complete\n0 21 down both complete\n0 21 down post complete\n0 21 down line complete\n0 21 down plane complete\n1 20 down base complete\n1 20 down both complete\n1 20 down post complete\n1 20 down line complete\n1 20 down plane complete\n1 21 down base complete\n1 21 down both complete\n1 21 down post complete\n1 21 down line complete\n1 21 down plane complete\n",
+    "artifacts": [
+      "results/cbN/blocks.csv.gz",
+      "results/cbN/points.csv",
+      "results/cbN/sources.csv",
+      "results/cbN/summary.csv"
+    ],
+    "controller_sha256": "25410a81beb1c7f40abe1aab6f081d075f754e17709f0eba2addd7b2ffd6222e",
+    "difference": "Before optional modes, common objective and eta columns. See first-controller.patch.",
+    "raw_hashes": {
+      "blocks.csv": "3a11add5d12e0c76e733d5df200c6df07b5c52d53fb1e5dcb8c3e455c3a3aff8",
+      "points.csv": "637241ddfa93e5f76dcf57efa2fe8cee095b24dd186a3acebe3c10b74e0c4adf",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "0d8124b8988c7bf31069ee6a5e730d74af4e4fe0ead2571523a9f80fed059975"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:08:19.207694+00:00",
+    "script_sha256": "f3f7239725e04faa7b2f444423d92c5dccf121a0a546280d719bb5f3368bbfd8",
+    "python": "3.12.14",
+    "elapsed_seconds": 19.99061620899738,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbA",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbA",
+      "research/psz-20270105/power-step/experiment.py",
+      "../cbA/data",
+      "../speech-fsdd",
+      "dev",
+      "start",
+      "double",
+      "joint"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 quiet base complete\n0 20 quiet start complete\n0 20 quiet double complete\n0 20 quiet joint complete\n0 21 quiet base complete\n0 21 quiet start complete\n0 21 quiet double complete\n0 21 quiet joint complete\n1 20 quiet base complete\n1 20 quiet start complete\n1 20 quiet double complete\n1 20 quiet joint complete\n1 21 quiet base complete\n1 21 quiet start complete\n1 21 quiet double complete\n1 21 quiet joint complete\n",
+    "artifacts": [
+      "results/cbA/blocks.csv.gz",
+      "results/cbA/points.csv",
+      "results/cbA/sources.csv",
+      "results/cbA/summary.csv"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "blocks.csv": "81f300784acb689055cda548c92e5044e0e14922d46f9f0c3d42d7808b1b8070",
+      "points.csv": "dafef3bd07c68b7f3503e9114adf576dae15f9b8348a2dfb6ca345c7ff8cd998",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "8b8527801469a50cba51a612efdaa3ae55f70e3c402ae0d067434a1e14a14b3e"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:09:05.229159+00:00",
+    "script_sha256": "c3f7bfccfa14d53358ec3969cc0d764d2effae56a1d709b94d16b7aea87b606e",
+    "python": "3.12.14",
+    "elapsed_seconds": 15.161501561000478,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbTime",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbTime",
+      "research/psz-20270105/power-step/timing.py",
+      "../cbTime/data",
+      "../speech-fsdd",
+      "double"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 done\n0 21 done\n1 20 done\n1 21 done\n",
+    "artifacts": [
+      "results/cbTime/summary.csv",
+      "results/cbTime/timing.csv"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "summary.csv": "68f060a93264bb05c80c8f0ad5c86376420ccb07d894454c28246606c07c6d93",
+      "timing.csv": "0afd940cebf4e5eb8fd6a811c60509f9bc20d05f4dab2e785694f1a846c969c7"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:10:15.569684+00:00",
+    "script_sha256": "f3f7239725e04faa7b2f444423d92c5dccf121a0a546280d719bb5f3368bbfd8",
+    "python": "3.12.14",
+    "elapsed_seconds": 12.2514995370002,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbR",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbR",
+      "research/psz-20270105/power-step/experiment.py",
+      "../cbR/data",
+      "../speech-fsdd",
+      "repeat",
+      "both",
+      "post",
+      "line",
+      "plane",
+      "start",
+      "double",
+      "joint"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 quiet base complete\n0 20 quiet both complete\n0 20 quiet post complete\n0 20 quiet line complete\n0 20 quiet plane complete\n0 20 quiet start complete\n0 20 quiet double complete\n0 20 quiet joint complete\n",
+    "artifacts": [],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "blocks.csv": "61545ed5fb59b7b6c5519c0934c40438365b8151be7053e715405cfdb461ea7a",
+      "points.csv": "f729a028d78197a6a29fa1f5b45b5f5ad1cac7fa9489d608231c3dd72b6a3c68",
+      "sources.csv": "10ebcf7c325ff69e92578fdf0232d2b32c568a22b1ebf09d53d3fd19f2b26c1d",
+      "summary.csv": "6d4b6f5036a63b904058eb89fdbc5f224eee952aa8e39b0759e260d7ca53c7df"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:10:34.849219+00:00",
+    "script_sha256": "f3f7239725e04faa7b2f444423d92c5dccf121a0a546280d719bb5f3368bbfd8",
+    "python": "3.12.14",
+    "elapsed_seconds": 18.876082515002054,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbV",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbV",
+      "research/psz-20270105/power-step/experiment.py",
+      "../cbV/data",
+      "../speech-fsdd",
+      "valid",
+      "both",
+      "line",
+      "double"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "2 20 down base complete\n2 20 down both complete\n2 20 down line complete\n2 20 down double complete\n2 21 down base complete\n2 21 down both complete\n2 21 down line complete\n2 21 down double complete\n3 20 down base complete\n3 20 down both complete\n3 20 down line complete\n3 20 down double complete\n3 21 down base complete\n3 21 down both complete\n3 21 down line complete\n3 21 down double complete\n",
+    "artifacts": [
+      "results/cbV/blocks.csv.gz",
+      "results/cbV/points.csv",
+      "results/cbV/sources.csv",
+      "results/cbV/summary.csv"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "blocks.csv": "fd5a86e4486d5ec1c70493a2be54e1cba8191db5262b04ae0f1d8761f5409fe4",
+      "points.csv": "6cb43999b04e02c0d4c007ffeec0b73431068cd5c3ffd15e99573e1c95ec51a3",
+      "sources.csv": "bd90805e7d3d93db29ba0a9f4be40ea801ecdf2f4646e698495862a5e36e9457",
+      "summary.csv": "92b0d19c676b660a2e110abc65b76ea89a63633ab0634ea13c5eb1cc2011812f"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:11:31.477918+00:00",
+    "script_sha256": "d323c0ba9e29237d80ef15a387bb5a54c7053e18db244d213c86579db06e9438",
+    "python": "3.12.14",
+    "elapsed_seconds": 30.23920455600455,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbI",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbI",
+      "research/psz-20270105/power-step/independent.py",
+      "../cbI/data",
+      "../speech-fsdd"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "2 26 down done\n2 26 quiet done\n2 27 down done\n2 27 quiet done\n3 26 down done\n3 26 quiet done\n3 27 down done\n3 27 quiet done\n",
+    "artifacts": [
+      "results/cbI/blocks.csv.gz",
+      "results/cbI/points.csv",
+      "results/cbI/sources.csv",
+      "results/cbI/summary.csv"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "blocks.csv": "acd0271806f2a8f9694114ed424f83152dce5c4c73afbff2fa57d8144809396c",
+      "points.csv": "c01ca6e64893dd0405db1b4661573d54eddb7a96c8987963ec5498252048bbd4",
+      "sources.csv": "d743d04cd1a1cbbf8e6963d443ed8f36cde311373bab721b7777c59ed13cfc7b",
+      "summary.csv": "50dd199d6a0dd148a13c9ca125e80519ec7ac8a7375691c210bb915c526d99e0"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:11:32.074807+00:00",
+    "script_sha256": "f3f7239725e04faa7b2f444423d92c5dccf121a0a546280d719bb5f3368bbfd8",
+    "python": "3.12.14",
+    "elapsed_seconds": 12.752771959996608,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbN2",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbN2",
+      "research/psz-20270105/power-step/experiment.py",
+      "../cbN2/data",
+      "../speech-fsdd",
+      "normal",
+      "double"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "0 20 down base complete\n0 20 down double complete\n0 21 down base complete\n0 21 down double complete\n1 20 down base complete\n1 20 down double complete\n1 21 down base complete\n1 21 down double complete\n",
+    "artifacts": [
+      "results/cbN2/blocks.csv.gz",
+      "results/cbN2/points.csv",
+      "results/cbN2/sources.csv",
+      "results/cbN2/summary.csv"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "blocks.csv": "ebd757de3d3c8d0ca2d822038788cd333253c78011cada794c8de8f95d04e382",
+      "points.csv": "a1cbd6c2c5c112e47d2ef9931fd283335895de5ee1ce32da5a87404218f99f14",
+      "sources.csv": "6c57b0fc197109ff75d10e50acca57dc4223672267a5ce2774a263843743d12a",
+      "summary.csv": "654070fb904c0b2bd8b26fabf72bd6bc944bbb0259e41b8c70780d4e5795261d"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:11:58.948851+00:00",
+    "script_sha256": "bfe50838cbae17ec84e492aa9d5d790c7802e7145dc612438bfa13a8c950082e",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.6778504909962066,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbCheck",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbCheck",
+      "research/psz-20270105/power-step/checks.py",
+      "../cbCheck/data"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "lines tested 1000\nellipse versus 8192 samples 7.156941705943609e-12\nprojection line 48 2.7755575615628914e-17\nprojection plane 48 4.5102810375396984e-17\n",
+    "artifacts": [
+      "results/cbCheck/tests.csv"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "tests.csv": "d5b2d9f87a74fe95a0283295e8d5b4b698698693c041fc825f6ed3f39d4ecd1d"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:12:48.580139+00:00",
+    "script_sha256": "510ba968b8f7f0d261628d5b7bc5df3da4e0e4e59bc24678cc5f2b83f6ec1694",
+    "python": "3.12.14",
+    "elapsed_seconds": 26.70896524300042,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbTV",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbTV",
+      "research/psz-20270105/power-step/timing_validation.py",
+      "../cbTV/data",
+      "../speech-fsdd"
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "cbV down 2 20 ok\ncbV down 2 21 ok\ncbV down 3 20 ok\ncbV down 3 21 ok\ncbI down 2 26 ok\ncbI down 2 27 ok\ncbI down 3 26 ok\ncbI down 3 27 ok\ncbI quiet 2 26 ok\ncbI quiet 2 27 ok\ncbI quiet 3 26 ok\ncbI quiet 3 27 ok\n",
+    "artifacts": [
+      "results/cbTV/summary.csv",
+      "results/cbTV/timing.csv"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "summary.csv": "582d6a35ed599fa862aeb64fb61de1233ffb3816302a7e118c5b2b9fa637fb6f",
+      "timing.csv": "5acc69988e54d1fef321f47e34e4b81297ce282b8c9104389c9d586767cd8624"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:13:35.549985+00:00",
+    "script_sha256": "50a03cfa759e9c0c80f6ab233df4823b8aa2840d9b23d78dd65b0730d79a28f3",
+    "python": "3.12.14",
+    "elapsed_seconds": 21.177490039000986,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbT",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbT",
+      "research/psz-20270105/power-step/report.py",
+      "../cbT/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": false,
+    "stderr": "",
+    "stdout": "points 1536 blocks 11520 clips 0\nmax audit diff 2.220446049250313e-16\nmax gain, l1, emit 0.4753977674172042 0.7801189144368549 0.1063578586227231\nmin balance -1.0842021724855044e-19\nindependent sources 34\nrepeated summary 16\nrepeated blocks 960\nrepeated points 128\n",
+    "artifacts": [],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "difference": "Superseded. For development extensions cbT2 uses the corresponding timed baseline.",
+    "raw_hashes": {
+      "loss.csv": "7cdef224934955c8a11a9d8a4e41bb3fb927608554d8be1db586280d13519d88",
+      "means.csv": "d9f7d9aaadbf09e1c90b3b306c80e68b278d6773db8609ae9fc8cf7c8340a637",
+      "paired.csv": "72fe5b5aef9906df03a30bda7a721b2c48d1e2b7a9fc8ff716f25560a6885277",
+      "speakers.csv": "924fd7a527ba79c8d00d372eb138343f314e0c9de708f5c8735a99f7d61d6128",
+      "times.csv": "716f9bc6ebbfd96b9ba0dd738f99d5120af2c648b988d8bdc16b989d7296ac59",
+      "tracking.csv": "286e4c7ddb7510c1d0c7c5f80b2596d428d2460b8a77414d70d009dbfa983706"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:14:18.995380+00:00",
+    "script_sha256": "3bf16726add7e3347faeaea4ebcf052e6f5a9175008ca1d1b2eb2e8cf37dd398",
+    "python": "3.12.14",
+    "elapsed_seconds": 3.5747338860019227,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbT2",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbT2",
+      "research/psz-20270105/power-step/report.py",
+      "../cbT2/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "points 1536 blocks 11520 clips 0\nmax audit diff 2.220446049250313e-16\nmax gain, l1, emit 0.4753977674172042 0.7801189144368549 0.1063578586227231\nmin balance -1.0842021724855044e-19\nindependent sources 34\nrepeated summary 16\nrepeated blocks 960\nrepeated points 128\n",
+    "artifacts": [
+      "results/cbT2/loss.csv",
+      "results/cbT2/means.csv",
+      "results/cbT2/paired.csv",
+      "results/cbT2/speakers.csv",
+      "results/cbT2/times.csv",
+      "results/cbT2/tracking.csv"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "loss.csv": "7cdef224934955c8a11a9d8a4e41bb3fb927608554d8be1db586280d13519d88",
+      "means.csv": "d5b831fcc43c3d5d271b4e2d12919016557d4b0db22c1d3df4d9144cc8f0750e",
+      "paired.csv": "325b714584a03a0363f6a1ab77416b3b7c7097d470d6f379dfbb543e620eb8a6",
+      "speakers.csv": "6c6dd4b397ac23e8d12b90d94eeeba993e3984e1da3b0c40c4284b16926a427e",
+      "times.csv": "716f9bc6ebbfd96b9ba0dd738f99d5120af2c648b988d8bdc16b989d7296ac59",
+      "tracking.csv": "286e4c7ddb7510c1d0c7c5f80b2596d428d2460b8a77414d70d009dbfa983706"
+    }
+  },
+  {
+    "git_head": "90a4c869141a87849cac74d9c2ac72a4b92f7113",
+    "git_status": "?? research/psz-20270105/power-step/",
+    "started_at_utc": "2026-12-17T03:15:19.264834+00:00",
+    "script_sha256": "5a6ff24ab2b8ec7c13a6dff1867406102d58a09557122e1054967ce1afb98807",
+    "python": "3.12.14",
+    "elapsed_seconds": 2.8226193750015227,
+    "timeout_seconds": 420.0,
+    "exit_code": 0,
+    "status": "success",
+    "id": "cbP",
+    "command": [
+      "../speech-env/bin/python",
+      "research/stage1/run.py",
+      "--timeout",
+      "420",
+      "../cbP",
+      "research/psz-20270105/power-step/charts.py",
+      "../cbP/data",
+      ".."
+    ],
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "pesq": "0.0.4",
+      "mir_eval": "0.8.2",
+      "pystoi": "0.4.1",
+      "decorator": "5.3.2"
+    },
+    "script_matches_final": true,
+    "stderr": "",
+    "stdout": "",
+    "artifacts": [
+      "results/cbP/loss.png",
+      "results/cbP/quality.png",
+      "results/cbP/stress.png",
+      "results/cbP/tracking.png"
+    ],
+    "controller_sha256": "5ee5bdc557f385be3cd60734cfd9101fed3acb2e6d54e0c4a963948cc4c27f45",
+    "raw_hashes": {
+      "loss.png": "06f46912acc2736db98688c94bd2fa2315d20901e171f0f0bcc3a3b8e5a6fc09",
+      "quality.png": "1a498dff93f47c2e5a08e9af88477cac9fdf3f44a48a539b8de1c6ff666241c7",
+      "stress.png": "4b8f268c97386ce77fa5dff9276fc33b9fb33a170072cb82effe7e9b37c5b49f",
+      "tracking.png": "2b41245c964cbb4803fc3f476ae8e68360da21cfaa88a69a9af00aaa025f1213"
+    }
+  }
+]
