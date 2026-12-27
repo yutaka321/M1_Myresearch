@@ -1,0 +1,16 @@
+{
+  "started_at_utc": "2026-12-24T21:05:08.885719+00:00",
+  "git_head": "983bf3be8b85e38adc7daa00dcca140c55db9026",
+  "script_sha256": "96a489791c71dceab92434d13378cff7c85c4d3557dcfc52a44d1727314b1fd8",
+  "python": "3.12.16",
+  "status": "success",
+  "exit_code": 0,
+  "elapsed_seconds": 14.466049597999927,
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pesq": "0.0.4",
+    "mir_eval": "0.8.2",
+    "pystoi": "0.4.1"
+  }
+}
