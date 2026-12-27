@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img"><title>Physical dark-budget overruns missed by the controller</title><rect width="680" height="260" fill="white"/><g font-family="sans-serif" fill="#142c45"><text x="20" y="28" font-size="19">Missed cumulative dark-budget overruns</text><text x="20" y="52" font-size="13">2 development speakers × 2 sequences; 480 blocks per bar; simulated 1 ms / +0.25 reflection</text>
+<text x="12" y="90" font-size="14">down / matched</text><rect x="170" y="74" width="0" height="21" fill="#28799c"/><text x="178" y="90" font-size="14">0</text>
+<text x="12" y="127" font-size="14">down / omitted</text><rect x="170" y="111" width="360" height="21" fill="#28799c"/><text x="538" y="127" font-size="14">8</text>
+<text x="12" y="164" font-size="14">quiet / matched</text><rect x="170" y="148" width="0" height="21" fill="#28799c"/><text x="178" y="164" font-size="14">0</text>
+<text x="12" y="201" font-size="14">quiet / omitted</text><rect x="170" y="185" width="180" height="21" fill="#28799c"/><text x="358" y="201" font-size="14">4</text>
+<path d="M170 217h405" stroke="#415464"/>
+<text x="170" y="237" font-size="12">0</text>
+<text x="260" y="237" font-size="12">2</text>
+<text x="350" y="237" font-size="12">4</text>
+<text x="440" y="237" font-size="12">6</text>
+<text x="530" y="237" font-size="12">8</text>
+<text x="370" y="254" font-size="12">missed blocks (count)</text></g></svg>

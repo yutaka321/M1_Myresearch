@@ -1,0 +1,5 @@
+scenario,arm,blocks,estimated,truth,missed,min_true
+down,matched,480,8,8,0,-1.1722835543391318e-08
+down,omitted,480,1,9,8,-2.3083874354481346e-08
+quiet,matched,480,6,6,0,-2.6813998357525586e-09
+quiet,omitted,480,4,7,4,-2.1283917017632795e-09
