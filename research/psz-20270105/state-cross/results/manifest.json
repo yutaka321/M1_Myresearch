@@ -1,0 +1,8 @@
+{
+  "start": "2026-12-23T21:06:59.594944+00:00",
+  "end": "2026-12-23T21:07:46.159278+00:00",
+  "base": "aa685119807dc271eb7a782e3135ee0704c7b61e",
+  "archive": "movement-ledger/reduced",
+  "new_full_runs": 24,
+  "donor_prefixes": 8
+}
