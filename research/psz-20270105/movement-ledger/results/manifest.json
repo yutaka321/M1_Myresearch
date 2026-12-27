@@ -1,0 +1,38 @@
+{
+  "start": "2026-12-23T09:00:04.988221+00:00",
+  "end": "2026-12-23T09:00:41.458781+00:00",
+  "archive_max_error": 0.0,
+  "base": "2ebac284d240735a0748e727c87d27e31a6c7bef",
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pesq": "0.0.4",
+    "mir_eval": "0.8.2",
+    "pystoi": "0.4.1"
+  },
+  "script_sha256": "23b2c09f9eb22b4a77a1ce9262c39c9feb2963099eb7895c06cdd012d70275a8",
+  "deterministic": true,
+  "blocks": 1920,
+  "timeout_seconds": 420.0,
+  "exit_code": 0,
+  "status": "success",
+  "elapsed_seconds": 41.234202762999985,
+  "started_at_utc": "2026-12-23T09:00:00.540117+00:00",
+  "git_status": "?? research/psz-20270105/movement-ledger/",
+  "slot": "2026-12-23 18:00 JST",
+  "attempt": 1,
+  "command": "PYTHONDONTWRITEBYTECODE=1 ../speech-env/bin/python research/stage1/run.py --timeout 420 ../run-20261223-1800-attempt1 research/psz-20270105/movement-ledger/run.py ../speech-fsdd research/psz-20270105/movement-ledger/results",
+  "stdout": [
+    "down 0 20 paired verified",
+    "down 0 21 paired verified",
+    "down 1 20 paired verified",
+    "down 1 21 paired verified",
+    "quiet 0 20 paired verified",
+    "quiet 0 21 paired verified",
+    "quiet 1 20 paired verified",
+    "quiet 1 21 paired verified",
+    "{\"archive_max_error\": 0.0, \"runtime_s\": 36.470430048000026, \"series_rows\": 32, \"trajectory_rows\": 1920}"
+  ],
+  "stderr": []
+}
