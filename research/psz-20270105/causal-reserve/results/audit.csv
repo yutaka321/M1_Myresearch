@@ -1,0 +1,9 @@
+scenario,person,part,first_changed_output,changed_count,ledger_max_error,correction_limited,baseline_correction_limited
+down,0,20,1,119,2.0816681711721685e-17,1,0
+down,0,21,none,0,2.6020852139652106e-18,1,1
+down,1,20,none,0,1.0408340855860843e-17,2,3
+down,1,21,3,116,6.938893903907228e-18,1,0
+quiet,0,20,2,118,2.8189256484623115e-18,1,0
+quiet,0,21,2,88,2.168404344971009e-19,16,18
+quiet,1,20,6,74,2.168404344971009e-19,16,18
+quiet,1,21,23,25,4.336808689942018e-19,14,15

@@ -1,0 +1,22 @@
+{
+  "started_at_utc": "2026-12-24T09:00:00.108699+00:00",
+  "elapsed_seconds": 19.30715881800006,
+  "exit_code": 0,
+  "python": "3.12.16",
+  "git_head": "d449950e1cce80525ff8f3045303fb36e0f5eef4",
+  "script_sha256": "5663e6a07ffed80ebc90c245007dc64adddf89ef47fd86886c1d335489fcfa31",
+  "status": "success",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "pesq": "0.0.4",
+    "mir_eval": "0.8.2",
+    "pystoi": "0.4.1"
+  },
+  "new_series": 8,
+  "new_blocks": 960,
+  "seed": "deterministic",
+  "stderr_bytes": 0,
+  "source_corpus_commit": "26eb9aaf76e81b692f806f9140c2d2777410d7a1"
+}
