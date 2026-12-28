@@ -1,0 +1,5 @@
+scenario,arm,blocks,true_blocks,pred_blocks,miss_blocks,episodes,continuation_blocks,onset_misses,continuation_misses,fully_missed,delayed,recovered,max_length,miss_runs,miss_pre_move,miss_net_debit,miss_persistent_non_debit
+down,matched,480,8,8,0,2,6,0,0,0,0,2,5,0,0,0,0
+down,omitted,480,9,1,8,3,6,2,6,2,0,3,5,3,8,8,0
+quiet,matched,480,6,6,0,3,3,0,0,0,0,3,3,0,0,0,0
+quiet,omitted,480,7,4,4,3,4,2,2,1,1,3,3,2,4,4,0
