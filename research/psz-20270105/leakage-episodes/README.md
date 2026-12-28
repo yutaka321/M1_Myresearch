@@ -1,0 +1,17 @@
+# Dark-reserve overrun episodes / 2026-12-28 12:00 JST
+Post-analysis of the immutable adjacent early-reflection audit (parent revision 4f0893e08a63447f4de0dceac71595bfce2ce941). No additional audio, controllers, or simulations. All 1,920 archived rows: two development speakers, two fixed sequences, two volumes, matched vs omitted early reflection; each trajectory 120 blocks at 8 kHz, 256 samples per block (32 ms). Matched and omitted arms share the same synthetic playback path with one 1 ms coherent +0.25 echo; migration at block 60. No final speakers. Not a measured room or physical exposure standard.
+
+## What is counted
+An episode is a maximal run of adjacent blocks in **one trajectory** with true reserve below -1e-13. The first block is an onset (block zero counts if negative; initial cumulative reserve is zero). All later blocks in the same run are continuations. Estimated detection uses the same strict threshold. A missed block means true overrun but no estimated overrun. Each true episode can be missed in full, detected at onset then lost, or detected later. An estimated overrun without a true overrun does not count as a hit. Recovery is the next non-overrun block, not repayment of a physical exposure. A per-block *net debit* is a decrease in true reserve larger than 1e-13 relative to the preceding value (zero before block zero); it is not an independent new episode. We do not infer absolute leak energy from net change alone.
+
+| Level / controller | True blocks = onsets + continuations | Misses = onset + continuation | Entire episodes missed | Later first detection | Longest true episode |
+|---|---:|---:|---:|---:|---:|
+| Normal / matched | 8 = 2 + 6 | 0 | 0 | 0 | 160 ms |
+| Normal / omitted | 9 = 3 + 6 | 8 = 2 + 6 | 2 | 0 | 160 ms |
+| Quiet / matched | 6 = 3 + 3 | 0 | 0 | 0 | 96 ms |
+| Quiet / omitted | 7 = 3 + 4 | 4 = 2 + 2 | 1 | 1 (32 ms) | 96 ms |
+
+Each row spans 480 dependent blocks. In normal/omitted, the 160 ms episode is seen at onset but not for the remaining 128 ms; the other two episodes are never detected (32 and 96 ms). In quiet/omitted, one 96 ms episode is missed in full and another is first detected 32 ms after onset. Every true episode has recovered by block 5 (160 ms after sequence start), much earlier than movement at 1.92 s. All 12 missed blocks also had a net debit, but only four were onset blocks. These are descriptions of this archive, not probabilities, generalized startup behavior or independent replications. No new sound-quality scores or gain-error comparison. No controller adopted.
+
+## Reproduce
+Requires Python 3.12 (stdlib only; no randomness) and the checked-in ../early-reflection-audit/results/budget.csv and counts.csv. Budget CSV SHA256: 1abfbbeafdcf60e1e833f9516d7d0203fb28d671c1853dcce376ff84e8915135. Run `python3 analyze.py <new-output-directory>`; the directory must not already exist. Compare files to results/. `sha256sum -c SHA256SUMS` checks the published artifacts. The code reconciles counts in all four groups against the morning archive and independently validates each series' edge counts. Tables give individual episodes, missed spans, series and aggregate counts; zero-based block numbers with inclusive ends. The SVG compares onset and continuation counts. Next: test whether the startup concentration generalizes under a longer, independent development utterance, with path, model, thresholds and movement held comparable. This is distinct from the completed recount.
