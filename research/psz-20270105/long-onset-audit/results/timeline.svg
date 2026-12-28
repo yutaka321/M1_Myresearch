@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 365" role="img"><title>Physical overrun and missed intervals</title><rect width="780" height="365" fill="white"/><g font-family="sans-serif" fill="#163248"><text x="18" y="24" font-size="18">When did the dark-zone budget run out?</text><text x="18" y="48" font-size="12">Omitted echo, two development speakers per level. Blue: physical overrun. Orange: missed by the model.</text>
+<text x="18" y="92" font-size="13">down / 0</text><path d="M120 87h520" stroke="#c7d2db"/>
+<text x="645" y="91" font-size="11">0 past 320 ms</text>
+<text x="18" y="140" font-size="13">down / 1</text><path d="M120 135h520" stroke="#c7d2db"/>
+<rect x="376.0" y="128" width="102.4" height="6" fill="#205b91"/>
+<rect x="376.0" y="136" width="102.4" height="6" fill="#cf681e"/>
+<text x="645" y="139" font-size="11">0 past 320 ms</text>
+<text x="18" y="188" font-size="13">quiet / 0</text><path d="M120 183h520" stroke="#c7d2db"/>
+<rect x="120.0" y="176" width="102.4" height="6" fill="#205b91"/>
+<text x="645" y="187" font-size="11">0 past 320 ms</text>
+<text x="18" y="236" font-size="13">quiet / 1</text><path d="M120 231h520" stroke="#c7d2db"/>
+<rect x="120.0" y="224" width="358.40000000000003" height="6" fill="#205b91"/>
+<rect x="171.2" y="232" width="307.20000000000005" height="6" fill="#cf681e"/>
+<text x="645" y="235" font-size="11">0 past 320 ms</text>
+<text x="113.0" y="278" font-size="12">0</text>
+<text x="241.0" y="278" font-size="12">80</text>
+<text x="369.0" y="278" font-size="12">160</text>
+<text x="497.0" y="278" font-size="12">240</text>
+<text x="625.0" y="278" font-size="12">320</text>
+<text x="240" y="304" font-size="13">Time from stream start (ms)</text><text x="18" y="338" font-size="12">32 ms blocks; complete records 7,680 ms. Counts are not independent risk estimates.</text></g></svg>
