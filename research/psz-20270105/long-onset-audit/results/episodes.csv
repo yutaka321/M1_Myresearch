@@ -1,0 +1,9 @@
+person,level,arm,event,start_ms,end_exclusive_ms,blocks
+0,down,matched,true,0,64,2
+0,quiet,matched,true,0,96,3
+0,quiet,omitted,true,0,64,2
+1,down,omitted,true,160,224,2
+1,down,omitted,miss,160,224,2
+1,quiet,matched,true,0,192,6
+1,quiet,omitted,true,0,224,7
+1,quiet,omitted,miss,32,224,6

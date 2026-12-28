@@ -1,0 +1,5 @@
+level,arm,early_blocks,late_blocks,episodes,early_true,late_true,early_misses,late_misses
+down,matched,10,470,1,2,0,0,0
+down,omitted,10,470,1,0,2,0,2
+quiet,matched,10,470,2,8,1,0,0
+quiet,omitted,10,470,2,7,2,4,2
