@@ -13,7 +13,7 @@ for lev in ('down','quiet'):
         qq=[v for v in q if (v['level'],v['arm'],v['loc'])==(lev,arm,'held')]
         assert len(qq)==2
         rej=[min(int(v['block']) for v in ix if v['person']==str(j) and float(v['lo'])>-.25 and float(v['hi'])<.25) for j in (0,1)]
-        rows.append(dict(level=lev,arm=arm,blocks=len(ix),overs=sum(float(v['true_remaining'])< -1e-13 for v in ix),scales=sum(float(v['scale'])<1-1e-12 for v in ix),both_signs_excluded_after_ms=32*(1+max(rej)),**{k:round(st.mean(float(v[k]) for v in qq),7) for k in ('pesq_nb','sdr','si','all_ac','all_dz','output','peak')}))
+        rows.append(dict(level=lev,arm=arm,blocks=len(ix),overs=sum(float(v['true_remaining'])< -1e-13 for v in ix),scales=sum(float(v['scale'])<1-1e-12 for v in ix),both_signs_excluded_after_ms=32*(1+max(rej)),**{k:st.mean(float(v[k]) for v in qq) for k in ('pesq_nb','sdr','si','all_ac','all_dz','output','peak')}))
 with (d/'summary.csv').open('w') as fh:
     w=csv.DictWriter(fh,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 # Only intervention counts use a common linear count axis; PESQ/SDR stay in the table.
