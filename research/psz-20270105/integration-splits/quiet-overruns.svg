@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="285" viewBox="0 0 780 285"><rect width="780" height="285" fill="#fff"/><g font-family="sans-serif" fill="#182635"><text x="20" y="28" font-size="19">Quiet speech: cumulative leakage overrun blocks per 480</text><text x="20" y="51" font-size="13">8 kHz • 7.68 s per person • two people per split • single simulated echo (-0.125, 1 ms)</text>
+<text x="20" y="104">development</text>
+<rect x="125" y="77" width="194" height="10" fill="#8e949c"/><text x="324" y="86" font-size="12">194</text>
+<rect x="125" y="92" width="39" height="10" fill="#c66a20"/><text x="169" y="101" font-size="12">39</text>
+<rect x="125" y="107" width="0" height="10" fill="#237968"/><text x="130" y="116" font-size="12">0</text>
+<text x="20" y="167">validation</text>
+<rect x="125" y="140" width="93" height="10" fill="#8e949c"/><text x="223" y="149" font-size="12">93</text>
+<rect x="125" y="155" width="8" height="10" fill="#c66a20"/><text x="138" y="164" font-size="12">8</text>
+<rect x="125" y="170" width="0" height="10" fill="#237968"/><text x="130" y="179" font-size="12">0</text>
+<text x="20" y="230">final</text>
+<rect x="125" y="203" width="416" height="10" fill="#8e949c"/><text x="546" y="212" font-size="12">416</text>
+<rect x="125" y="218" width="26" height="10" fill="#c66a20"/><text x="156" y="227" font-size="12">26</text>
+<rect x="125" y="233" width="0" height="10" fill="#237968"/><text x="130" y="242" font-size="12">0</text>
+<text x="20" y="268" font-size="13">Within each split, top to bottom: direct, current-block interval, arrival reserve. Zero is an observed count.</text></g></svg>

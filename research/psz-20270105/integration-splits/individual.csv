@@ -1,0 +1,13 @@
+split,level,person,pesq_delta,sdr_delta_db
+development,down,0,-0.01230448,-0.26696877
+development,down,1,-0.00091073,0.02735745
+development,quiet,0,0.47593120,0.40189415
+development,quiet,1,0.09703496,0.25746655
+validation,down,2,-0.14438125,-0.04233152
+validation,down,3,0.00000000,0.00000000
+validation,quiet,2,-0.00615564,-0.00171643
+validation,quiet,3,0.04706815,0.20620627
+final,down,4,0.00000000,0.00000000
+final,down,5,0.00167271,0.04834172
+final,quiet,4,0.03506507,0.00843055
+final,quiet,5,0.04423544,-0.01974622

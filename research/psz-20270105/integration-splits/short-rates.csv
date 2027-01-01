@@ -1,0 +1,5 @@
+source,hz,mode,seconds,blocks,over_direct,over_reserve,pesq_delta,sdr_delta_db
+rate-grid-parity,8000,nb,4.896,153,1,0,0.027046,0.142795
+rate-grid-parity,16000,wb,4.896,153,1,0,-0.001417,-0.415988
+rate-repeat,8000,nb,4.896,153,0,0,0.040560,0.091265
+rate-repeat,16000,wb,4.896,153,0,0,0.015027,0.370008
